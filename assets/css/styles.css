@@ -2068,7 +2068,7 @@ html[data-theme="dark"] .card__nv { background: #12261A; color: #4ADE80; }
   .pdfdock__wrap { padding-bottom: 14px; }
   .pdfrail {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(238px, 1fr));
     gap: 12px;
     overflow: visible;
     margin-inline: 0;

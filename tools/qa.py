@@ -7,8 +7,8 @@
 
 검사 항목
   · 콘솔/페이지 에러, 가로 스크롤, 깨진 이미지
-  · 390×844 첫 화면: PDF 도크 3장 + 카드 2~4장 완전 노출
-  · PDF 3종 HTTP 200 · 표지 썸네일 로드 · download 속성
+  · 390×844 첫 화면: PDF 도크 4장 + 카드 2~4장 완전 노출
+  · PDF 4종 HTTP 200 · 표지 썸네일 로드 · download 속성
   · 필터 바텀시트 열기/적용/초기화, 상세 바텀시트, 카드 구매 버튼 새 탭
   · 1280×800 / 768 / 320 레이아웃과 스크린샷
 """
@@ -165,7 +165,7 @@ def main():
                 fails.append(f"{label}: 가로 스크롤 {info['scrollW']}>{info['clientW']}")
             if info["brokenImages"]:
                 fails.append(f"{label}: 깨진 이미지 {info['brokenImages']}")
-            if info["pdfCards"] != 3:
+            if info["pdfCards"] != 4:
                 fails.append(f"{label}: PDF 카드 {info['pdfCards']}장")
             for href, st in info["pdfStatus"].items():
                 if st["status"] != 200 or st["type"] != "application/pdf":

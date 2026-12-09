@@ -5,8 +5,8 @@
 
 - 콘셉트: **화이트·블랙 + 탠저린 포인트의 영한 셀렉트숍** (모바일 퍼스트)
 - 타이포그래피: **Pretendard**(본문·한글) + **Space Grotesk**(영문·숫자). 헤드라인 700~800 굵기, 좁은 자간
-- 모바일: **슬림 도크형 첫 화면** — 52px 컴팩트 상단바 → **무료 PDF 3종 슬림 도크**(가로 스와이프) → 카테고리 칩 + **2열 상품 그리드**가 스크롤 없이 바로 보입니다. 상세는 **바텀시트**(하단 CTA 고정)
-- 데스크톱: 3~4열 그리드, PDF 도크 3열, 상세는 중앙 다이얼로그
+- 모바일: **슬림 도크형 첫 화면** — 52px 컴팩트 상단바 → **무료 PDF 4종 슬림 도크**(가로 스와이프) → 카테고리 칩 + **2열 상품 그리드**가 스크롤 없이 바로 보입니다. 상세는 **바텀시트**(하단 CTA 고정)
+- 데스크톱: 3~4열 그리드, PDF 도크 4열(auto-fit · 238px 기준), 상세는 중앙 다이얼로그
 - 라이트/다크 톤 전환 (토글, `localStorage` 저장 · 기본 라이트)
 - 20개 셀렉션 · 5개 카테고리 · 3개 셋업 제안
 
@@ -21,12 +21,12 @@ desk-atelier/
 │   ├── css/styles.css          # 디자인 토큰·레이아웃·컴포넌트 (모바일 퍼스트)
 │   ├── js/app.js               # 데이터 로드 → 렌더 → 필터·검색·바텀시트
 │   ├── img/products/*.svg      # 상품별 편집 일러스트 20점 (= plate)
-│   ├── pdfs/*.pdf              # 무료 PDF 원본 (Vol.01~03)
+│   ├── pdfs/*.pdf              # 무료 PDF 원본 (Vol.01~04)
 │   ├── thumbs/*.webp           # PDF 표지 썸네일 (폭 240px)
 │   └── products/               # ★ 실물 상품 사진을 두는 곳 (직접 추가)
 ├── data/
 │   ├── products.json           # ★ 상품 데이터 원본
-│   ├── pdfs.json               # ★ 무료 PDF 목록 (Vol.04, 05 추가 지점)
+│   ├── pdfs.json               # ★ 무료 PDF 목록 (Vol.05 추가 지점)
 │   └── products.fallback.js    # file:// 대비 내장 사본 (자동 생성)
 ├── tools/
 │   ├── make-plates.py          # 상품 일러스트(SVG) 생성기
@@ -166,7 +166,7 @@ python3 tools/qa.py               # 검수 + preview/ v2 스크린샷 재생성 
 - 카테고리: `categories` 배열에 `{ "id", "no", "label", "short", "en", "desc" }` 추가 → 탭과 필터가 자동 생성됩니다. `short`는 모바일 칩에 쓰는 짧은 이름입니다.
 - 셋업: `bundles` 배열에 `{ "id", "no", "name", "subtitle", "items": [id…], "note" }` 추가. 합계 금액은 자동 계산됩니다.
 
-### 3-5. 무료 PDF 추가 (Vol.04, 05 …)
+### 3-5. 무료 PDF 추가 (Vol.05 …)
 
 1. PDF를 `assets/pdfs/`에 넣고, 표지 이미지를 폭 240px WebP로 만들어 `assets/thumbs/`에 둡니다.
 2. `data/pdfs.json`의 `items` 배열에 항목을 추가합니다.
@@ -174,7 +174,7 @@ python3 tools/qa.py               # 검수 + preview/ v2 스크린샷 재생성 
 ```json
 {
   "id": "vol04",
-  "vol": "VOL.04",
+  "vol": "VOL.05",
   "pages": 8,
   "title": "카드에 보이는 제목",
   "short": "짧은 제목",
