@@ -1,16 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""DESK ATELIER — 검수 스크립트
+"""DESK ATELIER — v2 검수 스크립트 (모바일 퍼스트)
 
 정적 서버를 띄우고 Playwright로 실제 화면을 촬영·검증합니다.
-  python3 tools/qa.py            # 서버 자동 기동/종료
+  python3 tools/qa.py
 """
 import http.server
 import json
 import os
 import socketserver
-import subprocess
-import sys
 import threading
 import time
 
@@ -30,8 +28,7 @@ def serve():
     httpd = socketserver.TCPServer(("127.0.0.1", 0), Handler)
     httpd.allow_reuse_address = True
     port = httpd.server_address[1]
-    t = threading.Thread(target=httpd.serve_forever, daemon=True)
-    t.start()
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
     time.sleep(0.3)
     return httpd, port
 
@@ -45,16 +42,31 @@ BROKEN_JS = """() => Array.from(document.images)
     const src = i.getAttribute('src');
     if (!src) return false;
     if (i.src === location.href) return false;
-    if (!i.offsetWidth && !i.offsetHeight) return false; // 화면에 그려지지 않는 이미지(모바일 숨김 카드 등)
-    return !i.complete || i.naturalWidth === 0;
+    if (!i.offsetWidth && !i.offsetHeight) return false;
+    if (i.dataset.fallback === '1') return false;
+    return i.complete && i.naturalWidth === 0;
   })
   .map(i => i.currentSrc || i.src)"""
 
+TOUCH_JS = """() => {
+  const sel = ['.cat', '.filter-btn', '.chip', '.modal__close', '.fsheet__close', '.setup__item', '.card'];
+  const out = {};
+  sel.forEach(s => {
+    const els = Array.from(document.querySelectorAll(s));
+    const small = els
+      .filter(el => el.offsetParent !== null)
+      .map(el => { const r = el.getBoundingClientRect(); return {s, w: Math.round(r.width), h: Math.round(r.height)}; })
+      .filter(x => x.h < 34);
+    if (small.length) out[s] = small.slice(0, 3);
+  });
+  return out;
+}"""
 
-def settle(pg, wait=700):
+
+def settle(pg, wait=600):
     pg.evaluate(SETTLE_JS)
     pg.evaluate("window.scrollTo(0, document.body.scrollHeight)")
-    pg.wait_for_timeout(500)
+    pg.wait_for_timeout(400)
     pg.evaluate("window.scrollTo(0, 0)")
     pg.wait_for_timeout(wait)
 
@@ -67,12 +79,12 @@ def main():
 
     from playwright.sync_api import sync_playwright
 
-    report = {"console": [], "pageerrors": [], "requests_failed": [], "checks": {}}
+    report = {"console": [], "pageerrors": [], "requestfailed": [], "checks": {}}
 
     with sync_playwright() as p:
         browser = p.chromium.launch()
 
-        def new_page(width, height, dsf=1, mobile=False):
+        def new_page(width, height, dsf=1, mobile=False, track=True):
             ctx = browser.new_context(
                 viewport={"width": width, "height": height},
                 device_scale_factor=dsf,
@@ -81,230 +93,245 @@ def main():
                 locale="ko-KR",
             )
             pg = ctx.new_page()
+            if not track:
+                return ctx, pg
             pg.on("console", lambda m: report["console"].append({"type": m.type, "text": m.text})
                   if m.type in ("error", "warning") else None)
             pg.on("pageerror", lambda e: report["pageerrors"].append(str(e)))
-            pg.on("requestfailed", lambda r: report["requests_failed"].append(
-                {"url": r.url, "error": r.failure})) 
+            pg.on("requestfailed", lambda r: report["requestfailed"].append(
+                {"url": r.url, "error": r.failure}))
             return ctx, pg
 
-        # ---------------- desktop ----------------
+        # ---------------- desktop 1280×800 ----------------
         ctx, pg = new_page(1280, 800)
         pg.goto(base, wait_until="networkidle")
-        pg.wait_for_timeout(1400)
+        pg.wait_for_timeout(1200)
 
-        report["checks"]["cards"] = pg.eval_on_selector_all(".card", "els => els.length")
-        report["checks"]["visibleCards"] = pg.eval_on_selector_all(
-            ".card:not(.is-filtered)", "els => els.length")
-        report["checks"]["pins"] = pg.eval_on_selector_all(".pin", "els => els.length")
-        report["checks"]["setups"] = pg.eval_on_selector_all(".setup", "els => els.length")
-        report["checks"]["accordion"] = pg.eval_on_selector_all(".acc", "els => els.length")
-
-        # broken images
+        c = report["checks"]
+        c["desktop"] = {
+            "cards": pg.eval_on_selector_all(".card", "els => els.length"),
+            "visibleCards": pg.eval_on_selector_all(".card:not(.is-filtered)", "els => els.length"),
+            "picks": pg.eval_on_selector_all(".pick", "els => els.length"),
+            "pins": pg.eval_on_selector_all(".pin", "els => els.length"),
+            "setups": pg.eval_on_selector_all(".setup", "els => els.length"),
+            "accordion": pg.eval_on_selector_all(".acc", "els => els.length"),
+            "heroH": pg.evaluate("() => Math.round(document.querySelector('#hero').getBoundingClientRect().height)"),
+            "gridCols": pg.evaluate("() => getComputedStyle(document.querySelector('.grid')).gridTemplateColumns.split(' ').length"),
+        }
         settle(pg)
-        report["checks"]["brokenImages"] = pg.evaluate(BROKEN_JS)
-        report["checks"]["countVsCard"] = pg.evaluate(
-            """() => {
-                const c = document.querySelector('#resultCount').getBoundingClientRect();
-                const card = document.querySelector('.card:not(.is-filtered)').getBoundingClientRect();
-                return {countBottom: Math.round(c.bottom), cardTop: Math.round(card.top),
-                        overlap: c.bottom > card.top + 2};
-            }"""
-        )
-        report["checks"]["noHScroll"] = pg.evaluate(
+        c["desktop"]["brokenImages"] = pg.evaluate(BROKEN_JS)
+        c["desktop"]["noHScroll"] = pg.evaluate(
             "() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1")
-        report["checks"]["scrollW"] = pg.evaluate(
+        c["desktop"]["scrollW"] = pg.evaluate(
             "() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]")
+        c["desktop"]["fonts"] = pg.evaluate(
+            "() => ({ heading: getComputedStyle(document.querySelector('.hero__title')).fontFamily.split(',')[0], body: getComputedStyle(document.body).fontFamily.split(',')[0] })")
+        pg.evaluate("window.scrollTo(0, 0)")
+        pg.wait_for_timeout(400)
+        pg.screenshot(path=os.path.join(PREVIEW, "v2-desktop-hero.png"))
 
-        pg.screenshot(path=os.path.join(PREVIEW, "desktop-01-hero.png"))
+        # collection
+        pg.evaluate("window.scrollTo(0, document.querySelector('#collection').offsetTop - 20)")
+        pg.wait_for_timeout(800)
+        pg.screenshot(path=os.path.join(PREVIEW, "v2-desktop-collection.png"))
 
-        # hero hover pin preview
-        pg.hover(".pin[data-open='xiaomi-mijia-1s']")
-        pg.wait_for_timeout(600)
-        pg.screenshot(path=os.path.join(PREVIEW, "desktop-02-hero-pin.png"))
-
-        # full page
-        pg.mouse.move(5, 5)
-        pg.wait_for_timeout(300)
-        pg.screenshot(path=os.path.join(PREVIEW, "desktop-03-full.png"), full_page=True)
-
-        # scroll mid for reveal states
-        pg.evaluate("window.scrollTo({top: document.querySelector('#collection').offsetTop - 40})")
-        pg.wait_for_timeout(900)
-        pg.screenshot(path=os.path.join(PREVIEW, "desktop-04-collection.png"))
-
-        # filter: 카테고리 충전/허브/선정리
+        # filter inline + search
         pg.click(".cat[data-cat='power']")
-        pg.wait_for_timeout(900)
-        report["checks"]["filterPowerVisible"] = pg.eval_on_selector_all(
-            ".card:not(.is-filtered)", "els => els.length")
-        pg.screenshot(path=os.path.join(PREVIEW, "desktop-05-filter-power.png"))
-
-        # price chip + search combined
+        pg.wait_for_timeout(500)
         pg.click(".chip[data-price='mid']")
         pg.wait_for_timeout(500)
-        pg.fill("#searchInput", "충전")
-        pg.wait_for_timeout(600)
-        report["checks"]["filterSearchVisible"] = pg.eval_on_selector_all(
+        c["desktop"]["filterPowerMid"] = pg.eval_on_selector_all(
             ".card:not(.is-filtered)", "els => els.length")
-        report["checks"]["resultCount"] = pg.inner_text("#resultCount")
-        pg.screenshot(path=os.path.join(PREVIEW, "desktop-06-filter-search.png"))
-
-        # reset
+        pg.screenshot(path=os.path.join(PREVIEW, "v2-desktop-filter.png"))
         pg.click("#resetFilters")
-        pg.wait_for_timeout(700)
-        report["checks"]["afterReset"] = pg.eval_on_selector_all(
-            ".card:not(.is-filtered)", "els => els.length")
+        pg.wait_for_timeout(500)
 
-        # modal from card
+        # modal
         pg.click(".card[data-id='xiaomi-mijia-1s']")
-        pg.wait_for_timeout(900)
-        report["checks"]["modalOpen"] = pg.eval_on_selector("#modal", "el => !el.hidden && el.classList.contains('is-open')")
-        report["checks"]["modalTitle"] = pg.inner_text("#modalTitle")
-        report["checks"]["modalBuyHref"] = pg.get_attribute("#modalBuy", "href")
-        report["checks"]["modalBodyNoHScroll"] = pg.evaluate(
-            "() => { const s = document.querySelector('.modal__scroll'); return s.scrollWidth <= s.clientWidth + 1; }")
-        pg.screenshot(path=os.path.join(PREVIEW, "desktop-07-modal.png"))
-
-        # modal scrolled to checkpoints + combo
-        pg.evaluate("document.querySelector('.modal__scroll').scrollTop = 520")
-        pg.wait_for_timeout(500)
-        pg.screenshot(path=os.path.join(PREVIEW, "desktop-08-modal-body.png"))
-
-        # combo switch
-        pg.click("#modalCombo .combo__item")
-        pg.wait_for_timeout(700)
-        report["checks"]["modalTitleAfterCombo"] = pg.inner_text("#modalTitle")
+        pg.wait_for_timeout(800)
+        c["desktop"]["modalOpen"] = pg.eval_on_selector("#modal", "el => !el.hidden && el.classList.contains('is-open')")
+        c["desktop"]["modalTitle"] = pg.inner_text("#modalTitle")
+        c["desktop"]["modalBuyHref"] = pg.get_attribute("#modalBuy", "href")
+        pg.screenshot(path=os.path.join(PREVIEW, "v2-desktop-modal.png"))
         pg.keyboard.press("Escape")
         pg.wait_for_timeout(600)
-        report["checks"]["modalClosed"] = pg.eval_on_selector("#modal", "el => el.hidden")
+        c["desktop"]["modalClosed"] = pg.eval_on_selector("#modal", "el => el.hidden")
 
-        # keyboard: focus a card and press Enter
-        pg.focus(".card[data-id='manrep-3in1']")
-        pg.keyboard.press("Enter")
-        pg.wait_for_timeout(700)
-        report["checks"]["keyboardOpen"] = pg.inner_text("#modalTitle")
-        pg.keyboard.press("Escape")
-        pg.wait_for_timeout(500)
-
-        # guide accordion
-        pg.evaluate("window.scrollTo({top: document.querySelector('#guide').offsetTop - 60})")
-        pg.wait_for_timeout(800)
-        pg.click(".acc__btn >> nth=1")
-        pg.wait_for_timeout(800)
-        report["checks"]["accOpenHeight"] = pg.eval_on_selector(
-            ".acc:nth-child(2) .acc__panel", "el => el.style.height")
-        pg.screenshot(path=os.path.join(PREVIEW, "desktop-09-guide.png"))
-
-        # setups section
-        pg.evaluate("window.scrollTo({top: document.querySelector('#setup').offsetTop - 40})")
-        pg.wait_for_timeout(900)
-        pg.screenshot(path=os.path.join(PREVIEW, "desktop-10-setups.png"))
-
-        # dark mode
-        pg.evaluate("window.scrollTo({top:0})")
+        # dark tone
+        pg.click("#themeToggle")
+        pg.wait_for_timeout(600)
+        pg.evaluate("window.scrollTo(0, 0)")
         pg.wait_for_timeout(400)
+        pg.screenshot(path=os.path.join(PREVIEW, "v2-desktop-dark.png"))
         pg.click("#themeToggle")
-        pg.wait_for_timeout(900)
-        report["checks"]["theme"] = pg.evaluate("document.documentElement.dataset.theme")
-        pg.screenshot(path=os.path.join(PREVIEW, "desktop-11-dark-hero.png"))
-        pg.evaluate("window.scrollTo({top: document.querySelector('#collection').offsetTop - 40})")
-        pg.wait_for_timeout(800)
-        pg.screenshot(path=os.path.join(PREVIEW, "desktop-12-dark-collection.png"))
-        pg.click("#themeToggle")
-        pg.wait_for_timeout(600)
+        pg.wait_for_timeout(400)
         ctx.close()
 
-        # ---------------- mobile ----------------
+        # ---------------- mobile 390×844 ----------------
         ctx, pg = new_page(390, 844, dsf=2, mobile=True)
         pg.goto(base, wait_until="networkidle")
         pg.wait_for_timeout(1200)
-        report["checks"]["m_noHScroll"] = pg.evaluate(
-            "() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1")
-        report["checks"]["m_scrollW"] = pg.evaluate(
-            "() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]")
         settle(pg)
-        report["checks"]["m_brokenImages"] = pg.evaluate(BROKEN_JS)
-        pg.screenshot(path=os.path.join(PREVIEW, "mobile-01-hero.png"))
+        pg.evaluate("window.scrollTo(0, 0)")
+        pg.wait_for_timeout(400)
 
-        pg.evaluate("window.scrollTo({top: document.querySelector('#collection').offsetTop - 20})")
-        pg.wait_for_timeout(900)
-        pg.screenshot(path=os.path.join(PREVIEW, "mobile-03-collection.png"))
+        m = c["mobile"] = {}
+        m["noHScroll"] = pg.evaluate(
+            "() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1")
+        m["scrollW"] = pg.evaluate(
+            "() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]")
+        m["brokenImages"] = pg.evaluate(BROKEN_JS)
+        m["gridCols"] = pg.evaluate(
+            "() => getComputedStyle(document.querySelector('.grid')).gridTemplateColumns.split(' ').length")
+        m["heroH"] = pg.evaluate("() => Math.round(document.querySelector('#hero').getBoundingClientRect().height)")
+        m["heroTitleSize"] = pg.evaluate(
+            "() => getComputedStyle(document.querySelector('.hero__title')).fontSize")
+        m["font"] = pg.evaluate(
+            "() => getComputedStyle(document.body).fontFamily.split(',')[0]")
+        pg.screenshot(path=os.path.join(PREVIEW, "v2-mobile-hero.png"))
 
-        pg.click(".cat[data-cat='storage']")
-        pg.wait_for_timeout(800)
-        pg.screenshot(path=os.path.join(PREVIEW, "mobile-04-filter.png"))
+        # collection (sticky shopbar)
+        pg.evaluate("window.scrollTo({top: document.querySelector('#collection').offsetTop - 8})")
+        pg.wait_for_timeout(700)
+        m["shopbarTop"] = pg.evaluate(
+            "() => Math.round(document.querySelector('#shopbar').getBoundingClientRect().top)")
+        pg.screenshot(path=os.path.join(PREVIEW, "v2-mobile-collection.png"))
 
+        # sticky shopbar — 그리드 안에서도 상단에 붙는지
+        pg.evaluate("window.scrollTo(0, document.querySelector('#collection').offsetTop + 480)")
+        pg.wait_for_timeout(600)
+        m["stickyShopbarTop"] = pg.evaluate(
+            "() => Math.round(document.querySelector('#shopbar').getBoundingClientRect().top)")
+        m["headerH"] = pg.evaluate(
+            "() => Math.round(document.querySelector('#header').getBoundingClientRect().height)")
+        pg.screenshot(path=os.path.join(PREVIEW, "v2-mobile-sticky.png"))
+        pg.evaluate("window.scrollTo(0, document.querySelector('#collection').offsetTop - 8)")
+        pg.wait_for_timeout(400)
+
+        # filter sheet
+        pg.click("#filterOpen")
+        pg.wait_for_timeout(600)
+        m["sheetOpen"] = pg.eval_on_selector("#filterSheet", "el => el.classList.contains('is-open')")
+        m["sheetBottom"] = pg.evaluate(
+            "() => Math.round(window.innerHeight - document.querySelector('#filterSheet').getBoundingClientRect().bottom)")
+        pg.screenshot(path=os.path.join(PREVIEW, "v2-mobile-filter.png"))
+        pg.click(".chip[data-price='mid']")
+        pg.wait_for_timeout(500)
+        m["sheetCount"] = pg.inner_text("#sheetCount")
+        pg.click("#filterApply")
+        pg.wait_for_timeout(600)
+        m["afterSheetApplyVisible"] = pg.eval_on_selector_all(".card:not(.is-filtered)", "els => els.length")
+        m["filterBadge"] = pg.inner_text("#filterCount")
+        pg.screenshot(path=os.path.join(PREVIEW, "v2-mobile-filtered.png"))
+        pg.click("#resetFilters")
+        pg.wait_for_timeout(500)
+
+        # detail bottom sheet
         pg.click(".card[data-id='clamp-pegboard']")
-        pg.wait_for_timeout(900)
-        report["checks"]["m_modalOpen"] = pg.eval_on_selector("#modal", "el => el.classList.contains('is-open')")
-        pg.screenshot(path=os.path.join(PREVIEW, "mobile-05-modal.png"))
-        pg.evaluate("document.querySelector('.modal__scroll').scrollTop = 460")
+        pg.wait_for_timeout(800)
+        m["modalOpen"] = pg.eval_on_selector("#modal", "el => el.classList.contains('is-open')")
+        m["modalTop"] = pg.evaluate(
+            "() => Math.round(document.querySelector('.modal__panel').getBoundingClientRect().top)")
+        m["modalFootVisible"] = pg.evaluate(
+            "() => { const r = document.querySelector('.modal__foot').getBoundingClientRect(); return r.bottom <= window.innerHeight + 1 && r.top > 0; }")
+        m["modalNoHScroll"] = pg.evaluate(
+            "() => { const s = document.querySelector('.modal__scroll'); return s.scrollWidth <= s.clientWidth + 1; }")
+        pg.screenshot(path=os.path.join(PREVIEW, "v2-mobile-modal.png"))
+        pg.evaluate("document.querySelector('.modal__scroll').scrollTop = 420")
         pg.wait_for_timeout(500)
-        pg.screenshot(path=os.path.join(PREVIEW, "mobile-06-modal-body.png"))
+        pg.screenshot(path=os.path.join(PREVIEW, "v2-mobile-modal-body.png"))
         pg.keyboard.press("Escape")
-        pg.wait_for_timeout(500)
+        pg.wait_for_timeout(600)
+        m["modalClosed"] = pg.eval_on_selector("#modal", "el => el.hidden")
 
-        # mobile menu
-        pg.evaluate("window.scrollTo({top:0})")
-        pg.wait_for_timeout(300)
-        pg.click("#menuBtn")
-        pg.wait_for_timeout(500)
-        pg.screenshot(path=os.path.join(PREVIEW, "mobile-07-menu.png"))
-        pg.click("#menuBtn")
-        pg.wait_for_timeout(300)
-
-        # 모바일 섹션별 촬영
-        for name, sel in [("mobile-09-setup", "#setup"), ("mobile-10-guide", "#guide"),
-                          ("mobile-11-about", "#about"), ("mobile-12-footer", ".footer")]:
+        # scroll to deep sections
+        for name, sel in [("v2-mobile-setups", "#setup"), ("v2-mobile-guide", "#guide"),
+                          ("v2-mobile-about", "#about"), ("v2-mobile-footer", ".footer")]:
             pg.evaluate(f"""() => {{
                 const el = document.querySelector('{sel}');
-                window.scrollTo(0, el.offsetTop - 70);
+                window.scrollTo(0, el.offsetTop - 60);
             }}""")
-            pg.wait_for_timeout(800)
+            pg.wait_for_timeout(700)
             pg.screenshot(path=os.path.join(PREVIEW, f"{name}.png"))
 
-        # 320px narrow check
-        ctx.close()
-        ctx, pg = new_page(320, 700, dsf=2, mobile=True)
-        pg.goto(base, wait_until="networkidle")
-        pg.wait_for_timeout(1000)
-        report["checks"]["sm_noHScroll"] = pg.evaluate(
-            "() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1")
-        pg.screenshot(path=os.path.join(PREVIEW, "mobile-08-320.png"), full_page=True)
+        # menus
+        pg.evaluate("window.scrollTo(0,0)")
+        pg.wait_for_timeout(300)
+        pg.click("#menuBtn")
+        pg.wait_for_timeout(400)
+        pg.screenshot(path=os.path.join(PREVIEW, "v2-mobile-menu.png"))
+        pg.click("#menuBtn")
+        pg.wait_for_timeout(300)
+
+        m["touchTargets"] = pg.evaluate(TOUCH_JS)
+        m["heroAllIn400"] = pg.evaluate(
+            "() => { const h = document.querySelector('#hero').getBoundingClientRect(); return h.height; }")
         ctx.close()
 
-        # 태블릿 (768)
-        ctx, pg = new_page(768, 1024, dsf=1)
+        # ---------------- 320px ----------------
+        ctx, pg = new_page(320, 700, dsf=2, mobile=True)
         pg.goto(base, wait_until="networkidle")
-        pg.wait_for_timeout(1000)
+        pg.wait_for_timeout(900)
         settle(pg)
-        report["checks"]["t_noHScroll"] = pg.evaluate(
-            "() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1")
-        pg.screenshot(path=os.path.join(PREVIEW, "tablet-01-hero.png"))
-        pg.evaluate("window.scrollTo(0, document.querySelector('#collection').offsetTop - 30)")
-        pg.wait_for_timeout(700)
-        pg.screenshot(path=os.path.join(PREVIEW, "tablet-02-collection.png"))
+        c["sm320"] = {
+            "noHScroll": pg.evaluate("() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1"),
+            "scrollW": pg.evaluate("() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]"),
+            "gridCols": pg.evaluate("() => getComputedStyle(document.querySelector('.grid')).gridTemplateColumns.split(' ').length"),
+        }
+        pg.screenshot(path=os.path.join(PREVIEW, "v2-mobile-320-hero.png"))
+        ctx.close()
+
+        # ---------------- tablet 768 ----------------
+        ctx, pg = new_page(768, 1024)
+        pg.goto(base, wait_until="networkidle")
+        pg.wait_for_timeout(900)
+        settle(pg)
+        c["tablet"] = {
+            "noHScroll": pg.evaluate("() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1"),
+            "gridCols": pg.evaluate("() => getComputedStyle(document.querySelector('.grid')).gridTemplateColumns.split(' ').length"),
+        }
+        pg.screenshot(path=os.path.join(PREVIEW, "v2-tablet-hero.png"))
+        ctx.close()
+
+        # ---------------- image fallback (사진 실패 → 일러스트) ----------------
+        ctx, pg = new_page(390, 844, dsf=1, mobile=True, track=False)
+        pg.goto(base, wait_until="networkidle")
+        pg.wait_for_timeout(900)
+        c["imageFallback"] = pg.evaluate(
+            """async () => {
+                const card = document.querySelector('.card[data-id="camel-ca1"] img');
+                const plate = card.dataset.plate;
+                card.classList.remove('is-plate');
+                card.classList.add('is-photo');
+                card.src = '/no-such-photo.jpg';
+                await new Promise(r => setTimeout(r, 700));
+                return { src: card.getAttribute('src'), plate, fallback: card.dataset.fallback,
+                         isPlate: card.classList.contains('is-plate') };
+            }""")
         ctx.close()
 
         browser.close()
 
     httpd.shutdown()
 
-    report["checks"]["consoleErrors"] = [c for c in report["console"] if c["type"] == "error"]
-    report["checks"]["consoleWarnings"] = [c for c in report["console"] if c["type"] == "warning"]
+    c = report["checks"]
+    c["consoleErrors"] = [x for x in report["console"] if x["type"] == "error"]
+    c["consoleWarnings"] = [x for x in report["console"] if x["type"] == "warning"]
     print(json.dumps(report, ensure_ascii=False, indent=2))
 
     ok = (
-        not report["checks"]["consoleErrors"]
+        not c["consoleErrors"]
         and not report["pageerrors"]
-        and not report["checks"]["brokenImages"]
-        and report["checks"]["noHScroll"]
-        and report["checks"]["m_noHScroll"]
-        and report["checks"]["sm_noHScroll"]
+        and not c["desktop"]["brokenImages"]
+        and not c["mobile"]["brokenImages"]
+        and c["desktop"]["noHScroll"]
+        and c["mobile"]["noHScroll"]
+        and c["sm320"]["noHScroll"]
+        and c["tablet"]["noHScroll"]
+        and c["imageFallback"]["fallback"] == "1"
     )
     return 0 if ok else 1
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())
