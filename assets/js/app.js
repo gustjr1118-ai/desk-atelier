@@ -149,6 +149,13 @@
     (p.link && p.link.naver) ||
     `https://search.shopping.naver.com/search/all?query=${encodeURIComponent(p.name)}`;
   const coupangLink = (p) => (p.link && (p.link.partners || p.link.search)) || "#";
+  // 네이버 링크가 카드와 다른 상품을 가리키는 경우(대체 링크)를 표시합니다.
+  const naverAlt = (p) =>
+    p.naverProduct && p.naverProduct.match === "diff" ? p.naverProduct : null;
+  const altPriceText = (a) => {
+    if (!a || !a.price) return "";
+    return `${won(a.price)}원${a.shipping ? ` + 배송 ${won(a.shipping)}원` : ""}`;
+  };
 
   function cardHTML(p) {
     const cat = catById.get(p.category);
@@ -176,7 +183,8 @@
           <a class="card__cp" href="${esc(coupangLink(p))}" target="_blank" rel="nofollow sponsored noopener"
              aria-label="${esc(p.name)} 쿠팡에서 보기">쿠팡</a>
           <a class="card__nv" href="${esc(naverLink(p))}" target="_blank" rel="nofollow sponsored noopener"
-             aria-label="${esc(p.name)} 네이버에서 보기">네이버</a>
+             ${naverAlt(p) ? `title="네이버 링크는 다른 상품이에요: ${esc(naverAlt(p).name)}"` : ""}
+             aria-label="${esc(p.name)} 네이버에서 보기${naverAlt(p) ? " (다른 상품 링크)" : ""}">네이버</a>
         </div>
       </div>
     </article>`;
@@ -513,7 +521,24 @@
     naverBuy.href = naverUrl || "#";
     naverBuy.hidden = !naverUrl;
 
-    $(".modal__fine", modal).textContent = hasPartners
+    const alt = naverAlt(p);
+    const altEl = $("#modalAlt");
+    if (altEl) {
+      if (alt) {
+        const price = altPriceText(alt);
+        altEl.innerHTML = `네이버 링크는 이 카드와 다른 상품으로 연결됩니다 — <b>${esc(
+          alt.name
+        )}</b>${price ? ` · ${price}` : ""}${alt.store ? ` (${esc(alt.store)})` : ""}`;
+        altEl.hidden = false;
+      } else {
+        altEl.hidden = true;
+        altEl.textContent = "";
+      }
+    }
+
+    $(".modal__fine", modal).textContent = alt
+      ? "쿠팡 파트너스 · 네이버 쇼핑 커넥트 제휴 링크로 연결됩니다. 위 금액은 쿠팡 기준이고, 네이버 링크의 상품은 이름과 가격이 다릅니다."
+      : hasPartners
       ? hasNaverAffiliate
         ? "쿠팡 파트너스 · 네이버 쇼핑 커넥트 제휴 링크로 연결됩니다. 구매 가격은 동일합니다."
         : "쿠팡 파트너스 링크로 연결됩니다. 구매 가격은 동일합니다."

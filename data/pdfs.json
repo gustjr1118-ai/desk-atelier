@@ -4,6 +4,19 @@
   "note": "Vol.05 이후는 이 파일 items 배열에 항목을 추가하면 사이트 카드가 바로 늘어납니다.",
   "items": [
     {
+      "id": "vol04",
+      "vol": "VOL.04",
+      "pages": 8,
+      "title": "ChatGPT dot(닷) 200% 실전 활용 가이드",
+      "short": "ChatGPT dot 200%",
+      "subtitle": "대화 닫아도 계속 일하는 AI 비서 — 세팅·권한 규칙·실전 6선까지",
+      "file": "assets/pdfs/ai-creator-vol4-chatgpt-dot.pdf",
+      "thumb": "assets/thumbs/vol04-cover.webp",
+      "accent": "#6D28D9",
+      "accentSoft": "#F1EBFE",
+      "size": "1.2MB"
+    },
+    {
       "id": "vol01",
       "vol": "VOL.01",
       "pages": 8,
@@ -41,19 +54,6 @@
       "accent": "#0F766E",
       "accentSoft": "#E6F3F0",
       "size": "1.0MB"
-    },
-    {
-      "id": "vol04",
-      "vol": "VOL.04",
-      "pages": 8,
-      "title": "ChatGPT dot(닷) 200% 실전 활용 가이드",
-      "short": "ChatGPT dot 200%",
-      "subtitle": "대화 닫아도 계속 일하는 AI 비서 — 세팅·권한 규칙·실전 6선까지",
-      "file": "assets/pdfs/ai-creator-vol4-chatgpt-dot.pdf",
-      "thumb": "assets/thumbs/vol04-cover.webp",
-      "accent": "#6D28D9",
-      "accentSoft": "#F1EBFE",
-      "size": "1.2MB"
     }
   ]
 }
