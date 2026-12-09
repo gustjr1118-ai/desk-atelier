@@ -339,11 +339,14 @@
           </div>
 
           <div class="filters__right">
-            <label class="search">
+            <div class="search">
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="M16 16l5 5"/></svg>
               <input type="search" id="searchInput" placeholder="키보드, 조명, 충전…" aria-label="상품 검색" autocomplete="off">
+              <button class="search__clear" id="searchClear" type="button" aria-label="검색어 지우기" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+              </button>
               <kbd>/</kbd>
-            </label>
+            </div>
             <label class="sort">
               <span class="visually-hidden">정렬</span>
               <select id="sortSelect">

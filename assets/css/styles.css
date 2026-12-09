@@ -700,7 +700,8 @@ html[data-theme="dark"] .showroom::after { box-shadow: inset 0 0 70px rgba(0, 0,
 @keyframes marquee { to { transform: translateX(-50%); } }
 
 /* ---------------- sections ---------------- */
-.section { padding: clamp(56px, 7vw, 104px) 0; position: relative; }
+.section { padding: clamp(56px, 7vw, 104px) 0; position: relative; scroll-margin-top: 76px; }
+#top, #collection, #setup, #guide, #about { scroll-margin-top: 76px; }
 .section--collection { background: var(--bg); }
 .section--setup { background: var(--bg-2); border-block: 1px solid var(--line); }
 .section--guide { background: var(--bg); }
@@ -798,7 +799,19 @@ html[data-theme="dark"] .showroom::after { box-shadow: inset 0 0 70px rgba(0, 0,
   min-width: 214px;
 }
 .search:focus-within { border-color: var(--accent-2); box-shadow: 0 0 0 3px var(--accent-soft); }
-.search svg { width: 16px; height: 16px; fill: none; stroke: var(--muted); stroke-width: 1.6; flex: none; }
+.search > svg { width: 16px; height: 16px; fill: none; stroke: var(--muted); stroke-width: 1.6; flex: none; }
+.search input::-webkit-search-cancel-button,
+.search input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; }
+.search__clear {
+  flex: none;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  color: var(--muted);
+  transition: background .25s, color .25s;
+}
+.search__clear:hover { background: var(--bg-3); color: var(--ink); }
+.search__clear svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; }
 .search input {
   border: 0;
   background: none;

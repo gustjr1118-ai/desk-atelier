@@ -194,6 +194,12 @@
       </div>`
     ).join("");
 
+    // 창 크기가 바뀌면 열린 패널 높이를 다시 계산
+    window.addEventListener("resize", () => {
+      const open = $(".acc.is-open", wrap);
+      if (open) $(".acc__panel", open).style.height = `${$(".acc__inner", open).offsetHeight}px`;
+    });
+
     $$(".acc__btn", wrap).forEach((btn) => {
       btn.addEventListener("click", () => {
         const item = btn.closest(".acc");
@@ -318,6 +324,7 @@
     state.q = "";
     state.sort = "curated";
     $("#searchInput").value = "";
+    $("#searchClear").hidden = true;
     $("#sortSelect").value = "curated";
     $$(".cat").forEach((b) => {
       const on = b.dataset.cat === "all";
@@ -608,8 +615,11 @@
 
     // 검색
     let searchTimer = 0;
-    $("#searchInput").addEventListener("input", (e) => {
+    const searchInput = $("#searchInput");
+    const searchClear = $("#searchClear");
+    searchInput.addEventListener("input", (e) => {
       const v = e.target.value;
+      searchClear.hidden = v.length === 0;
       window.clearTimeout(searchTimer);
       searchTimer = window.setTimeout(() => {
         state.q = v;
@@ -621,6 +631,14 @@
     $("#sortSelect").addEventListener("change", (e) => {
       state.sort = e.target.value;
       applyFilters();
+    });
+
+    searchClear.addEventListener("click", () => {
+      searchInput.value = "";
+      searchClear.hidden = true;
+      state.q = "";
+      applyFilters();
+      searchInput.focus();
     });
 
     $("#resetFilters").addEventListener("click", resetFilters);
