@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DESK ATELIER — 데스크테리어 편집숍</title>
+<meta name="description" content="책상은 하루의 절반이다. 모니터 조명부터 키보드, 충전, 무드 조명까지 — 스무 점의 데스크테리어 셀렉션과 셋업 제안.">
+<meta name="theme-color" content="#FBF8F3">
+<meta property="og:title" content="DESK ATELIER — 데스크테리어 편집숍">
+<meta property="og:description" content="스무 점의 데스크테리어 셀렉션. 선택 이유와 구매 전 체크포인트까지 담은 편집숍.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23201D19'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23D6B183' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- 상단 대가성 문구 -->
+<div class="notice" role="note">
+  <div class="wrap notice__in">
+    <span class="notice__dot" aria-hidden="true"></span>
+    <p>이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </div>
+</div>
+
+<header class="header" id="header">
+  <div class="wrap header__in">
+    <a class="brand" href="#top" aria-label="DESK ATELIER 홈">
+      <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="1" y="1" width="38" height="38" rx="9" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M9 27.5h22M13 27.5V15l7-4 7 4v12.5" fill="none" stroke="currentColor" stroke-width="1.3"/>
+        <path d="M17.5 27.5v-6h5v6" fill="none" stroke="currentColor" stroke-width="1.1"/>
+      </svg>
+      <span class="brand__txt">
+        <strong>DESK ATELIER</strong>
+        <em>데스크테리어 편집숍</em>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#collection">컬렉션</a>
+      <a href="#setup">셋업</a>
+      <a href="#guide">가이드</a>
+      <a href="#about">아틀리에</a>
+    </nav>
+
+    <div class="header__tools">
+      <button class="icon-btn theme-toggle" id="themeToggle" type="button"
+              aria-label="다크 톤으로 전환" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="i-sun"><circle cx="12" cy="12" r="4.2"/><g stroke-linecap="round"><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></g></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="i-moon"><path d="M20 14.2a8.2 8.2 0 1 1-10.2-10 6.6 6.6 0 0 0 10.2 10z"/></svg>
+      </button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="메뉴 열기">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="모바일 메뉴">
+    <a href="#collection">컬렉션 <span>COLLECTION</span></a>
+    <a href="#setup">셋업 <span>SETUPS</span></a>
+    <a href="#guide">가이드 <span>GUIDE</span></a>
+    <a href="#about">아틀리에 <span>ATELIER</span></a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ───────────────────────────── HERO ───────────────────────────── -->
+  <section class="hero" id="hero">
+    <div class="hero__light" id="heroLight" aria-hidden="true"></div>
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow" data-reveal>
+          <span class="eyebrow__line" aria-hidden="true"></span>
+          DESK ATELIER <span class="eyebrow__sep">/</span> 편집숍 쇼룸
+        </p>
+        <h1 class="hero__title" data-reveal data-delay="1">
+          <span>책상은,</span>
+          <span class="hero__title-em">하루의 절반이다.</span>
+        </h1>
+        <p class="hero__lede" data-reveal data-delay="2">
+          아침에 앉는 순간부터 밤에 일어설 때까지, 우리는 책상 위에서 하루를 씁니다.
+          스무 점의 셀렉션을 <em>선택 이유</em>와 <em>구매 전 체크포인트</em>까지 함께 골랐습니다.
+        </p>
+        <div class="hero__cta" data-reveal data-delay="3">
+          <a class="btn btn--solid" href="#collection">
+            컬렉션 둘러보기
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#setup">셋업 3안 보기</a>
+        </div>
+        <dl class="hero__stats" data-reveal data-delay="4">
+          <div><dt>셀렉션</dt><dd><span data-count="20">20</span><small>점</small></dd></div>
+          <div><dt>컬렉션</dt><dd><span data-count="5">5</span><small>개</small></dd></div>
+          <div><dt>셋업 제안</dt><dd><span data-count="3">3</span><small>안</small></dd></div>
+        </dl>
+      </div>
+
+      <div class="hero__stage" data-reveal data-delay="2">
+        <div class="showroom" id="showroom">
+          <div class="showroom__glow" aria-hidden="true"></div>
+          <!-- 데스크 셋업 일러스트 -->
+          <svg class="showroom__art" viewBox="0 0 900 620" role="img" aria-label="월넛 책상 위의 데스크 셋업 일러스트: 모니터와 라이트바, 모니터암, 키보드와 마우스, 3in1 충전기, 타공판, 무드등">
+            <defs>
+              <linearGradient id="wall" x1="0" y1="0" x2="0.4" y2="1">
+                <stop offset="0" stop-color="#F7F1E6"/><stop offset="0.6" stop-color="#EEE4D4"/><stop offset="1" stop-color="#E3D6C1"/>
+              </linearGradient>
+              <linearGradient id="deskTop" x1="0" y1="0" x2="0.2" y2="1">
+                <stop offset="0" stop-color="#C59B6F"/><stop offset="0.45" stop-color="#A87B4E"/><stop offset="1" stop-color="#8A613A"/>
+              </linearGradient>
+              <linearGradient id="deskEdge" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#96714A"/><stop offset="1" stop-color="#7A5535"/>
+              </linearGradient>
+              <linearGradient id="screenG" x1="0.1" y1="0" x2="0.7" y2="1">
+                <stop offset="0" stop-color="#4B5865"/><stop offset="0.55" stop-color="#33404B"/><stop offset="1" stop-color="#232C34"/>
+              </linearGradient>
+              <radialGradient id="lightPool" cx="0.5" cy="0.4" r="0.6">
+                <stop offset="0" stop-color="#FFDCA4" stop-opacity="0.85"/><stop offset="0.55" stop-color="#FFCB84" stop-opacity="0.32"/><stop offset="1" stop-color="#FFC172" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="roomGlow" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#FFE3B8" stop-opacity="0.5"/><stop offset="1" stop-color="#FFE3B8" stop-opacity="0"/>
+              </radialGradient>
+              <pattern id="pegHoles" width="26" height="26" patternUnits="userSpaceOnUse">
+                <circle cx="13" cy="13" r="2.6" fill="#C3B096" opacity="0.85"/>
+              </pattern>
+              <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="7"/>
+              </filter>
+            </defs>
+
+            <rect width="900" height="620" fill="url(#wall)"/>
+            <g transform="translate(450 330) scale(1.15) translate(-450 -330)">
+            <path d="M0 0h900v620H0z" fill="url(#roomGlow)" opacity="0.9"/>
+            <path d="M120 0 L520 0 L250 470 L0 470 Z" fill="#FFFDF7" opacity="0.28"/>
+
+            <!-- 벽 타공판 -->
+            <g>
+              <rect x="148" y="146" width="186" height="204" rx="8" fill="#F0E7D8"/>
+              <rect x="148" y="146" width="186" height="204" rx="8" fill="url(#pegHoles)"/>
+              <rect x="148" y="146" width="186" height="204" rx="8" fill="none" stroke="#9C7346" stroke-width="5.5"/>
+              <rect x="148" y="146" width="186" height="8" rx="4" fill="#D9B287" opacity="0.5"/>
+              <g>
+                <path d="M190 232 v -12 c0-24 18-38 30-38s30 14 30 38 v12" fill="none" stroke="#3E3A33" stroke-width="7" stroke-linecap="round"/>
+                <rect x="174" y="226" width="30" height="42" rx="13" fill="#3E3A33"/>
+                <rect x="236" y="226" width="30" height="42" rx="13" fill="#3E3A33"/>
+                <rect x="181" y="234" width="16" height="26" rx="8" fill="#6E685C" opacity="0.45"/>
+                <rect x="243" y="234" width="16" height="26" rx="8" fill="#6E685C" opacity="0.45"/>
+              </g>
+              <rect x="252" y="196" width="56" height="40" rx="3" fill="#FBF6EC" stroke="#D6C8B2"/>
+              <path d="M260 226c8-14 16-16 22-8s12 6 18-2v14h-40z" fill="#D9C7AC" opacity="0.9"/>
+              <rect x="250" y="272" width="78" height="7" rx="3.5" fill="#B98C61"/>
+              <g>
+                <rect x="268" y="250" width="26" height="22" rx="4" fill="#C9A87C"/>
+                <path d="M281 252c-9 0-14 5-14 11s6 9 14 9 14-3 14-9-5-11-14-11z" fill="#7C8471"/>
+                <path d="M281 252c-2-8-7-12-13-13 2 8 6 12 13 13z" fill="#8E967E"/>
+              </g>
+              <rect x="160" y="300" width="60" height="5" rx="2.5" fill="#C9A87C" opacity="0.8"/>
+              <rect x="168" y="278" width="44" height="22" rx="4" fill="#F7F1E6" stroke="#D6C8B2" opacity="0.9"/>
+            </g>
+
+            <!-- 모니터 그림자 -->
+            <ellipse cx="520" cy="468" rx="150" ry="14" fill="#5C4026" opacity="0.22" filter="url(#softShadow)"/>
+
+            <!-- 모니터암 -->
+            <g>
+              <rect x="694" y="376" width="13" height="96" rx="3" fill="#3B3934"/>
+              <path d="M700 384 L668 352" stroke="#3B3934" stroke-width="12" stroke-linecap="round"/>
+              <circle cx="668" cy="352" r="8" fill="#4C4A43"/>
+              <rect x="656" y="318" width="14" height="72" rx="4" fill="#4C4A43"/>
+              <path d="M698 424 l 22 26" stroke="#3B3934" stroke-width="10" stroke-linecap="round"/>
+              <rect x="712" y="446" width="52" height="26" rx="7" fill="#2F2D29"/>
+              <rect x="712" y="446" width="52" height="7" rx="3.5" fill="#4C4A43" opacity="0.7"/>
+              <circle cx="748" cy="470" r="6" fill="#8C8880"/>
+              <path d="M690 462 c -20 6 -34 0 -42-12" stroke="#2F2D29" stroke-width="2.4" fill="none" opacity="0.6"/>
+            </g>
+
+            <!-- 모니터 -->
+            <g>
+              <rect x="382" y="242" width="286" height="176" rx="9" fill="#2B2A26"/>
+              <rect x="390" y="250" width="270" height="160" rx="4" fill="url(#screenG)"/>
+              <path d="M390 250h270v42c-90 20-180 20-270 0z" fill="#FFFFFF" opacity="0.07"/>
+              <rect x="470" y="300" width="110" height="6" rx="3" fill="#F6E6CB" opacity="0.30"/>
+              <rect x="470" y="316" width="150" height="6" rx="3" fill="#F6E6CB" opacity="0.16"/>
+              <rect x="470" y="332" width="86" height="6" rx="3" fill="#F6E6CB" opacity="0.16"/>
+              <rect x="616" y="418" width="18" height="14" fill="#2B2A26"/>
+            </g>
+
+            <!-- 라이트바 -->
+            <g class="lampbar">
+              <rect x="372" y="224" width="306" height="15" rx="7.5" fill="#3A3B3D"/>
+              <rect x="376" y="225" width="298" height="5" rx="2.5" fill="#6E7176" opacity="0.8"/>
+              <rect x="386" y="235" width="278" height="3.6" rx="1.8" fill="#FFE3B4"/>
+            </g>
+            <path d="M392 239 L652 239 L716 452 L328 452 Z" fill="#FFD79B" opacity="0.13"/>
+            <ellipse cx="520" cy="452" rx="210" ry="30" fill="url(#lightPool)" opacity="0.55"/>
+
+            <!-- 책상 -->
+            <path d="M24 466 L876 466 L900 508 L0 508 Z" fill="url(#deskTop)"/>
+            <path d="M0 508 L900 508 L900 526 L0 526 Z" fill="url(#deskEdge)"/>
+            <path d="M24 466 L876 466 L886 480 L14 480 Z" fill="#D9B287" opacity="0.55"/>
+            <g fill="#6B4A2E">
+              <rect x="86" y="526" width="20" height="76" rx="4"/>
+              <rect x="792" y="526" width="20" height="76" rx="4"/>
+            </g>
+            <ellipse cx="450" cy="606" rx="380" ry="12" fill="#8A7358" opacity="0.18" filter="url(#softShadow)"/>
+            <ellipse cx="524" cy="474" rx="132" ry="9" fill="#4A3018" opacity="0.22" filter="url(#softShadow)"/>
+            <ellipse cx="326" cy="470" rx="56" ry="6" fill="#4A3018" opacity="0.16" filter="url(#softShadow)"/>
+
+            <!-- 데스크 패드 + 키보드 + 마우스 -->
+            <g>
+              <path d="M404 480 h 220 l 12 26 h -244 z" fill="#3E362C" opacity="0.35"/>
+              <rect x="420" y="482" width="152" height="26" rx="6" fill="#EFE8DB" stroke="#C9BFAE"/>
+              <g fill="#D8CEBD">
+                <rect x="428" y="487" width="12" height="7" rx="1.5"/><rect x="443" y="487" width="12" height="7" rx="1.5"/>
+                <rect x="458" y="487" width="12" height="7" rx="1.5"/><rect x="473" y="487" width="12" height="7" rx="1.5"/>
+                <rect x="488" y="487" width="12" height="7" rx="1.5"/><rect x="503" y="487" width="12" height="7" rx="1.5"/>
+                <rect x="518" y="487" width="12" height="7" rx="1.5"/><rect x="533" y="487" width="12" height="7" rx="1.5"/>
+                <rect x="548" y="487" width="16" height="7" rx="1.5"/>
+                <rect x="436" y="498" width="106" height="6" rx="1.5"/>
+              </g>
+              <path d="M594 506c0-12 10-19 21-19s21 7 21 19c0 10-9 15-21 15s-21-5-21-15z" fill="#EFE8DB" stroke="#C9BFAE"/>
+              <path d="M598 494c6-5 16-7 24-4" stroke="#C9BFAE" stroke-width="1.6" fill="none"/>
+            </g>
+
+            <!-- 무드등 (토스트) -->
+            <g>
+              <ellipse cx="326" cy="468" rx="40" ry="6" fill="#5C4026" opacity="0.22"/>
+              <path d="M296 468 C 285 468 280 459 284 450 C 287 443 291 441 291 434 C 291 420 303 411 316 414 C 322 403 337 398 347 403 C 356 398 369 403 374 413 C 386 410 399 420 399 434 C 399 441 403 443 406 450 C 410 459 405 468 394 468 Z" fill="#EBC898" stroke="#C08F5C" stroke-width="2.6"/>
+              <path d="M306 432 c 2-6 7-9 12-9" stroke="#FFF6E2" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.85"/>
+              <rect x="352" y="440" width="6" height="16" rx="3" fill="#3A3833" opacity="0.55"/>
+            </g>
+            <ellipse cx="346" cy="452" rx="82" ry="44" fill="url(#roomGlow)" opacity="0.85"/>
+
+            <!-- 컵 -->
+            <g>
+              <path d="M238 442h34v20c0 5-5 8-17 8s-17-3-17-8z" fill="#B08A5A"/>
+              <path d="M272 446c9 0 9 14 0 14" fill="none" stroke="#B08A5A" stroke-width="3"/>
+              <ellipse cx="255" cy="442" rx="17" ry="4" fill="#D6B183"/>
+            </g>
+
+            <!-- 3in1 충전기 -->
+            <g>
+              <ellipse cx="766" cy="470" rx="52" ry="7" fill="#5C4026" opacity="0.2"/>
+              <rect x="722" y="448" width="88" height="14" rx="6" fill="#33322E"/>
+              <rect x="760" y="414" width="8" height="38" fill="#3E3D38"/>
+              <rect x="744" y="368" width="44" height="62" rx="7" fill="#22211E"/>
+              <rect x="748" y="372" width="36" height="54" rx="4" fill="#3E4A55"/>
+              <circle cx="766" cy="384" r="2.4" fill="#8C8880"/>
+              <path d="M730 462 c14-6 26-2 30 8" stroke="#33322E" stroke-width="3" fill="none"/>
+              <circle cx="784" cy="455" r="7" fill="#3E3D38"/>
+              <circle cx="784" cy="455" r="4" fill="#D6B183" opacity="0.55"/>
+              <circle cx="738" cy="455" r="6" fill="#3E3D38"/>
+            </g>
+
+            <!-- 화분 -->
+            <g>
+              <path d="M84 466h48l-6 24H90z" fill="#B98C61"/>
+              <path d="M108 462c-2-16-10-24-22-26 4 14 10 22 22 26z" fill="#7C8471"/>
+              <path d="M108 462c2-18 10-28 24-30-4 16-12 26-24 30z" fill="#8E967E"/>
+              <path d="M108 464c0-14 2-24 0-32" stroke="#5F6B57" stroke-width="2"/>
+            </g>
+
+            <!-- 벽 액자 -->
+            <rect x="676" y="168" width="118" height="146" rx="3" fill="#FBF6EC" stroke="#B98C61" stroke-width="4"/>
+            <path d="M694 282c18-34 34-40 46-28s18 18 34 4v50H694z" fill="#D9C7AC" opacity="0.85"/>
+            <circle cx="722" cy="212" r="11" fill="#D6B183" opacity="0.8"/>
+            </g>
+          </svg>
+
+          <!-- 핫스팟 핀 -->
+          <div class="pins" id="pins" aria-label="셋업 구성품 바로가기"></div>
+
+          <div class="showroom__cap">
+            <span class="showroom__tag">
+              <span class="showroom__tag-no">SETUP 01</span>
+              <span class="showroom__tag-name">집중의 높이</span>
+            </span>
+            <span class="showroom__hint">핀을 눌러 구성품 확인</span>
+          </div>
+        </div>
+
+        <div class="stamp" aria-hidden="true">
+          <svg viewBox="0 0 140 140">
+            <defs><path id="stampPath" d="M70,70 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0"/></defs>
+            <text><textPath href="#stampPath">DESK ATELIER · CURATED DESK · SINCE 2026 · </textPath></text>
+          </svg>
+          <span class="stamp__center">DA</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── MARQUEE ─────────────────────────── -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>MONITOR LIGHT</span><i>·</i><span>WARM 2700K</span><i>·</i><span>WALNUT &amp; BRASS</span><i>·</i><span>CABLE-FREE DESK</span><i>·</i><span>20 CURATED PIECES</span><i>·</i>
+      <span>MONITOR LIGHT</span><i>·</i><span>WARM 2700K</span><i>·</i><span>WALNUT &amp; BRASS</span><i>·</i><span>CABLE-FREE DESK</span><i>·</i><span>20 CURATED PIECES</span><i>·</i>
+    </div>
+  </div>
+
+  <!-- ─────────────────────────── COLLECTION ─────────────────────────── -->
+  <section class="section section--collection" id="collection">
+    <div class="wrap">
+      <header class="sec-head">
+        <div>
+          <p class="eyebrow" data-reveal><span class="eyebrow__line" aria-hidden="true"></span>COLLECTION 01 — 05</p>
+          <h2 class="sec-title" data-reveal data-delay="1">스무 점의<br><em>셀렉션</em></h2>
+        </div>
+        <p class="sec-desc" data-reveal data-delay="2">
+          가격이 아니라 <strong>바꿀 수 있는 것</strong>을 기준으로 골랐습니다. 사진 한 장의 분위기보다
+          매일 손이 가는 순서, 선이 보이는지, 손목이 편한지를 먼저 봤습니다.
+        </p>
+      </header>
+
+      <div class="filters" data-reveal>
+        <div class="filters__cats" id="catTabs" role="tablist" aria-label="카테고리 필터"></div>
+
+        <div class="filters__row">
+          <div class="chips" id="priceChips" role="group" aria-label="가격대 필터">
+            <button class="chip is-active" data-price="all" type="button">전체 가격</button>
+            <button class="chip" data-price="low" type="button">2만 원 이하</button>
+            <button class="chip" data-price="mid" type="button">2~5만 원</button>
+            <button class="chip" data-price="high" type="button">5만 원 이상</button>
+          </div>
+
+          <div class="filters__right">
+            <label class="search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="M16 16l5 5"/></svg>
+              <input type="search" id="searchInput" placeholder="키보드, 조명, 충전…" aria-label="상품 검색" autocomplete="off">
+              <kbd>/</kbd>
+            </label>
+            <label class="sort">
+              <span class="visually-hidden">정렬</span>
+              <select id="sortSelect">
+                <option value="curated">추천순</option>
+                <option value="price-asc">낮은 가격</option>
+                <option value="price-desc">높은 가격</option>
+                <option value="name">이름순</option>
+              </select>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </label>
+          </div>
+        </div>
+
+        <div class="filters__meta">
+          <p id="resultCount" aria-live="polite">20점 전체</p>
+          <button class="link-btn" id="resetFilters" type="button" hidden>필터 초기화</button>
+        </div>
+      </div>
+
+      <div class="grid" id="productGrid"></div>
+      <p class="empty" id="emptyState" hidden>
+        <strong>조건에 맞는 상품이 없습니다.</strong>
+        검색어나 필터를 바꿔 보세요.
+      </p>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── SETUPS ─────────────────────────── -->
+  <section class="section section--setup" id="setup">
+    <div class="wrap">
+      <header class="sec-head sec-head--center">
+        <p class="eyebrow eyebrow--center" data-reveal><span class="eyebrow__line" aria-hidden="true"></span>THREE SETUPS<span class="eyebrow__line" aria-hidden="true"></span></p>
+        <h2 class="sec-title" data-reveal data-delay="1">하나씩 사는 것보다,<br><em>한 번에 정리하는</em> 세 가지</h2>
+        <p class="sec-desc sec-desc--center" data-reveal data-delay="2">이미 함께 쓰는 사람들이 많은 조합만 모았습니다. 합계 가격은 셋업에 담긴 세 점의 합입니다.</p>
+      </header>
+      <div class="setups" id="setupList"></div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── GUIDE ─────────────────────────── -->
+  <section class="section section--guide" id="guide">
+    <div class="wrap guide__grid">
+      <div class="guide__intro">
+        <p class="eyebrow" data-reveal><span class="eyebrow__line" aria-hidden="true"></span>BUYING GUIDE</p>
+        <h2 class="sec-title" data-reveal data-delay="1">사기 전에<br><em>읽는 네 가지</em></h2>
+        <p class="sec-desc" data-reveal data-delay="2">
+          데스크테리어는 취향의 문제처럼 보이지만, 실제로는 치수의 문제입니다.
+          책상 폭, 모니터 두께, 상판 두께 — 세 가지만 재 두면 대부분의 실패를 막을 수 있습니다.
+        </p>
+        <a class="btn btn--ghost btn--sm" href="#collection" data-reveal data-delay="3">셀렉션에서 다시 고르기</a>
+      </div>
+      <div class="accordion" id="accordion" data-reveal data-delay="2"></div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── ABOUT ─────────────────────────── -->
+  <section class="section section--about" id="about">
+    <div class="wrap about__in">
+      <p class="eyebrow eyebrow--center" data-reveal><span class="eyebrow__line" aria-hidden="true"></span>ATELIER NOTE</p>
+      <blockquote class="about__quote" data-reveal data-delay="1">
+        “좋은 책상은 비싼 책상이 아니라,<br>
+        <em>손이 가는 자리에 물건이 있는 책상</em>이다.”
+      </blockquote>
+      <p class="about__body" data-reveal data-delay="2">
+        DESK ATELIER는 쿠팡에서 판매되는 데스크테리어 제품을 직접 골라 소개하는 편집숍입니다.
+        모든 상품에는 왜 이 제품을 골랐는지, 사기 전에 무엇을 확인해야 하는지를 적어 두었습니다.
+        제품 이미지는 분위기를 전하기 위해 그린 편집용 일러스트이며, 실제 상품과 모습이 다를 수 있습니다.
+      </p>
+      <div class="disclosure" data-reveal data-delay="3">
+        <span class="disclosure__label">공정위 고지</span>
+        <p>이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__in">
+    <div class="footer__brand">
+      <strong>DESK ATELIER</strong>
+      <p>데스크테리어 편집숍 · 스무 점의 셀렉션<br><span id="updatedAt">업데이트 2026.12</span></p>
+    </div>
+    <nav class="footer__nav" aria-label="푸터 메뉴">
+      <a href="#collection">컬렉션</a>
+      <a href="#setup">셋업</a>
+      <a href="#guide">가이드</a>
+      <a href="#about">아틀리에</a>
+    </nav>
+    <div class="footer__note">
+      <p>이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      <p class="footer__fine">표기 가격은 작성 시점의 판매가를 참고한 대략적인 금액이며, 실제 가격은 판매처·옵션·시점에 따라 달라집니다. 제품 이미지는 편집용 일러스트입니다.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ─────────────────────────── MODAL ─────────────────────────── -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__panel" role="document">
+    <button class="modal__close" type="button" data-close aria-label="상세 닫기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="modal__scroll" id="modalScroll">
+      <div class="modal__media">
+        <img id="modalImg" src="" alt="">
+        <span class="modal__no" id="modalNo">NO.01</span>
+      </div>
+      <div class="modal__body">
+        <p class="modal__eyebrow" id="modalCat">MONITOR &amp; LIGHT</p>
+        <h3 class="modal__title" id="modalTitle">상품명</h3>
+        <p class="modal__tagline" id="modalTagline"></p>
+        <div class="modal__price">
+          <strong id="modalPrice">0원</strong>
+          <span id="modalPriceNote"></span>
+        </div>
+
+        <div class="modal__block">
+          <h4>이 제품을 고른 이유</h4>
+          <ul class="reasons" id="modalReasons"></ul>
+        </div>
+
+        <div class="modal__block">
+          <h4>구매 전 체크포인트</h4>
+          <ol class="checkpoints" id="modalCheckpoints"></ol>
+        </div>
+
+        <div class="modal__block" id="modalSpecsWrap">
+          <h4>한눈에 보기</h4>
+          <dl class="specs" id="modalSpecs"></dl>
+        </div>
+
+        <div class="modal__block" id="modalComboWrap">
+          <h4>함께 두면 좋은 조합</h4>
+          <div class="combo" id="modalCombo"></div>
+        </div>
+
+        <div class="modal__cta">
+          <a class="btn btn--solid btn--wide" id="modalBuy" href="#" target="_blank" rel="nofollow sponsored noopener">
+            쿠팡에서 보기
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </a>
+          <p class="modal__fine">파트너스 링크 · 구매 시 사이트에 일정액의 수수료가 지급되며, 구매 가격은 동일합니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="data/products.fallback.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

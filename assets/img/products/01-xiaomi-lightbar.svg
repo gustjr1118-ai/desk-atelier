@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" width="640" height="440" role="img" aria-label="모니터 위에 장착된 라이트바 제품 일러스트">
+<defs>
+  <linearGradient id="paper" x1="0" y1="0" x2="0.9" y2="1">
+    <stop offset="0" stop-color="#F8F3EA"/><stop offset="0.55" stop-color="#F0E8DB"/><stop offset="1" stop-color="#E3D6C3"/>
+  </linearGradient>
+  <radialGradient id="vign" cx="0.5" cy="0.42" r="0.72">
+    <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.55"/><stop offset="1" stop-color="#C6B49B" stop-opacity="0.16"/>
+  </radialGradient>
+  <linearGradient id="screen" x1="0" y1="0" x2="0.6" y2="1">
+    <stop offset="0" stop-color="#46525D"/><stop offset="1" stop-color="#222A31"/>
+  </linearGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2="0.2" y2="1">
+    <stop offset="0" stop-color="#E4E5E6"/><stop offset="0.45" stop-color="#BFC2C6"/><stop offset="1" stop-color="#9AA0A6"/>
+  </linearGradient>
+  <linearGradient id="metal_d" x1="0" y1="0" x2="0.3" y2="1">
+    <stop offset="0" stop-color="#5A5D61"/><stop offset="1" stop-color="#33363A"/>
+  </linearGradient>
+  <linearGradient id="wood" x1="0" y1="0" x2="0.3" y2="1">
+    <stop offset="0" stop-color="#BE9164"/><stop offset="0.5" stop-color="#A17648"/><stop offset="1" stop-color="#7E5A38"/>
+  </linearGradient>
+  <linearGradient id="wood_t" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#CCA277"/><stop offset="1" stop-color="#A87C52"/>
+  </linearGradient>
+  <linearGradient id="ivory" x1="0" y1="0" x2="0.25" y2="1">
+    <stop offset="0" stop-color="#FDFAF4"/><stop offset="0.6" stop-color="#EDE6D9"/><stop offset="1" stop-color="#D8CDBA"/>
+  </linearGradient>
+  <linearGradient id="graphite" x1="0" y1="0" x2="0.3" y2="1">
+    <stop offset="0" stop-color="#514D45"/><stop offset="0.45" stop-color="#35322C"/><stop offset="1" stop-color="#211F1B"/>
+  </linearGradient>
+  <radialGradient id="warm" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#FFDCA4" stop-opacity="0.95"/><stop offset="0.55" stop-color="#FFCB84" stop-opacity="0.42"/><stop offset="1" stop-color="#FFC172" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#FFE6BE"/><stop offset="0.55" stop-color="#F6C179"/><stop offset="1" stop-color="#E39A52"/>
+  </radialGradient>
+  <linearGradient id="grille" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#6B543B"/><stop offset="1" stop-color="#8A6B49"/>
+  </linearGradient>
+  <filter id="blur" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="10"/>
+  </filter>
+  <filter id="blur_s" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="4"/>
+  </filter>
+  <filter id="blur_xl" x="-60%" y="-60%" width="220%" height="220%">
+    <feGaussianBlur stdDeviation="22"/>
+  </filter>
+</defs>
+<rect width="640" height="440" fill="url(#paper)"/>
+<rect width="640" height="440" fill="url(#vign)"/>
+<rect x="10.5" y="10.5" width="619" height="419" rx="14" fill="none" stroke="#B9A68C" stroke-opacity="0.35"/>
+<ellipse cx="320" cy="356" rx="170" ry="18" fill="#8A7358" opacity="0.42" filter="url(#blur)"/>
+<ellipse cx="320" cy="330" rx="215" ry="46" fill="url(#warm)" opacity="0.75"/>
+<rect x="238" y="318" width="164" height="12" rx="6" fill="#3B3831"/>
+<rect x="308" y="292" width="24" height="34" fill="#4C4841"/>
+<rect x="168" y="138" width="304" height="164" rx="10" fill="#35322C"/>
+<rect x="176" y="146" width="288" height="146" rx="6" fill="url(#screen)"/>
+<path d="M176 146h288v52c-96 26-192 26-288 0z" fill="#ffffff" opacity="0.05"/>
+<rect x="156" y="120" width="328" height="17" rx="8.5" fill="#3B3831"/>
+<rect x="160" y="121" width="320" height="6" rx="3" fill="#4C4841" opacity="0.85"/>
+<rect x="172" y="132" width="296" height="4" rx="2" fill="#FFDCA4" opacity="0.9"/>
+<path d="M176 136 L464 136 L556 318 L84 318 Z" fill="#FFD79B" opacity="0.14"/>
+<path d="M210 136 L430 136 L486 300 L154 300 Z" fill="#FFD79B" opacity="0.12"/>
+<ellipse cx="320" cy="318" rx="196" ry="26" fill="url(#warm)" opacity="0.55"/>
+<g>
+  <rect x="512" y="252" width="46" height="66" rx="10" fill="#3B3831"/>
+  <rect x="516" y="256" width="38" height="58" rx="8" fill="#4C4841"/>
+  <circle cx="535" cy="278" r="13" fill="#D6B183"/>
+  <circle cx="535" cy="278" r="13" fill="none" stroke="#B08A5A" stroke-width="1.4"/>
+  <rect x="530" y="299" width="10" height="3" rx="1.5" fill="#FBF6EC" opacity="0.6"/>
+</g>
+
+</svg>

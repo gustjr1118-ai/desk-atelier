@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" width="640" height="440" role="img" aria-label="선라이즈 무선충전 스피커 무드등 일러스트">
+<defs>
+  <linearGradient id="paper" x1="0" y1="0" x2="0.9" y2="1">
+    <stop offset="0" stop-color="#F8F3EA"/><stop offset="0.55" stop-color="#F0E8DB"/><stop offset="1" stop-color="#E3D6C3"/>
+  </linearGradient>
+  <radialGradient id="vign" cx="0.5" cy="0.42" r="0.72">
+    <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.55"/><stop offset="1" stop-color="#C6B49B" stop-opacity="0.16"/>
+  </radialGradient>
+  <linearGradient id="screen" x1="0" y1="0" x2="0.6" y2="1">
+    <stop offset="0" stop-color="#46525D"/><stop offset="1" stop-color="#222A31"/>
+  </linearGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2="0.2" y2="1">
+    <stop offset="0" stop-color="#E4E5E6"/><stop offset="0.45" stop-color="#BFC2C6"/><stop offset="1" stop-color="#9AA0A6"/>
+  </linearGradient>
+  <linearGradient id="metal_d" x1="0" y1="0" x2="0.3" y2="1">
+    <stop offset="0" stop-color="#5A5D61"/><stop offset="1" stop-color="#33363A"/>
+  </linearGradient>
+  <linearGradient id="wood" x1="0" y1="0" x2="0.3" y2="1">
+    <stop offset="0" stop-color="#BE9164"/><stop offset="0.5" stop-color="#A17648"/><stop offset="1" stop-color="#7E5A38"/>
+  </linearGradient>
+  <linearGradient id="wood_t" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#CCA277"/><stop offset="1" stop-color="#A87C52"/>
+  </linearGradient>
+  <linearGradient id="ivory" x1="0" y1="0" x2="0.25" y2="1">
+    <stop offset="0" stop-color="#FDFAF4"/><stop offset="0.6" stop-color="#EDE6D9"/><stop offset="1" stop-color="#D8CDBA"/>
+  </linearGradient>
+  <linearGradient id="graphite" x1="0" y1="0" x2="0.3" y2="1">
+    <stop offset="0" stop-color="#514D45"/><stop offset="0.45" stop-color="#35322C"/><stop offset="1" stop-color="#211F1B"/>
+  </linearGradient>
+  <radialGradient id="warm" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#FFDCA4" stop-opacity="0.95"/><stop offset="0.55" stop-color="#FFCB84" stop-opacity="0.42"/><stop offset="1" stop-color="#FFC172" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#FFE6BE"/><stop offset="0.55" stop-color="#F6C179"/><stop offset="1" stop-color="#E39A52"/>
+  </radialGradient>
+  <linearGradient id="grille" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#6B543B"/><stop offset="1" stop-color="#8A6B49"/>
+  </linearGradient>
+  <filter id="blur" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="10"/>
+  </filter>
+  <filter id="blur_s" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="4"/>
+  </filter>
+  <filter id="blur_xl" x="-60%" y="-60%" width="220%" height="220%">
+    <feGaussianBlur stdDeviation="22"/>
+  </filter>
+</defs>
+<rect width="640" height="440" fill="url(#paper)"/>
+<rect width="640" height="440" fill="url(#vign)"/>
+<rect x="10.5" y="10.5" width="619" height="419" rx="14" fill="none" stroke="#B9A68C" stroke-opacity="0.35"/>
+<ellipse cx="320" cy="356" rx="170" ry="18" fill="#8A7358" opacity="0.42" filter="url(#blur)"/>
+<clipPath id="face"><rect x="236" y="154" width="160" height="170" rx="22"/></clipPath>
+<ellipse cx="318" cy="250" rx="180" ry="140" fill="url(#warm)" opacity="0.5"/>
+<rect x="228" y="146" width="176" height="186" rx="26" fill="#37363D"/>
+<rect x="236" y="154" width="160" height="170" rx="22" fill="#26252B"/>
+<g clip-path="url(#face)">
+  <circle cx="316" cy="276" r="58" fill="url(#sun)"/>
+  <g stroke="#F7D3A0" stroke-width="2" opacity="0.35">
+    <line x1="316" y1="196" x2="316" y2="182"/><line x1="380" y1="276" x2="396" y2="276"/>
+    <line x1="252" y1="276" x2="236" y2="276"/><line x1="270" y1="222" x2="260" y2="212"/>
+    <line x1="362" y1="222" x2="372" y2="212"/>
+  </g>
+  <rect x="236" y="276" width="160" height="48" fill="#1E1D23"/>
+</g>
+<path d="M236 276 h 160" stroke="#3A3942" stroke-width="2.5"/>
+<text x="316" y="306" font-family="'Courier New',monospace" font-size="19" letter-spacing="3" text-anchor="middle" fill="#E7C79C">07:20</text>
+<ellipse cx="316" cy="336" rx="94" ry="10" fill="#2A2930"/>
+<g transform="rotate(-8 466 262)">
+  <rect x="430" y="196" width="72" height="126" rx="12" fill="#26241F"/>
+  <rect x="435" y="201" width="62" height="116" rx="8" fill="#0F1113"/>
+  <rect x="435" y="201" width="62" height="116" rx="8" fill="url(#screen)" opacity="0.45"/>
+  <circle cx="466" cy="238" r="11" fill="none" stroke="#D6B183" stroke-width="1.6" opacity="0.55"/>
+</g>
+<path d="M438 214 c -18-8 -34-2 -36 12" stroke="#2B2A30" stroke-width="4" fill="none" opacity="0.4"/>
+
+</svg>
