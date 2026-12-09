@@ -1369,6 +1369,45 @@ html[data-theme="dark"] .footer { background: #080807; }
 .footer__note p { margin: 0 0 6px; font-size: 10.5px; line-height: 1.7; color: rgba(247, 243, 235, .62); }
 .footer__note .footer__fine { color: rgba(247, 243, 235, .38); font-size: 10px; }
 
+/* 푸터 방문자 카운터 */
+.footer__stats {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px 9px;
+  margin-top: 2px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(247, 243, 235, .14);
+  font-family: var(--f-en);
+  font-size: 9.5px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(247, 243, 235, .42);
+}
+.footer__stats-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px rgba(229, 64, 15, .16);
+  animation: visitPulse 2.6s ease-in-out infinite;
+}
+@keyframes visitPulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(229, 64, 15, .16); }
+  50% { box-shadow: 0 0 0 5px rgba(229, 64, 15, .06); }
+}
+.footer__stat { display: inline-flex; align-items: baseline; gap: 6px; }
+.footer__stat em { font-style: normal; color: rgba(247, 243, 235, .38); }
+.footer__stat b {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  color: #F7F3EB;
+  font-variant-numeric: tabular-nums;
+}
+.footer__stat-sep { color: rgba(247, 243, 235, .22); }
+.footer__stats-label { color: rgba(247, 243, 235, .3); }
+
 /* ---------------- modal (상세 바텀시트) ---------------- */
 .modal {
   position: fixed;
@@ -1718,6 +1757,7 @@ html[data-theme="dark"] .footer { background: #080807; }
   .footer { padding: 44px 0 38px; }
   .footer__in { grid-template-columns: 1fr auto; gap: 26px 40px; align-items: start; }
   .footer__note { grid-column: 1 / -1; }
+  .footer__stats { grid-column: 1 / -1; }
 
   /* modal — 중앙 다이얼로그 */
   .modal { align-items: center; padding: 32px; }
@@ -1969,6 +2009,11 @@ html[data-theme="dark"] .pdfcard { background: #171613; }
 }
 .pdfcard__preview:hover { color: var(--ink); }
 
+/* 1종만 노출될 때 — 단독 카드가 도크 폭을 꽉 채우고, 스와이프 힌트도 숨깁니다. */
+.pdfdock.is-single .pdfdock__hint { display: none; }
+.pdfdock.is-single .pdfrail { scroll-snap-type: none; }
+.pdfdock.is-single .pdfcard { flex: 1 1 100%; max-width: none; width: 100%; }
+
 /* ---------------- 공정위 상단 고지 (한 줄) ---------------- */
 .notice-strip {
   background: var(--bg-2);
@@ -2087,6 +2132,23 @@ html[data-theme="dark"] .card__nv { background: #12261A; color: #4ADE80; }
   .pdfcard__thumb { width: 52px; height: 74px; }
   .pdfcard__title { font-size: 12px; }
 
+  /* 1종 단독 — 데스크톱은 텍스트 왼쪽·버튼 오른쪽의 가로 배너형 카드 */
+  .pdfdock.is-single .pdfrail { grid-template-columns: minmax(0, 1fr); }
+  .pdfdock.is-single .pdfcard { gap: 16px; padding: 12px 18px; min-height: 96px; }
+  .pdfdock.is-single .pdfcard__thumb { width: 56px; height: 80px; }
+  .pdfdock.is-single .pdfcard__meta {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "vol actions" "title actions" "sub actions";
+    align-content: center;
+    column-gap: 24px;
+    height: auto;
+  }
+  .pdfdock.is-single .pdfcard__vol { grid-area: vol; font-size: 10.5px; }
+  .pdfdock.is-single .pdfcard__title { grid-area: title; font-size: 14.5px; -webkit-line-clamp: 1; }
+  .pdfdock.is-single .pdfcard__sub { grid-area: sub; }
+  .pdfdock.is-single .pdfcard__actions { grid-area: actions; align-self: center; margin-top: 0; gap: 12px; }
+
   .notice-strip .wrap { min-height: 32px; }
   .notice-strip p { font-size: 10.5px; }
 
@@ -2129,6 +2191,10 @@ html[data-theme="dark"] .card__nv { background: #12261A; color: #4ADE80; }
   .pdfcard { min-height: 96px; }
   .pdfcard__thumb { width: 54px; height: 76px; }
   .pdfcard__title { font-size: 12.5px; }
+  .pdfdock.is-single .pdfcard { padding: 14px 22px; }
+  .pdfdock.is-single .pdfcard__thumb { width: 62px; height: 88px; }
+  .pdfdock.is-single .pdfcard__title { font-size: 16px; }
+  .pdfdock.is-single .pdfcard__actions { gap: 14px; }
 }
 
 @media (max-width: 399px) {

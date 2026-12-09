@@ -5,8 +5,8 @@
 
 - 콘셉트: **화이트·블랙 + 탠저린 포인트의 영한 셀렉트숍** (모바일 퍼스트)
 - 타이포그래피: **Pretendard**(본문·한글) + **Space Grotesk**(영문·숫자). 헤드라인 700~800 굵기, 좁은 자간
-- 모바일: **슬림 도크형 첫 화면** — 52px 컴팩트 상단바 → **무료 PDF 4종 슬림 도크**(가로 스와이프) → 카테고리 칩 + **2열 상품 그리드**가 스크롤 없이 바로 보입니다. 상세는 **바텀시트**(하단 CTA 고정)
-- 데스크톱: 3~4열 그리드, PDF 도크 4열(auto-fit · 238px 기준), 상세는 중앙 다이얼로그
+- 모바일: **슬림 도크형 첫 화면** — 52px 컴팩트 상단바 → **무료 PDF 슬림 도크**(현재 1종 단독 노출, 2종부터 가로 스와이프) → 카테고리 칩 + **2열 상품 그리드**가 스크롤 없이 바로 보입니다. 상세는 **바텀시트**(하단 CTA 고정)
+- 데스크톱: 3~4열 그리드, PDF 도크 auto-fit(238px 기준 · 1종이면 가로 배너형 단독 카드), 상세는 중앙 다이얼로그
 - 라이트/다크 톤 전환 (토글, `localStorage` 저장 · 기본 라이트)
 - 20개 셀렉션 · 5개 카테고리 · 3개 셋업 제안
 
@@ -165,15 +165,17 @@ python3 tools/qa.py               # 검수 + preview/ v2 스크린샷 재생성 
 
 - 카테고리: `categories` 배열에 `{ "id", "no", "label", "short", "en", "desc" }` 추가 → 탭과 필터가 자동 생성됩니다. `short`는 모바일 칩에 쓰는 짧은 이름입니다.
 - 셋업: `bundles` 배열에 `{ "id", "no", "name", "subtitle", "items": [id…], "note" }` 추가. 합계 금액은 자동 계산됩니다.
+- 푸터 방문자 카운터: `abacus.jasoncameron.dev`(무료·키 불필요·CORS 허용)의 `hit`/`get`을 씁니다. 같은 탭 새로고침 시 중복 +1을 막으려고 `sessionStorage`(`desk-atelier-visit`)로 한 번만 `hit` 합니다. 키는 `desk-atelier/visits`(누적), `desk-atelier/day-YYYYMMDD`(오늘)이고, API가 죽으면 푸터 카운터가 조용히 숨습니다.
 
 ### 3-5. 무료 PDF 추가 (Vol.05 …)
 
 1. PDF를 `assets/pdfs/`에 넣고, 표지 이미지를 폭 240px WebP로 만들어 `assets/thumbs/`에 둡니다.
-2. `data/pdfs.json`의 `items` 배열에 항목을 추가합니다.
+2. `data/pdfs.json`의 `items` 배열에 항목을 추가합니다. 노출 순서는 `order` 값(없으면 배열 순서)을 따릅니다. 항목이 1개면 도크가 단독 카드 레이아웃(`.pdfdock.is-single`)으로 자동 전환됩니다.
 
 ```json
 {
-  "id": "vol04",
+  "id": "vol05",
+  "order": 2,
   "vol": "VOL.05",
   "pages": 8,
   "title": "카드에 보이는 제목",
@@ -243,10 +245,14 @@ python3 tools/qa.py
 
 - 로컬 HTTP 서버를 임시로 띄우고 Playwright로 **모바일(390×844) 우선**, 데스크톱(1280×800), 태블릿(768), 320px를 촬영합니다.
 - 검사 항목: 콘솔 에러, 페이지 에러, 깨진 이미지, 가로 스크롤, 2열/3열/4열 그리드,
-  390×844 첫 화면의 카드 2~4장 완전 노출, PDF 카드 높이 88~96px·응답 200·표지 썸네일·`download` 속성,
-  스티키 상단바 위치, 필터 바텀시트 열기·적용·초기화, 상세 바텀시트·듀얼 버튼, 카드 구매 버튼 새 탭.
-- 스크린샷: `preview/v3-mobile-first.png`, `v3-mobile-filter.png`, `v3-mobile-detail.png`,
-  `v3-desktop.png`, `v3-tablet.png`, `v3-mobile-320.png`. 서버는 스크립트가 끝나면 자동 종료됩니다.
+  390×844 첫 화면의 카드 2~4장 완전 노출, PDF 1종 단독 카드(도크 폭 채움·가로 스크롤 없음·힌트 숨김),
+  PDF 카드 높이 88~96px·응답 200·표지 썸네일·`download` 속성,
+  스티키 상단바 위치, 필터 바텀시트 열기·적용·초기화, 상세 바텀시트·듀얼 버튼, 카드 구매 버튼 새 탭,
+  푸터 방문자 카운터(표시·새로고침 시 `hit` 없이 `get`만·API 실패 시 숨김).
+   QA 중에는 카운터 응답을 가로채 실제 방문 수를 올리지 않습니다.
+- 스크린샷: `preview/v5-mobile-first.png`, `v5-mobile-filter.png`, `v5-mobile-detail.png`,
+  `v5-desktop.png`, `v5-tablet.png`, `v5-mobile-320.png`, `v5-mobile-footer.png`, `v5-desktop-footer.png`,
+  `v5-counter-mobile.png`, `v5-counter-desktop.png`. 서버는 스크립트가 끝나면 자동 종료됩니다.
 - `preview/`는 `.gitignore`에 들어 있어 저장소에는 올라가지 않습니다.
 
 ## 7. 참고

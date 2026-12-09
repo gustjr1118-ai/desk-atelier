@@ -94,12 +94,17 @@
   function renderPdfs(data) {
     const rail = $("#pdfRail");
     if (!rail) return;
+    const dock = $("#pdf");
     if (!data) {
-      const dock = $("#pdf");
       if (dock) dock.hidden = true;
       return;
     }
-    rail.innerHTML = data.items
+    // order 값이 있으면 그 순서대로, 없으면 배열 순서대로 노출합니다.
+    const items = data.items
+      .slice()
+      .sort((a, b) => (a.order == null ? 999 : a.order) - (b.order == null ? 999 : b.order));
+
+    rail.innerHTML = items
       .map((it) => {
         const fileName = String(it.file || "").split("/").pop();
         return `<article class="pdfcard" style="--pdf-accent:${esc(it.accent || "#2B31D6")};--surface-pdf:${esc(it.accentSoft || "#FCFBF8")}">
@@ -118,6 +123,10 @@
         </article>`;
       })
       .join("");
+
+    // 1종만 있을 때는 "옆으로 넘기기" 힌트·가로 스와이프 없이 단독 카드로 꽉 차게.
+    if (dock) dock.classList.toggle("is-single", items.length === 1);
+    rail.setAttribute("aria-label", `무료 PDF ${items.length}종`);
   }
 
   /* ---------------------------------------------------------- render: category tabs */
@@ -847,6 +856,85 @@
     });
   }
 
+  /* ---------------------------------------------------------- 방문자 카운터 */
+  // 무료 공개 카운터(abacus.jasoncameron.dev · 키 불필요 · CORS 허용)로
+  // Today(일별 키) / Total(누적 키)을 푸터에 표시합니다.
+  // 같은 탭에서 새로고침할 때는 sessionStorage로 판단해 한 번만 +1(/hit)하고,
+  // 그 뒤에는 현재 값 조회(/get)만 합니다. 실패하면 소리 없이 숨깁니다.
+  const VISIT_NS = "desk-atelier";
+  const VISIT_API = "https://abacus.jasoncameron.dev";
+  const VISIT_FLAG = "desk-atelier-visit";
+
+  function dailyVisitKey() {
+    let ymd = "";
+    try {
+      ymd = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" }); // 2026-12-09
+    } catch (e) {
+      ymd = "";
+    }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(ymd)) {
+      const d = new Date();
+      ymd = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+    return `day-${ymd.replace(/-/g, "")}`;
+  }
+
+  async function visitCount(kind, key) {
+    const ctl = typeof AbortController === "function" ? new AbortController() : null;
+    const timer = ctl ? setTimeout(() => ctl.abort(), 6000) : null;
+    try {
+      const res = await fetch(`${VISIT_API}/${kind}/${VISIT_NS}/${key}`, {
+        cache: "no-store",
+        signal: ctl ? ctl.signal : undefined
+      });
+      if (!res.ok) return null;
+      const json = await res.json();
+      const value = Number(json && json.value);
+      return Number.isFinite(value) && value >= 0 ? value : null;
+    } catch (e) {
+      return null;
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  async function initVisitorCounter() {
+    const box = $("#footerStats");
+    if (!box) return;
+
+    let seen = false;
+    try {
+      seen = Boolean(sessionStorage.getItem(VISIT_FLAG));
+    } catch (e) {
+      seen = false; // 시크릿 모드 등 저장소를 못 쓰면 매번 +1
+    }
+
+    const kind = seen ? "get" : "hit";
+    const [total, today] = await Promise.all([visitCount(kind, "visits"), visitCount(kind, dailyVisitKey())]);
+    if (total == null) return; // API가 응답하지 않으면 카운터를 숨김
+
+    if (!seen) {
+      try {
+        sessionStorage.setItem(VISIT_FLAG, String(total));
+      } catch (e) { /* noop */ }
+    }
+
+    const fmt = (n) => n.toLocaleString("en-US");
+    const totalEl = $("#visitTotal");
+    const todayEl = $("#visitToday");
+    const todayWrap = $("#visitTodayWrap");
+    const sep = box.querySelector(".footer__stat-sep");
+
+    if (totalEl) totalEl.textContent = fmt(total);
+    if (today != null && todayEl) {
+      todayEl.textContent = fmt(today);
+    } else {
+      if (todayWrap) todayWrap.hidden = true;
+      if (sep) sep.hidden = true;
+    }
+    box.hidden = false;
+  }
+
   /* ---------------------------------------------------------- boot */
   async function boot() {
     initTheme();
@@ -855,6 +943,7 @@
     bindEvents();
 
     renderPdfs(await loadPdfs());
+    initVisitorCounter();
 
     try {
       DATA = await loadData();

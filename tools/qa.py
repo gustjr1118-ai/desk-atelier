@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""DESK ATELIER — v3 슬림 허브 검수 스크립트
+"""DESK ATELIER — v5 슬림 허브 검수 스크립트
 
 정적 서버를 띄우고 Playwright로 실제 화면을 촬영·검증합니다.
   python3 tools/qa.py
 
+v5 = 무료 PDF 1종(ChatGPT dot 200% 가이드) 단독 노출 레이아웃
+
 검사 항목
   · 콘솔/페이지 에러, 가로 스크롤, 깨진 이미지
-  · 390×844 첫 화면: PDF 도크 4장 + 카드 2~4장 완전 노출
-  · PDF 4종 HTTP 200 · 표지 썸네일 로드 · download 속성
+  · 390×844 첫 화면: PDF 도크 단독 카드 1장 + 상품 카드 2~4장 완전 노출
+  · 1종 카드가 모바일·데스크톱 모두 도크 폭을 꽉 채우고, 스와이프 힌트는 숨김
+  · PDF 1종 HTTP 200 · 표지 썸네일 로드 · download 속성
   · 필터 바텀시트 열기/적용/초기화, 상세 바텀시트, 카드 구매 버튼 새 탭
   · 1280×800 / 768 / 320 레이아웃과 스크린샷
 """
@@ -24,10 +27,10 @@ from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PREVIEW = os.path.join(ROOT, "preview")
 SHOTS = {
-    "390": "v3-mobile-first.png",
-    "1280": "v3-desktop.png",
-    "768": "v3-tablet.png",
-    "320": "v3-mobile-320.png",
+    "390": "v5-mobile-first.png",
+    "1280": "v5-desktop.png",
+    "768": "v5-tablet.png",
+    "320": "v5-mobile-320.png",
 }
 
 
@@ -63,7 +66,12 @@ LAYOUT_JS = """() => {
     gridTop: Math.round(pick('.grid').getBoundingClientRect().top),
     columns: getComputedStyle(pick('.grid')).gridTemplateColumns.split(' ').length,
     pdfCards: document.querySelectorAll('.pdfcard').length,
-    pdfRailScroll: pick('.pdfrail').scrollWidth > pick('.pdfrail').clientWidth,
+    pdfRailScroll: pick('.pdfrail').scrollWidth > pick('.pdfrail').clientWidth + 1,
+    pdfSingle: pick('#pdf').classList.contains('is-single'),
+    pdfHintVisible: pick('.pdfdock__hint') ? getComputedStyle(pick('.pdfdock__hint')).display !== 'none' : false,
+    pdfCardW: Math.round((pick('.pdfcard') || {getBoundingClientRect: () => ({width: 0})}).getBoundingClientRect().width),
+    pdfRailW: Math.round(pick('.pdfrail').getBoundingClientRect().width),
+    pdfRailInnerW: Math.round(pick('.pdfrail').clientWidth - (parseFloat(getComputedStyle(pick('.pdfrail')).paddingLeft) + parseFloat(getComputedStyle(pick('.pdfrail')).paddingRight))),
     cardCount: cards.length,
     fullyVisible: cards.filter(c => c.top < vh && c.bottom <= vh).length,
     touched: cards.filter(c => c.top < vh).length,
@@ -97,10 +105,45 @@ TOUCH_JS = """() => {
 }"""
 
 
+VISIT_GLOB = "https://abacus.jasoncameron.dev/**"
+
+
+def stub_visits(pg, calls, total=1234, today=56, status=200):
+    """QA 중에는 실제 방문자 카운터를 건들지 않도록 응답을 가로챕니다."""
+
+    def handler(route):
+        u = route.request.url
+        calls.append("hit" if "/hit/" in u else "get")
+        if status != 200:
+            route.fulfill(status=status, content_type="application/json", body='{"error":"qa"}')
+            return
+        value = total if u.rstrip("/").endswith("/visits") else today
+        route.fulfill(status=200, content_type="application/json", body=json.dumps({"value": value}))
+
+    pg.route(VISIT_GLOB, handler)
+
+
+VISIT_JS = """() => {
+  const box = document.querySelector('#footerStats');
+  const t = s => { const el = document.querySelector(s); return el ? el.textContent.trim() : null; };
+  const tw = document.querySelector('#visitTodayWrap');
+  return {
+    hidden: !box || box.hidden,
+    total: t('#visitTotal'),
+    today: t('#visitToday'),
+    todayHidden: tw ? tw.hidden : null,
+    text: box ? box.textContent.replace(/\\s+/g, ' ').trim() : '',
+    height: box ? Math.round(box.getBoundingClientRect().height) : 0
+  };
+}"""
+
+
 def check(pg, viewport, name, shot, url, ctx):
     errs, cons = [], []
     pg.on("pageerror", lambda e: errs.append(str(e)))
     pg.on("console", lambda m: cons.append((m.type, m.text)))
+    calls = []
+    stub_visits(pg, calls)
     pg.goto(url, wait_until="networkidle")
     pg.wait_for_timeout(700)
 
@@ -109,6 +152,8 @@ def check(pg, viewport, name, shot, url, ctx):
     info["consoleErrors"] = [c for c in cons if c[0] == "error"]
     info["pageErrors"] = errs
     info["touchSmall"] = pg.evaluate(TOUCH_JS)
+    info["visitCalls"] = calls[:]
+    info["visitors"] = pg.evaluate(VISIT_JS)
     info["pdfs"] = pg.evaluate(
         """() => [...document.querySelectorAll('.pdfcard')].map(c => ({
             vol: c.querySelector('.pdfcard__vol').textContent.trim(),
@@ -165,8 +210,16 @@ def main():
                 fails.append(f"{label}: 가로 스크롤 {info['scrollW']}>{info['clientW']}")
             if info["brokenImages"]:
                 fails.append(f"{label}: 깨진 이미지 {info['brokenImages']}")
-            if info["pdfCards"] != 4:
-                fails.append(f"{label}: PDF 카드 {info['pdfCards']}장")
+            if info["pdfCards"] != 1:
+                fails.append(f"{label}: PDF 카드 {info['pdfCards']}장 (1장이어야 함)")
+            if not info["pdfSingle"]:
+                fails.append(f"{label}: PDF 도크 is-single 클래스 없음")
+            if info["pdfRailScroll"]:
+                fails.append(f"{label}: PDF 도크 가로 스크롤 발생 (단독 카드)")
+            if info["pdfHintVisible"]:
+                fails.append(f"{label}: 1종인데 '옆으로 넘기기' 힌트 노출")
+            if info["pdfCardW"] < info["pdfRailInnerW"] - 2:
+                fails.append(f"{label}: PDF 카드 폭이 도크를 못 채움 ({info['pdfCardW']}/{info['pdfRailInnerW']})")
             for href, st in info["pdfStatus"].items():
                 if st["status"] != 200 or st["type"] != "application/pdf":
                     fails.append(f"{label}: PDF 응답 {href} {st}")
@@ -185,6 +238,19 @@ def main():
                 if not (88 <= info["pdfs"][0]["height"] <= 96):
                     fails.append(f"390: PDF 카드 높이 {info['pdfs'][0]['height']}")
 
+            # 푸터 방문자 카운터
+            vis = info["visitors"]
+            if vis["hidden"]:
+                fails.append(f"{label}: 방문자 카운터 숨김")
+            if vis["total"] != "1,234":
+                fails.append(f"{label}: 누적 카운터 {vis['total']!r}")
+            if vis["today"] != "56":
+                fails.append(f"{label}: 오늘 카운터 {vis['today']!r}")
+            if "undefined" in vis["text"] or "NaN" in vis["text"] or "null" in vis["text"]:
+                fails.append(f"{label}: 카운터 문자 이상 {vis['text']!r}")
+            if vis["height"] < 30:
+                fails.append(f"{label}: 카운터 영역 높이 {vis['height']}")
+
             # 상호작용 (모바일)
             if width == 390:
                 pg.click(".pdfcard__dl")
@@ -200,7 +266,7 @@ def main():
                 low = pg.evaluate("document.querySelectorAll('.card:not(.is-filtered)').length")
                 if low >= 20:
                     fails.append("390: 가격 필터 미적용")
-                pg.screenshot(path=os.path.join(PREVIEW, "v3-mobile-filter.png"))
+                pg.screenshot(path=os.path.join(PREVIEW, "v5-mobile-filter.png"))
                 pg.click("#filterApply")
                 pg.wait_for_timeout(350)
                 pg.click("#resetFilters")
@@ -220,7 +286,7 @@ def main():
                 report["modal"] = modal
                 if not modal["open"] or not modal["buy"] or not modal["naver"]:
                     fails.append(f"390: 상세 시트/듀얼 버튼 {modal}")
-                pg.screenshot(path=os.path.join(PREVIEW, "v3-mobile-detail.png"))
+                pg.screenshot(path=os.path.join(PREVIEW, "v5-mobile-detail.png"))
                 pg.keyboard.press("Escape")
                 pg.wait_for_timeout(500)
 
@@ -232,6 +298,67 @@ def main():
                     fails.append("390: 카드 쿠팡 버튼 새 탭 아님")
 
             ctx.close()
+
+        # ── 방문자 카운터: 같은 탭 새로고침 시 중복 +1 없음(/get만) ─────────
+        ctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True)
+        pg = ctx.new_page()
+        calls = []
+        stub_visits(pg, calls)
+        pg.goto(f"{base}/index.html", wait_until="networkidle")
+        pg.wait_for_timeout(700)
+        first = calls[:]
+        pg.reload(wait_until="networkidle")
+        pg.wait_for_timeout(700)
+        second = calls[len(first):]
+        report["visitFirstLoad"] = first
+        report["visitReload"] = second
+        if sorted(first) != ["hit", "hit"]:
+            fails.append(f"카운터 첫 진입 호출 {first}")
+        if "hit" in second:
+            fails.append(f"새로고침에도 /hit 호출(중복 증가) {second}")
+        if sorted(second) != ["get", "get"]:
+            fails.append(f"새로고침 호출 {second}")
+        report["visitAfterReload"] = pg.evaluate(VISIT_JS)
+
+        # 푸터 스크린샷 (모바일)
+        pg.evaluate("document.querySelector('.footer').scrollIntoView({block:'end'})")
+        pg.wait_for_timeout(500)
+        pg.locator("#footerStats").screenshot(path=os.path.join(PREVIEW, "v5-counter-mobile.png"))
+        pg.locator(".footer").screenshot(path=os.path.join(PREVIEW, "v5-mobile-footer.png"))
+        ctx.close()
+
+        # ── API 실패 시: 오류 없이 조용히 숨기기 ─────────────────
+        ctx = browser.new_context(viewport={"width": 1280, "height": 800})
+        pg = ctx.new_page()
+        cons, errs = [], []
+        pg.on("console", lambda m: cons.append((m.type, m.text)))
+        pg.on("pageerror", lambda e: errs.append(str(e)))
+        stub_visits(pg, [], status=503)
+        pg.goto(f"{base}/index.html", wait_until="networkidle")
+        pg.wait_for_timeout(900)
+        bad = pg.evaluate(VISIT_JS)
+        report["visitOnFailure"] = bad
+        if not bad["hidden"]:
+            fails.append(f"API 실패해도 카운터 노출 {bad}")
+        if errs or [c for c in cons if c[0] == "error" and "Failed to load resource" not in c[1]]:
+            fails.append(
+                f"API 실패 시 콘솔/페이지 에러 {errs} "
+                f"{[c for c in cons if c[0] == 'error' and 'Failed to load resource' not in c[1]]}"
+            )
+        ctx.close()
+
+        # 데스크톱 푸터 카운터 스크린샷
+        ctx = browser.new_context(viewport={"width": 1280, "height": 800})
+        pg = ctx.new_page()
+        stub_visits(pg, [])
+        pg.goto(f"{base}/index.html", wait_until="networkidle")
+        pg.wait_for_timeout(800)
+        pg.evaluate("document.querySelector('.footer').scrollIntoView({block:'end'})")
+        pg.wait_for_timeout(500)
+        pg.locator("#visitTotal").scroll_into_view_if_needed()
+        pg.locator("#footerStats").screenshot(path=os.path.join(PREVIEW, "v5-counter-desktop.png"))
+        pg.locator(".footer").screenshot(path=os.path.join(PREVIEW, "v5-desktop-footer.png"))
+        ctx.close()
 
         browser.close()
 
