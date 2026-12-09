@@ -1,6 +1,6 @@
 # DESK ATELIER — 데스크테리어 편집숍
 
-쿠팡 파트너스 상품을 모아 소개하는 정적 큐레이션 사이트입니다.
+쿠팡 파트너스·네이버 쇼핑 커넥트 제휴 링크로 상품을 소개하는 정적 큐레이션 사이트입니다.
 빌드 도구 없이 `HTML + CSS + Vanilla JS`만으로 동작하며, 상품은 `data/products.json` 한 파일에서 관리합니다.
 
 - 콘셉트: **화이트·블랙 + 탠저린 포인트의 영한 셀렉트숍** (모바일 퍼스트)
@@ -81,7 +81,8 @@ python3 -m http.server 8000
   "plate": "assets/img/products/21-k380.svg",
   "link": {
     "partners": null,
-    "search": "https://www.coupang.com/np/search?q=로지텍+K380"
+    "search": "https://www.coupang.com/np/search?q=로지텍+K380",
+    "naver": ""
   }
 }
 ```
@@ -104,6 +105,7 @@ python3 -m http.server 8000
 | `plate` | ✅ | **편집 일러스트** 경로 (사진이 없거나 실패했을 때의 폴백) |
 | `link.partners` | – | `https://link.coupang.com/a/…` 파트너스 링크. 있으면 이 링크가 우선! |
 | `link.search` | ✅ | 파트너스 링크가 없을 때 쓰는 쿠팡 검색 URL |
+| `link.naver` | – | 네이버 쇼핑 커넥트 링크. 값이 있으면 상세 시트에 **네이버에서 보기** 버튼이 함께 노출되고, 비어 있으면 버튼이 숨습니다. |
 
 히어로 상단 "이번 주 픽"에 띄울 상품은 `meta.heroPicks` 배열에 `id`를 순서대로 적습니다(최대 4개 권장).
 
@@ -162,18 +164,26 @@ python3 tools/qa.py               # 검수 + preview/ v2 스크린샷 재생성 
 - 셋업: `bundles` 배열에 `{ "id", "no", "name", "subtitle", "items": [id…], "note" }` 추가. 합계 금액은 자동 계산됩니다.
 - 히어로 핀: `assets/js/app.js`의 `PINS` 배열에서 상품 `id`와 위치(%)를 지정합니다. (핀은 데스크톱 히어로에만 표시)
 
-## 4. 쿠팡 파트너스 링크로 교체하기
+## 4. 제휴 링크(쿠팡 파트너스 · 네이버 쇼핑 커넥트) 넣기
 
-지금은 모든 상품이 **쿠팡 검색 URL**(`link.search`)로 연결됩니다.
-파트너스에서 상품별 링크를 발급받으면:
+지금은 모든 상품이 **쿠팡 검색 URL**(`link.search`)로 연결되고, 네이버 링크는 비어 있습니다.
+링크를 발급받으면 `data/products.json`의 해당 상품 `link`에 넣고 `python3 tools/build-fallback.py`만 다시 실행하면 됩니다.
 
-1. `data/products.json`에서 해당 상품의 `"partners": null` → `"partners": "https://link.coupang.com/a/XXXXXX"` 로 교체
-2. `python3 tools/build-fallback.py` 실행
+| 넣는 곳 | 칸 | 결과 |
+|---|---|---|
+| 쿠팡 파트너스 | `"link": { "partners": "https://link.coupang.com/a/XXXXXX" }` | **쿠팡에서 보기** 버튼이 파트너스 링크로 이동 |
+| 네이버 쇼핑 커넥트 | `"link": { "naver": "https://naver.me/XXXXXX" }` | **네이버에서 보기** 버튼이 쿠팡 버튼 옆에 나란히 추가 |
 
-`link.partners`가 있으면 상세 바텀시트의 **쿠팡에서 보기** 버튼이 자동으로 그 링크를 사용합니다
-(`rel="nofollow sponsored noopener"`, 새 창). 링크가 없을 때만 "지금은 쿠팡 검색 결과로 연결됩니다" 안내가 표시됩니다.
+상세 바텀시트 하단 액션 영역은 두 버튼을 나란히 배치합니다(모바일 390px·데스크톱 1280px 모두 한 줄).
+`link.naver`가 비어 있으면 네이버 버튼은 DOM에만 있고 `hidden`으로 숨겨져, 버튼 하나만 있는 지금 모습이 그대로 유지됩니다.
+두 버튼 모두 `rel="nofollow sponsored noopener"`, 새 창으로 열립니다.
 
-> 공정위 문구는 상단 고지 바, 아틀리에 섹션, 푸터 3곳에 들어 있습니다. 문구를 바꿀 때는 `index.html`에서 일괄 검색하세요.
+### 4-1. 링크 발급용 구글 시트
+
+구글 드라이브에 **DESK_ATELIER_상품링크_마스터** 시트를 만들어 두었습니다(20개 상품, 열: 번호·id·카테고리·상품명·브랜드·참고가격·쿠팡 검색 URL·쿠팡파트너스 링크·네이버 쇼핑커넥트 링크·실물 이미지 URL·비고).
+시트에 링크를 채운 뒤 `data/products.json`으로 옮기면 됩니다. "안내" 탭에 작성 방법과 공정위 고지 문구가 있습니다.
+
+> 공정위 문구는 상단 고지 바, 아틀리에 섹션, 푸터 3곳(+`meta.disclosure`)에 들어 있습니다. 쿠팡 파트너스와 네이버 쇼핑 커넥트가 함께 쓰일 수 있는 문구로 되어 있으니, 문구를 바꿀 때는 `index.html`에서 일괄 검색하세요.
 
 ## 5. 배포
 

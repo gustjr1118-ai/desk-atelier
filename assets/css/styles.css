@@ -1559,6 +1559,11 @@ html[data-theme="dark"] .footer { background: #080807; }
 }
 .modal__fine { margin: 8px 0 0; font-size: 9.5px; line-height: 1.55; color: var(--muted); text-align: center; }
 
+/* 구매 버튼 — 쿠팡·네이버를 나란히 */
+.modal__actions { display: flex; gap: 8px; }
+.modal__actions .btn { flex: 1 1 0; min-width: 0; height: 52px; padding: 0 14px; }
+.modal__actions .btn[hidden] { display: none; }
+
 /* ---------------- reveal ---------------- */
 [data-reveal] {
   opacity: 0;

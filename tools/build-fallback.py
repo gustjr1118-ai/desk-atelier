@@ -22,13 +22,23 @@ HEADER = """/* 자동 생성 파일 — 직접 수정하지 마세요.
 def main():
     with open(SRC, encoding="utf-8") as f:
         data = json.load(f)
+    # link.naver 는 비어 있어도 항상 존재해야 합니다(상세 시트의 '네이버에서 보기' 버튼 판별용).
+    for p in data.get("products", []):
+        link = p.setdefault("link", {})
+        link.setdefault("partners", None)
+        link.setdefault("search", "")
+        link.setdefault("naver", "")
     body = json.dumps(data, ensure_ascii=False, indent=2)
     with open(OUT, "w", encoding="utf-8") as f:
         f.write(HEADER)
         f.write("window.__DESK_ATELIER_PRODUCTS__ = ")
         f.write(body)
         f.write(";\n")
-    print(f"wrote {OUT} ({len(data['products'])} products, {os.path.getsize(OUT):,} bytes)")
+    naver = sum(1 for p in data["products"] if p["link"].get("naver"))
+    print(
+        f"wrote {OUT} ({len(data['products'])} products, "
+        f"naver links {naver}, {os.path.getsize(OUT):,} bytes)"
+    )
 
 
 if __name__ == "__main__":

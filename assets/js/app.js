@@ -494,11 +494,22 @@
       .join("");
 
     const buy = $("#modalBuy");
-    buy.href = (p.link && (p.link.partners || p.link.search)) || "#";
-    $(".modal__fine", modal).textContent =
-      p.link && p.link.partners
-        ? "파트너스 링크 · 구매 시 사이트에 일정액의 수수료가 지급되며, 구매 가격은 동일합니다."
-        : "지금은 쿠팡 검색 결과로 연결됩니다. 파트너스 링크를 연결하면 해당 상품으로 바로 이동합니다.";
+    const naverBuy = $("#modalNaver");
+    const coupangUrl = (p.link && (p.link.partners || p.link.search)) || "";
+    const naverUrl = (p.link && p.link.naver) || "";
+    const hasPartners = !!(p.link && p.link.partners);
+
+    buy.href = coupangUrl || "#";
+    naverBuy.href = naverUrl || "#";
+    naverBuy.hidden = !naverUrl;
+
+    $(".modal__fine", modal).textContent = hasPartners
+      ? naverUrl
+        ? "쿠팡 파트너스 · 네이버 쇼핑 커넥트 제휴 링크로 연결됩니다. 구매 가격은 동일합니다."
+        : "쿠팡 파트너스 링크로 연결됩니다. 구매 가격은 동일합니다."
+      : naverUrl
+      ? "쿠팡은 검색 결과, 네이버는 쇼핑 커넥트 링크로 연결됩니다. 구매 가격은 동일합니다."
+      : "지금은 쿠팡 검색 결과로 연결됩니다. 파트너스·쇼핑 커넥트 링크를 연결하면 해당 상품으로 바로 이동합니다.";
 
     modalScroll.scrollTop = 0;
 
