@@ -9,7 +9,13 @@ window.__DESK_ATELIER_PRODUCTS__ = {
     "updated": "2026-12-09",
     "currency": "KRW",
     "disclosure": "이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-    "priceNote": "표기 가격은 작성 시점의 쿠팡 판매가를 참고한 대략적인 금액이며, 실제 가격은 판매처·옵션·시점에 따라 달라집니다."
+    "priceNote": "표기 가격은 작성 시점의 쿠팡 판매가를 참고한 대략적인 금액이며, 실제 가격은 판매처·옵션·시점에 따라 달라집니다.",
+    "heroPicks": [
+      "xiaomi-mijia-1s",
+      "logitech-mx-master4",
+      "manrep-3in1",
+      "toast-mood-light"
+    ]
   },
   "categories": [
     {
@@ -133,11 +139,12 @@ window.__DESK_ATELIER_PRODUCTS__ = {
         "camel-ca1",
         "pu-desk-mat-8040"
       ],
-      "image": "assets/img/products/01-xiaomi-lightbar.svg",
       "link": {
         "partners": null,
         "search": "https://www.coupang.com/np/search?q=샤오미+1S+미지아+모니터+장착+램프"
-      }
+      },
+      "image": "",
+      "plate": "assets/img/products/01-xiaomi-lightbar.svg"
     },
     {
       "id": "homeplanet-screenbar",
@@ -185,11 +192,12 @@ window.__DESK_ATELIER_PRODUCTS__ = {
         "stonehill-ms01",
         "pu-desk-mat-8040"
       ],
-      "image": "assets/img/products/02-homeplanet-screenbar.svg",
       "link": {
         "partners": null,
         "search": "https://www.coupang.com/np/search?q=홈플래닛+LED+터치식+모니터+스크린바"
-      }
+      },
+      "image": "",
+      "plate": "assets/img/products/02-homeplanet-screenbar.svg"
     },
     {
       "id": "camel-ca1",
@@ -236,11 +244,12 @@ window.__DESK_ATELIER_PRODUCTS__ = {
         "xiaomi-mijia-1s",
         "woodwell-shelf"
       ],
-      "image": "assets/img/products/03-camel-monitorarm.svg",
       "link": {
         "partners": null,
         "search": "https://www.coupang.com/np/search?q=카멜+싱글+모니터암+CA1"
-      }
+      },
+      "image": "",
+      "plate": "assets/img/products/03-camel-monitorarm.svg"
     },
     {
       "id": "stonehill-ms01",
@@ -287,11 +296,12 @@ window.__DESK_ATELIER_PRODUCTS__ = {
         "homeplanet-screenbar",
         "pu-desk-mat-8040"
       ],
-      "image": "assets/img/products/04-stonehill-stand.svg",
       "link": {
         "partners": null,
         "search": "https://www.coupang.com/np/search?q=스톤힐+메탈+모니터+받침대+MS-01"
-      }
+      },
+      "image": "",
+      "plate": "assets/img/products/04-stonehill-stand.svg"
     },
     {
       "id": "logitech-pebble2",
@@ -338,11 +348,12 @@ window.__DESK_ATELIER_PRODUCTS__ = {
         "pu-desk-mat-8040",
         "nuat-3in1"
       ],
-      "image": "assets/img/products/05-pebble2-combo.svg",
       "link": {
         "partners": null,
         "search": "https://www.coupang.com/np/search?q=로지텍+Pebble+2+Combo+K380s+M350s"
-      }
+      },
+      "image": "",
+      "plate": "assets/img/products/05-pebble2-combo.svg"
     },
     {
       "id": "logitech-mx-master4",
@@ -390,11 +401,12 @@ window.__DESK_ATELIER_PRODUCTS__ = {
         "logitech-pebble2",
         "pu-desk-mat-8040"
       ],
-      "image": "assets/img/products/06-mx-master4.svg",
       "link": {
         "partners": null,
         "search": "https://www.coupang.com/np/search?q=로지텍+MX+Master+4+무선+마우스"
-      }
+      },
+      "image": "",
+      "plate": "assets/img/products/06-mx-master4.svg"
     },
     {
       "id": "logitech-wave-lift",
@@ -441,11 +453,12 @@ window.__DESK_ATELIER_PRODUCTS__ = {
         "camel-ca1",
         "pu-desk-mat-8040"
       ],
-      "image": "assets/img/products/07-wave-lift.svg",
       "link": {
         "partners": null,
         "search": "https://www.coupang.com/np/search?q=로지텍+Wave+Keys+Lift+버티컬+콤보"
-      }
+      },
+      "image": "",
+      "plate": "assets/img/products/07-wave-lift.svg"
     },
     {
       "id": "pu-desk-mat-8040",
@@ -492,11 +505,12 @@ window.__DESK_ATELIER_PRODUCTS__ = {
         "logitech-pebble2",
         "led-digital-clock"
       ],
-      "image": "assets/img/products/08-desk-mat.svg",
       "link": {
         "partners": null,
         "search": "https://www.coupang.com/np/search?q=방수+PU+가죽+데스크+장패드+80x40"
-      }
+      },
+      "image": "",
+      "plate": "assets/img/products/08-desk-mat.svg"
     },
     {
       "id": "manrep-3in1",
@@ -544,11 +558,12 @@ window.__DESK_ATELIER_PRODUCTS__ = {
         "anker-nano-hub",
         "cable-organizer-box"
       ],
-      "image": "assets/img/products/09-manrep-3in1.svg",
       "link": {
         "partners": null,
         "search": "https://www.coupang.com/np/search?q=만렙+3in1+맥세이프+무선충전+거치대"
-      }
+      },
+      "image": "",
+      "plate": "assets/img/products/09-manrep-3in1.svg"
     },
     {
       "id": "nuat-3in1",
@@ -595,11 +610,12 @@ window.__DESK_ATELIER_PRODUCTS__ = {
         "logitech-pebble2",
         "toast-mood-light"
       ],
-      "image": "assets/img/products/10-nuat-3in1.svg",
       "link": {
         "partners": null,
         "search": "https://www.coupang.com/np/search?q=누아트+3in1+맥세이프+마그네틱+충전기"
-      }
+      },
+      "image": "",
+      "plate": "assets/img/products/10-nuat-3in1.svg"
     },
     {
       "id": "anker-nano-hub",
@@ -646,11 +662,12 @@ window.__DESK_ATELIER_PRODUCTS__ = {
         "camel-ca1",
         "cable-organizer-box"
       ],
-      "image": "assets/img/products/11-anker-hub.svg",
       "link": {
         "partners": null,
         "search": "https://www.coupang.com/np/search?q=앤커+나노+USB-C+8in1+듀얼+디스플레이+허브"
-      }
+      },
+      "image": "",
+      "plate": "assets/img/products/11-anker-hub.svg"
     },
     {
       "id": "cable-organizer-box",
@@ -697,11 +714,12 @@ window.__DESK_ATELIER_PRODUCTS__ = {
         "anker-nano-hub",
         "manrep-3in1"
       ],
-      "image": "assets/img/products/12-cable-box.svg",
       "link": {
         "partners": null,
         "search": "https://www.coupang.com/np/search?q=멀티탭+정리함+케이블+오거나이저"
-      }
+      },
+      "image": "",
+      "plate": "assets/img/products/12-cable-box.svg"
     },
     {
       "id": "clamp-pegboard",
@@ -748,11 +766,12 @@ window.__DESK_ATELIER_PRODUCTS__ = {
         "camel-ca1",
         "axto-bts64"
       ],
-      "image": "assets/img/products/13-pegboard.svg",
       "link": {
         "partners": null,
         "search": "https://www.coupang.com/np/search?q=무타공+책상+클램프+타공판"
-      }
+      },
+      "image": "",
+      "plate": "assets/img/products/13-pegboard.svg"
     },
     {
       "id": "woodwell-shelf",
@@ -799,11 +818,12 @@ window.__DESK_ATELIER_PRODUCTS__ = {
         "camel-ca1",
         "clamp-pegboard"
       ],
-      "image": "assets/img/products/14-woodwell-shelf.svg",
       "link": {
         "partners": null,
         "search": "https://www.coupang.com/np/search?q=우드웰+서랍형+듀얼+모니터+선반+MT-01"
-      }
+      },
+      "image": "",
+      "plate": "assets/img/products/14-woodwell-shelf.svg"
     },
     {
       "id": "led-digital-clock",
@@ -850,11 +870,12 @@ window.__DESK_ATELIER_PRODUCTS__ = {
         "toast-mood-light",
         "muas-sunrise"
       ],
-      "image": "assets/img/products/15-led-clock.svg",
       "link": {
         "partners": null,
         "search": "https://www.coupang.com/np/search?q=LED+감성+탁상용+디지털+시계"
-      }
+      },
+      "image": "",
+      "plate": "assets/img/products/15-led-clock.svg"
     },
     {
       "id": "focus-on-timer",
@@ -901,11 +922,12 @@ window.__DESK_ATELIER_PRODUCTS__ = {
         "clamp-pegboard",
         "led-digital-clock"
       ],
-      "image": "assets/img/products/16-pomodoro.svg",
       "link": {
         "partners": null,
         "search": "https://www.coupang.com/np/search?q=포커스+온+무소음+뽀모도로+타이머"
-      }
+      },
+      "image": "",
+      "plate": "assets/img/products/16-pomodoro.svg"
     },
     {
       "id": "toast-mood-light",
@@ -952,11 +974,12 @@ window.__DESK_ATELIER_PRODUCTS__ = {
         "led-digital-clock",
         "nuat-3in1"
       ],
-      "image": "assets/img/products/17-toast-lamp.svg",
       "link": {
         "partners": null,
         "search": "https://www.coupang.com/np/search?q=토스트+LED+무드등"
-      }
+      },
+      "image": "",
+      "plate": "assets/img/products/17-toast-lamp.svg"
     },
     {
       "id": "muas-sunrise",
@@ -1003,11 +1026,12 @@ window.__DESK_ATELIER_PRODUCTS__ = {
         "led-digital-clock",
         "toast-mood-light"
       ],
-      "image": "assets/img/products/18-muas-sunrise.svg",
       "link": {
         "partners": null,
         "search": "https://www.coupang.com/np/search?q=무아스+선라이즈+15W+무선충전+스피커+무드등"
-      }
+      },
+      "image": "",
+      "plate": "assets/img/products/18-muas-sunrise.svg"
     },
     {
       "id": "axto-bts64",
@@ -1054,11 +1078,12 @@ window.__DESK_ATELIER_PRODUCTS__ = {
         "clamp-pegboard",
         "pu-desk-mat-8040"
       ],
-      "image": "assets/img/products/19-axto-speaker.svg",
       "link": {
         "partners": null,
         "search": "https://www.coupang.com/np/search?q=엑토+감성+우드+원목+블루투스+스피커+BTS-64"
-      }
+      },
+      "image": "",
+      "plate": "assets/img/products/19-axto-speaker.svg"
     },
     {
       "id": "lightbalance-ring",
@@ -1105,11 +1130,12 @@ window.__DESK_ATELIER_PRODUCTS__ = {
         "camel-ca1",
         "xiaomi-mijia-1s"
       ],
-      "image": "assets/img/products/20-ringlight.svg",
       "link": {
         "partners": null,
         "search": "https://www.coupang.com/np/search?q=라이트밸런스+탁상용+링라이트+거치대+세트"
-      }
+      },
+      "image": "",
+      "plate": "assets/img/products/20-ringlight.svg"
     }
   ]
 };

@@ -151,6 +151,13 @@ git push -u origin main
 저장소 → Settings → Pages → Source: `Deploy from a branch` / `main` / `/ (root)`.
 → `https://<user>.github.io/desk-atelier/`
 
+페이지 설정을 켠 뒤에는 아래 스크립트로 push + Pages 활성화를 한 번에 처리할 수 있습니다.
+(저장소는 미리 만들어져 있어야 하며, GitHub 앱에 Pages 권한이 없으면 Settings에서 한 번만 켜 주세요.)
+
+```bash
+bash tools/publish.sh gustjr1118-ai/desk-atelier
+```
+
 ### Vercel / Netlify
 
 - **Vercel**: New Project → 저장소 선택 → Framework Preset `Other`, Build Command 비움, Output Directory `.`
