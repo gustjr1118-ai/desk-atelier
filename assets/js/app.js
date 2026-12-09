@@ -24,6 +24,10 @@
   /* ---------------------------------------------------------- data */
   async function loadData() {
     const embedded = window.__DESK_ATELIER_PRODUCTS__;
+    // file:// 로 열면 fetch 자체가 막히므로 내장 데이터를 바로 사용합니다(콘솔 에러 방지).
+    if (location.protocol === "file:" && embedded && embedded.products && embedded.products.length) {
+      return embedded;
+    }
     try {
       const res = await fetch("data/products.json", { cache: "no-store" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);

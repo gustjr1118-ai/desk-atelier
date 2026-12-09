@@ -14,6 +14,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/styles.css">
+<script>
+  /* 첫 페인트 전에 테마를 정해 깜빡임을 막습니다. */
+  (function () {
+    try {
+      var saved = localStorage.getItem("desk-atelier-theme");
+      var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+    } catch (e) { /* noop */ }
+  })();
+</script>
+<noscript><style>[data-reveal]{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
 <body>
 <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
@@ -437,7 +448,7 @@
     </button>
     <div class="modal__scroll" id="modalScroll">
       <div class="modal__media">
-        <img id="modalImg" src="" alt="">
+        <img id="modalImg" alt="">
         <span class="modal__no" id="modalNo">NO.01</span>
       </div>
       <div class="modal__body">
