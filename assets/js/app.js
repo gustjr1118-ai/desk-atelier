@@ -8,7 +8,6 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   const won = (n) => Number(n).toLocaleString("ko-KR");
   const priceText = (n) => `${won(n)}원`;
@@ -77,48 +76,80 @@
     }
   }
 
+  /* ---------------------------------------------------------- PDF dock */
+  // PDF 목록은 data/pdfs.json 하나만 고치면 카드가 늘어납니다. (Vol.04, 05 …)
+  async function loadPdfs() {
+    try {
+      const res = await fetch("data/pdfs.json", { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = await res.json();
+      if (!json || !Array.isArray(json.items) || !json.items.length) throw new Error("empty");
+      return json;
+    } catch (err) {
+      console.info("[DESK ATELIER] PDF 목록을 불러오지 못했습니다.", err.message);
+      return null;
+    }
+  }
+
+  function renderPdfs(data) {
+    const rail = $("#pdfRail");
+    if (!rail) return;
+    if (!data) {
+      const dock = $("#pdf");
+      if (dock) dock.hidden = true;
+      return;
+    }
+    rail.innerHTML = data.items
+      .map((it) => {
+        const fileName = String(it.file || "").split("/").pop();
+        return `<article class="pdfcard" style="--pdf-accent:${esc(it.accent || "#2B31D6")};--surface-pdf:${esc(it.accentSoft || "#FCFBF8")}">
+          <a class="pdfcard__thumb" href="${esc(it.file)}" target="_blank" rel="noopener" aria-label="${esc(it.title)} 미리보기">
+            <img src="${esc(it.thumb)}" alt="${esc(it.title)} 표지" width="50" height="74" decoding="async">
+          </a>
+          <div class="pdfcard__meta">
+            <span class="pdfcard__vol">${esc(it.vol)} · ${esc(it.pages)}P <span>· ${esc(it.size || "PDF")}</span></span>
+            <h3 class="pdfcard__title">${esc(it.title)}</h3>
+            <p class="pdfcard__sub">${esc(it.subtitle || "")}</p>
+            <div class="pdfcard__actions">
+              <a class="pdfcard__dl" href="${esc(it.file)}" download="${esc(fileName)}" aria-label="${esc(it.title)} PDF 내려받기">PDF 받기 ↓</a>
+              <a class="pdfcard__preview" href="${esc(it.file)}" target="_blank" rel="noopener">미리보기</a>
+            </div>
+          </div>
+        </article>`;
+      })
+      .join("");
+  }
+
   /* ---------------------------------------------------------- render: category tabs */
   function renderCats() {
     const tabs = $("#catTabs");
     const counts = new Map();
     products.forEach((p) => counts.set(p.category, (counts.get(p.category) || 0) + 1));
 
-    const items = [{ id: "all", label: "전체", n: products.length }].concat(
-      DATA.categories.map((c) => ({ id: c.id, label: c.label, n: counts.get(c.id) || 0 }))
+    const items = [{ id: "all", label: "전체", short: "전체", n: products.length }].concat(
+      DATA.categories.map((c) => ({
+        id: c.id,
+        label: c.label,
+        short: c.short || c.label,
+        n: counts.get(c.id) || 0
+      }))
     );
 
     tabs.innerHTML = items
       .map(
         (c) => `<button class="cat${c.id === "all" ? " is-active" : ""}" type="button" role="tab"
-          aria-selected="${c.id === "all"}" data-cat="${c.id}">${esc(c.label)}<sup>${String(c.n).padStart(2, "0")}</sup></button>`
-      )
-      .join("");
-  }
-
-  /* ---------------------------------------------------------- render: hero picks */
-  function renderHeroPicks() {
-    const wrap = $("#heroPicks");
-    const ids = (DATA.meta && DATA.meta.heroPicks) || [];
-    let picks = ids.map((id) => byId.get(id)).filter(Boolean);
-    if (!picks.length) picks = products.filter((p) => p.badge).slice(0, 4);
-    if (!picks.length) picks = products.slice(0, 4);
-
-    wrap.innerHTML = picks
-      .map(
-        (p, i) => `<button class="pick" type="button" data-open="${esc(p.id)}" aria-label="${esc(p.name)} 상세 보기">
-          <span class="pick__media">
-            ${mediaTag(p, { alt: photoOf(p) ? p.name : `${p.name} 일러스트`, priority: i === 0 })}
-            ${p.category && catById.get(p.category) ? `<span class="pick__tag${p.badge === "BEST" ? " pick__tag--best" : ""}">${esc(p.badge || "PICK")}</span>` : ""}
-          </span>
-          <span class="pick__brand">${esc(p.brand)}</span>
-          <span class="pick__name">${esc(p.name)}</span>
-          <span class="pick__price">${won(p.price)}원</span>
-        </button>`
+          aria-selected="${c.id === "all"}" data-cat="${c.id}" aria-label="${esc(c.label)}"><span class="cat__long">${esc(c.label)}</span><span class="cat__short">${esc(c.short)}</span><sup>${String(c.n).padStart(2, "0")}</sup></button>`
       )
       .join("");
   }
 
   /* ---------------------------------------------------------- render: products */
+  // 네이버 링크가 아직 발급되지 않은 상품은 네이버 쇼핑 검색 결과로 보냅니다.
+  const naverLink = (p) =>
+    (p.link && p.link.naver) ||
+    `https://search.shopping.naver.com/search/all?query=${encodeURIComponent(p.name)}`;
+  const coupangLink = (p) => (p.link && (p.link.partners || p.link.search)) || "#";
+
   function cardHTML(p) {
     const cat = catById.get(p.category);
     const no = String(seqById.get(p.id)).padStart(2, "0");
@@ -140,6 +171,12 @@
           <span class="card__arrow" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M5 12h13M12 6l6 6-6 6"/></svg>
           </span>
+        </div>
+        <div class="card__buy">
+          <a class="card__cp" href="${esc(coupangLink(p))}" target="_blank" rel="nofollow sponsored noopener"
+             aria-label="${esc(p.name)} 쿠팡에서 보기">쿠팡</a>
+          <a class="card__nv" href="${esc(naverLink(p))}" target="_blank" rel="nofollow sponsored noopener"
+             aria-label="${esc(p.name)} 네이버에서 보기">네이버</a>
         </div>
       </div>
     </article>`;
@@ -181,34 +218,6 @@
         </article>`;
       })
       .join("");
-  }
-
-  /* ---------------------------------------------------------- render: pins */
-  const PINS = [
-    { id: "xiaomi-mijia-1s", x: 59.6, y: 34.9, label: "모니터 라이트바" },
-    { id: "camel-ca1", x: 81.9, y: 66.2, label: "모니터암" },
-    { id: "logitech-pebble2", x: 55.8, y: 83.6, label: "키보드·마우스" },
-    { id: "manrep-3in1", x: 90.4, y: 69.9, label: "3in1 충전기", edge: "right" },
-    { id: "clamp-pegboard", x: 22.5, y: 38.4, label: "타공판" },
-    { id: "toast-mood-light", x: 34.2, y: 74.9, label: "무드등" }
-  ];
-
-  function renderPins() {
-    const wrap = $("#pins");
-    if (!wrap) return;
-    wrap.innerHTML = PINS.map((pin, i) => {
-      const p = byId.get(pin.id);
-      if (!p) return "";
-      return `<button class="pin" type="button" data-open="${esc(p.id)}"
-          style="--x:${pin.x}%;--y:${pin.y}%;--pd:${(i * 0.4).toFixed(1)}s"
-          ${pin.edge ? `data-edge="${pin.edge}"` : ""}
-          aria-label="${esc(pin.label)} — ${esc(p.name)} 상세 보기">
-        <span class="pin__card" aria-hidden="true">
-          ${mediaTag(p, {})}
-          <span><b>${esc(p.name)}</b><span>${won(p.price)}원</span></span>
-        </span>
-      </button>`;
-    }).join("");
   }
 
   /* ---------------------------------------------------------- accordion */
@@ -387,7 +396,7 @@
 
     const total = products.length;
     $("#resultCount").textContent =
-      list.length === total ? `${total}점 전체` : `전체 ${total}점 중 ${list.length}점`;
+      list.length === total ? `${total}개` : `${list.length}개 / ${total}개`;
     $("#sheetCount").textContent = String(list.length);
 
     const active = (state.price !== "all" ? 1 : 0) + (state.q.trim() ? 1 : 0);
@@ -495,21 +504,22 @@
 
     const buy = $("#modalBuy");
     const naverBuy = $("#modalNaver");
-    const coupangUrl = (p.link && (p.link.partners || p.link.search)) || "";
-    const naverUrl = (p.link && p.link.naver) || "";
+    const coupangUrl = coupangLink(p);
+    const naverUrl = naverLink(p);
     const hasPartners = !!(p.link && p.link.partners);
+    const hasNaverAffiliate = !!(p.link && p.link.naver);
 
     buy.href = coupangUrl || "#";
     naverBuy.href = naverUrl || "#";
     naverBuy.hidden = !naverUrl;
 
     $(".modal__fine", modal).textContent = hasPartners
-      ? naverUrl
+      ? hasNaverAffiliate
         ? "쿠팡 파트너스 · 네이버 쇼핑 커넥트 제휴 링크로 연결됩니다. 구매 가격은 동일합니다."
         : "쿠팡 파트너스 링크로 연결됩니다. 구매 가격은 동일합니다."
-      : naverUrl
+      : hasNaverAffiliate
       ? "쿠팡은 검색 결과, 네이버는 쇼핑 커넥트 링크로 연결됩니다. 구매 가격은 동일합니다."
-      : "지금은 쿠팡 검색 결과로 연결됩니다. 파트너스·쇼핑 커넥트 링크를 연결하면 해당 상품으로 바로 이동합니다.";
+      : "쿠팡·네이버 검색 결과로 연결됩니다. 구매 가격은 동일합니다.";
 
     modalScroll.scrollTop = 0;
 
@@ -610,7 +620,6 @@
   function initScrollFx() {
     const bar = $("#scrollBar");
     const header = $("#header");
-    const art = $(".showroom__art");
     let ticking = false;
 
     const update = () => {
@@ -618,10 +627,6 @@
       const h = document.documentElement.scrollHeight - window.innerHeight;
       bar.style.width = `${h > 0 ? Math.min(100, (top / h) * 100) : 0}%`;
       header.classList.toggle("is-stuck", top > 6);
-      if (art && !reduceMotion && window.innerWidth > 980) {
-        const shift = Math.max(-14, Math.min(14, top * 0.018));
-        art.style.transform = `translateY(${shift}px)`;
-      }
       ticking = false;
     };
 
@@ -635,17 +640,6 @@
       { passive: true }
     );
     update();
-  }
-
-  function initHeroSpotlight() {
-    const hero = $("#hero");
-    const light = $("#heroLight");
-    if (!hero || !light || !finePointer) return;
-    hero.addEventListener("pointermove", (e) => {
-      const r = hero.getBoundingClientRect();
-      light.style.setProperty("--lx", `${e.clientX - r.left}px`);
-      light.style.setProperty("--ly", `${e.clientY - r.top}px`);
-    });
   }
 
   /* ---------------------------------------------------------- theme */
@@ -675,6 +669,7 @@
   function initMobileNav() {
     const btn = $("#menuBtn");
     const nav = $("#mobileNav");
+    if (!btn || !nav) return;
     btn.addEventListener("click", () => {
       const open = nav.classList.toggle("is-open");
       btn.setAttribute("aria-expanded", String(open));
@@ -777,6 +772,8 @@
 
     // 카드 / 셋업 / 핀 / 조합 / 픽 → 모달
     document.addEventListener("click", (e) => {
+      // 카드 안 쿠팡·네이버 버튼은 링크 그대로 새 탭에서 엽니다.
+      if (e.target.closest(".card__buy a")) return;
       const opener = e.target.closest("[data-open]");
       if (opener) {
         e.preventDefault();
@@ -830,8 +827,9 @@
     initTheme();
     initMobileNav();
     initScrollFx();
-    initHeroSpotlight();
     bindEvents();
+
+    renderPdfs(await loadPdfs());
 
     try {
       DATA = await loadData();
@@ -847,10 +845,8 @@
     seqById = new Map(products.map((p, i) => [p.id, i + 1]));
 
     renderCats();
-    renderHeroPicks();
     renderGrid();
     renderSetups();
-    renderPins();
     renderGuide();
     applyFilters({ animate: false });
     initReveal();

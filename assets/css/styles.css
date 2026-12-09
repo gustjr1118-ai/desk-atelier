@@ -1774,3 +1774,355 @@ html[data-theme="dark"] .footer { background: #080807; }
   [data-reveal] { opacity: 1; transform: none; }
   .marquee__track { animation: none; }
 }
+
+/* ============================================================
+   v3 — SLIM MOBILE HUB (승인 시안 반영)
+   topbar 52px · PDF 슬림 도크 92px · 첫 화면 필터+2열 그리드
+   ============================================================ */
+:root { --header-h: 52px; }
+
+/* ---------------- compact topbar ---------------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  border-bottom: 1px solid var(--line);
+  transition: border-color .3s, background .3s;
+}
+.topbar.is-stuck { background: color-mix(in srgb, var(--bg) 96%, transparent); }
+.topbar__in {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  height: var(--header-h);
+  padding-inline: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.topbar .brand { gap: 8px; min-width: 0; }
+.topbar .brand__mark {
+  width: 26px; height: 26px;
+  border-radius: 7px;
+  font-size: 9.5px;
+}
+.brand__name {
+  font-family: var(--f-en);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  white-space: nowrap;
+}
+.topbar .nav { gap: 20px; }
+.topbar .nav a { font-size: 12.5px; }
+.topbar__tools { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.topbar__badge {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+}
+.badge-short { display: none; }
+.topbar .icon-btn { width: 30px; height: 30px; }
+.topbar .icon-btn svg { width: 16px; height: 16px; }
+
+/* ---------------- 📥 PDF slim dock ---------------- */
+.pdfdock {
+  background: var(--bg);
+  padding-top: 9px;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: var(--header-h);
+}
+.pdfdock__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.pdfdock__title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -.03em;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.pdfdock__hint {
+  flex: none;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.pdfdock__wrap { padding-bottom: 12px; }
+
+.pdfrail {
+  display: flex;
+  gap: 9px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  margin-inline: calc(var(--pad) * -1);
+  padding: 1px var(--pad);
+}
+.pdfrail::-webkit-scrollbar { display: none; }
+
+.pdfcard {
+  flex: 0 0 232px;
+  max-width: 232px;
+  height: 92px;
+  scroll-snap-align: start;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-pdf, #FCFBF8);
+  transition: border-color .25s, transform .4s var(--ease), box-shadow .3s;
+}
+html[data-theme="dark"] .pdfcard { background: #171613; }
+.pdfcard:hover { border-color: var(--line-2); transform: translateY(-2px); }
+.pdfcard__thumb {
+  flex: none;
+  width: 50px;
+  height: 74px;
+  border-radius: 5px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.pdfcard__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.pdfcard__meta { flex: 1; min-width: 0; display: flex; flex-direction: column; height: 100%; }
+.pdfcard__vol {
+  font-family: var(--f-en);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: var(--pdf-accent, #2B31D6);
+  line-height: 1.2;
+}
+.pdfcard__vol span { color: var(--muted); font-weight: 500; letter-spacing: .02em; }
+.pdfcard__sub { display: none; }
+.pdfcard__title {
+  margin: 3px 0 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -.03em;
+  color: var(--ink);
+  word-break: keep-all;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.pdfcard__actions { display: flex; align-items: center; gap: 8px; margin-top: auto; }
+.pdfcard__dl {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 5px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+  transition: background .25s, color .25s;
+}
+.pdfcard__dl:hover { background: var(--pdf-accent, #2B31D6); color: #fff; }
+.pdfcard__preview {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+.pdfcard__preview:hover { color: var(--ink); }
+
+/* ---------------- 공정위 상단 고지 (한 줄) ---------------- */
+.notice-strip {
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--line);
+}
+.notice-strip .wrap { display: flex; align-items: center; min-height: 28px; padding-block: 5px; }
+.notice-strip p {
+  position: relative;
+  margin: 0;
+  padding-left: 10px;
+  font-size: 9.5px;
+  line-height: 1.45;
+  letter-spacing: -.005em;
+  color: var(--muted);
+  word-break: keep-all;
+}
+.notice-strip strong { font-weight: 700; color: var(--ink-2); }
+.notice-strip__dot {
+  position: absolute;
+  left: 0;
+  top: 5px;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ---------------- hub (filter + grid) ---------------- */
+.hub { padding: 10px 0 26px; scroll-margin-top: var(--header-h); }
+.hub__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.hub__title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -.04em;
+  word-break: keep-all;
+}
+.hub__title em { font-style: normal; color: var(--accent); }
+.hub__count {
+  flex: none;
+  font-family: var(--f-en);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: var(--muted);
+}
+.hub .shopbar { padding: 7px 0; }
+.hub .cat { height: 32px; padding: 0 11px; font-size: 11.5px; }
+.hub .filter-btn { height: 32px; padding: 0 11px; font-size: 11.5px; }
+.hub .filters { margin-bottom: 8px; }
+.hub .filters__meta { display: none; margin-top: 0; min-height: 0; }
+.hub .filters__meta:has(.pills:not([hidden])) { display: flex; margin-top: 8px; }
+
+/* 모바일 카테고리 칩: 짧은 이름 + 개수 숨김 */
+.cat__long { display: none; }
+.cat__short { display: inline; }
+.cat sup { display: none; }
+
+.grid { row-gap: 14px; }
+.card__media { aspect-ratio: 4 / 3; }
+.card__body { padding: 8px 1px 0; }
+.card__name { font-size: 12.5px; min-height: 2.75em; }
+.card__foot { margin-top: 3px; }
+
+/* 카드 안 쿠팡·네이버 듀얼 버튼 */
+.card__buy {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  margin-top: 7px;
+}
+.card__buy a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 27px;
+  border-radius: 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+  transition: filter .2s, transform .2s;
+}
+.card__buy a:active { transform: scale(.98); }
+.card__cp { background: #FFF0EC; color: #E84118; }
+.card__nv { background: #EAFBF0; color: #03A94F; }
+.card__buy a:hover { filter: brightness(.96); }
+html[data-theme="dark"] .card__cp { background: #2C1A14; color: #FF8A6B; }
+html[data-theme="dark"] .card__nv { background: #12261A; color: #4ADE80; }
+
+@media (min-width: 761px) {
+  :root { --header-h: 56px; }
+  .topbar__in { padding-inline: var(--pad); }
+  .topbar__badge { font-size: 10.5px; height: 26px; padding: 0 11px; }
+  .topbar .brand__mark { width: 28px; height: 28px; }
+  .brand__name { font-size: 15px; }
+
+  .pdfdock { padding-top: 14px; }
+  .pdfdock__title { font-size: 15px; }
+  .pdfdock__hint { display: none; }
+  .pdfdock__wrap { padding-bottom: 14px; }
+  .pdfrail {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    overflow: visible;
+    margin-inline: 0;
+    padding: 0;
+  }
+  .pdfcard { flex: none; max-width: none; width: 100%; min-height: 92px; height: auto; }
+  .pdfcard__thumb { width: 52px; height: 74px; }
+  .pdfcard__title { font-size: 12px; }
+
+  .notice-strip .wrap { min-height: 32px; }
+  .notice-strip p { font-size: 10.5px; }
+
+  .cat__long { display: inline; }
+  .cat__short { display: none; }
+  .cat sup { display: inline; }
+
+  .hub { padding-top: 16px; }
+  .hub__head { margin-bottom: 10px; }
+  .hub__title { font-size: 19px; }
+  .hub__count { font-size: 12px; }
+  .hub .shopbar { padding: 0 0 8px; }
+  .hub .cat { height: 34px; padding: 0 13px; font-size: 12px; }
+  .hub .filters { margin-bottom: 12px; }
+  .hub .fsheet { padding-top: 10px; }
+  .hub .filters__meta { margin-top: 10px; min-height: 26px; }
+
+  .grid { row-gap: 24px; }
+  .card__media { aspect-ratio: 16 / 10; }
+  .card__buy { gap: 6px; margin-top: 8px; }
+  .card__buy a { height: 29px; font-size: 11px; }
+}
+
+@media (min-width: 981px) {
+  .pdfcard__sub {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 2px 0 0;
+    font-size: 10.5px;
+    line-height: 1.35;
+    color: var(--muted);
+    word-break: keep-all;
+  }
+}
+
+@media (min-width: 1120px) {
+  .hub__title { font-size: 22px; }
+  .pdfcard { min-height: 96px; }
+  .pdfcard__thumb { width: 54px; height: 76px; }
+  .pdfcard__title { font-size: 12.5px; }
+}
+
+@media (max-width: 399px) {
+  .badge-full { display: none; }
+  .badge-short { display: inline; }
+}
