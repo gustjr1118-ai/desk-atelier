@@ -1,12 +1,13 @@
-# DESK ATELIER — 데스크테리어 편집숍
+# AI-DESK — AI 가이드 아카이브 · 작업실 장비
 
-쿠팡 파트너스·네이버 쇼핑 커넥트 제휴 링크로 상품을 소개하는 정적 큐레이션 사이트입니다.
-빌드 도구 없이 `HTML + CSS + Vanilla JS`만으로 동작하며, 상품은 `data/products.json` 한 파일에서 관리합니다.
+직접 써본 AI 기능·프롬프트를 PDF로 묶은 **무료 자료실**과, 쿠팡 파트너스·네이버 쇼핑 커넥트 제휴 링크로 소개하는 **작업실 장비 20선**을 한 페이지에 담은 정적 사이트입니다.
+빌드 도구 없이 `HTML + CSS + Vanilla JS`만으로 동작하며, 상품은 `data/products.json`, 무료 PDF는 `data/pdfs.json` 한 파일씩에서 관리합니다.
 
-- 콘셉트: **화이트·블랙 + 탠저린 포인트의 영한 셀렉트숍** (모바일 퍼스트)
+- 콘셉트: **화이트·블랙 + 탠저린 포인트의 자료실/작업실 아카이브** (모바일 퍼스트)
 - 타이포그래피: **Pretendard**(본문·한글) + **Space Grotesk**(영문·숫자). 헤드라인 700~800 굵기, 좁은 자간
-- 모바일: **슬림 도크형 첫 화면** — 52px 컴팩트 상단바 → **무료 PDF 슬림 도크**(현재 1종 단독 노출, 2종부터 가로 스와이프) → 카테고리 칩 + **2열 상품 그리드**가 스크롤 없이 바로 보입니다. 상세는 **바텀시트**(하단 CTA 고정)
-- 데스크톱: 3~4열 그리드, PDF 도크 auto-fit(238px 기준 · 1종이면 가로 배너형 단독 카드), 상세는 중앙 다이얼로그
+- 모바일: **아카이브형 첫 화면** — 52px 컴팩트 상단바 → **AI 가이드 아카이브**(헤더 + 자료 카드 2종 가로 스와이프) → 카테고리 칩 + **2열 장비 그리드**의 1열 2장이 스크롤 없이 함께 보입니다. 상세는 **바텀시트**(하단 CTA 고정)
+- 데스크톱: 3~4열 그리드, 아카이브는 좌측 소개 + 우측 카드 그리드(auto-fit 250px), 상세는 중앙 다이얼로그
+- 공유 카드(og:image)는 `tools/make-og.py`가 `tools/og.html`을 1200×630으로 촬영해 만듭니다
 - 라이트/다크 톤 전환 (토글, `localStorage` 저장 · 기본 라이트)
 - 20개 셀렉션 · 5개 카테고리 · 3개 셋업 제안
 
@@ -21,8 +22,9 @@ desk-atelier/
 │   ├── css/styles.css          # 디자인 토큰·레이아웃·컴포넌트 (모바일 퍼스트)
 │   ├── js/app.js               # 데이터 로드 → 렌더 → 필터·검색·바텀시트
 │   ├── img/products/*.svg      # 상품별 편집 일러스트 20점 (= plate)
-│   ├── pdfs/*.pdf              # 무료 PDF 원본 (Vol.01~04)
+│   ├── pdfs/*.pdf              # 무료 PDF 원본 (Vol.01~05)
 │   ├── thumbs/*.webp           # PDF 표지 썸네일 (폭 240px)
+│   ├── thumbs/og-ai-desk.png   # 공유 카드 1200×630 (make-og.py 생성)
 │   └── products/               # ★ 실물 상품 사진을 두는 곳 (직접 추가)
 ├── data/
 │   ├── products.json           # ★ 상품 데이터 원본
@@ -31,7 +33,8 @@ desk-atelier/
 ├── tools/
 │   ├── make-plates.py          # 상품 일러스트(SVG) 생성기
 │   ├── build-fallback.py       # products.json → products.fallback.js
-│   ├── qa.py                   # 로컬 서버 + Playwright 검수·v2 스크린샷
+│   ├── qa.py                   # 로컬 서버 + Playwright 검수·스크린샷
+│   ├── og.html · make-og.py    # 공유 카드(og:image) 템플릿·촬영 스크립트
 │   └── publish.sh              # GitHub push + Pages 활성화
 ├── preview/                    # 검수 스크린샷 (git에는 올리지 않음)
 └── README.md
@@ -170,7 +173,7 @@ python3 tools/qa.py               # 검수 + preview/ v2 스크린샷 재생성 
 ### 3-5. 무료 PDF 추가 (Vol.05 …)
 
 1. PDF를 `assets/pdfs/`에 넣고, 표지 이미지를 폭 240px WebP로 만들어 `assets/thumbs/`에 둡니다.
-2. `data/pdfs.json`의 `items` 배열에 항목을 추가합니다. 노출 순서는 `order` 값(없으면 배열 순서)을 따릅니다. 항목이 1개면 도크가 단독 카드 레이아웃(`.pdfdock.is-single`)으로 자동 전환됩니다.
+2. `data/pdfs.json`의 `items` 배열에 항목을 추가합니다. 노출 순서는 `order` 값(없으면 배열 순서)을 따릅니다. 카드 개수는 아카이브 헤더의 `2종 공개` 표시(`#archiveCount`)에 자동 반영되고, 항목이 1개면 단독 카드 레이아웃(`.archive.is-single`)으로 자동 전환됩니다.
 
 ```json
 {
@@ -215,7 +218,25 @@ python3 tools/qa.py               # 검수 + preview/ v2 스크린샷 재생성 
 
 ## 5. 배포
 
-### GitHub Pages (현재 저장소)
+### Cloudflare Pages (현재 운영)
+
+- 저장소 `gustjr1118-ai/desk-atelier`의 `main` 브랜치와 연결되어 있고, push하면 자동 배포됩니다.
+- 빌드 명령·출력 폴더는 **비워 둡니다**(정적 파일 루트 배포).
+- 도메인: 현재 `https://desk-atelier.pages.dev` · 목표 `https://ai-desk.pages.dev`
+  (2026-12-10 확인 시점에 `ai-desk.pages.dev`는 **다른 Cloudflare Pages 프로젝트가 선점**하고 있어,
+   형이 `ai-desk` 이름으로 프로젝트를 새로 만들면 그때부터 이 저장소가 서빙됩니다.
+   `index.html`의 `canonical`·`og:url`·`og:image`는 `ai-desk.pages.dev` 기준으로 넣어 두었으니,
+   도메인이 바뀌면 이 세 곳(4줄)만 같이 고치면 됩니다.)
+
+### 공유 카드(og:image) 갱신
+
+```bash
+python3 tools/make-og.py     # tools/og.html → assets/thumbs/og-ai-desk.png (1200×630)
+```
+
+표지를 바꾸면 `tools/og.html`의 `<img src>`만 바꿔 다시 촬영하면 됩니다.
+
+### GitHub Pages (예비)
 
 ```bash
 # 저장소: https://github.com/gustjr1118-ai/desk-atelier.git
@@ -245,14 +266,19 @@ python3 tools/qa.py
 
 - 로컬 HTTP 서버를 임시로 띄우고 Playwright로 **모바일(390×844) 우선**, 데스크톱(1280×800), 태블릿(768), 320px를 촬영합니다.
 - 검사 항목: 콘솔 에러, 페이지 에러, 깨진 이미지, 가로 스크롤, 2열/3열/4열 그리드,
-  390×844 첫 화면의 카드 2~4장 완전 노출, PDF 1종 단독 카드(도크 폭 채움·가로 스크롤 없음·힌트 숨김),
-  PDF 카드 높이 88~96px·응답 200·표지 썸네일·`download` 속성,
+  390×844 첫 화면에서 아카이브 아래 **장비 1열 2장(이미지+제목)이 함께 노출**되는지(그리드 시작 ≤430px),
+  PDF 카드 2장·응답 200·표지 썸네일·`download` 속성·1번=Meta Muse/2번=ChatGPT dot,
   스티키 상단바 위치, 필터 바텀시트 열기·적용·초기화, 상세 바텀시트·듀얼 버튼, 카드 구매 버튼 새 탭,
   푸터 방문자 카운터(표시·새로고침 시 `hit` 없이 `get`만·API 실패 시 숨김).
    QA 중에는 카운터 응답을 가로채 실제 방문 수를 올리지 않습니다.
-- 스크린샷: `preview/v5-mobile-first.png`, `v5-mobile-filter.png`, `v5-mobile-detail.png`,
-  `v5-desktop.png`, `v5-tablet.png`, `v5-mobile-320.png`, `v5-mobile-footer.png`, `v5-desktop-footer.png`,
-  `v5-counter-mobile.png`, `v5-counter-desktop.png`. 서버는 스크립트가 끝나면 자동 종료됩니다.
+- 스크린샷: `preview/ai-desk-mobile-first.png`, `ai-desk-mobile-filter.png`, `ai-desk-mobile-detail.png`,
+  `ai-desk-desktop.png`, `ai-desk-tablet.png`, `ai-desk-mobile-320.png`, `ai-desk-mobile-footer.png`,
+  `ai-desk-desktop-footer.png`, `ai-desk-counter-mobile.png`, `ai-desk-counter-desktop.png`.
+  서버는 스크립트가 끝나면 자동 종료됩니다.
+- 이 작업 환경에서는 Playwright 브라우저가 시스템 라이브러리를 못 찾는 경우가 있어, 필요하면 아래처럼 실행합니다.
+  ```bash
+  LD_LIBRARY_PATH=/workspace/.libs/usr/lib/x86_64-linux-gnu python3 tools/qa.py
+  ```
 - `preview/`는 `.gitignore`에 들어 있어 저장소에는 올라가지 않습니다.
 
 ## 7. 참고

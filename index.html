@@ -3,13 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>DESK ATELIER — 책상은, 취향이다.</title>
-<meta name="description" content="무료 PDF 2종과 매일 마주하는 20점의 데스크 오브제. 모니터 조명부터 키보드, 충전, 무드까지 — 고른 이유와 구매 전 체크포인트까지 담은 데스크테리어 셀렉트숍.">
+<title>AI-DESK — AI 가이드 아카이브 · 실전 활용 노트</title>
+<meta name="description" content="직접 써본 AI 기능 요약, 복붙 프롬프트, 작업실 세팅까지 한 곳에 모아둔 무료 자료실.">
 <meta name="theme-color" content="#FFFFFF">
-<meta property="og:title" content="DESK ATELIER — 책상은, 취향이다.">
-<meta property="og:description" content="무료 PDF 2종 + 스무 점의 데스크테리어 셀렉션. 왜 골랐는지, 사기 전에 뭘 봐야 하는지까지.">
+<link rel="canonical" href="https://ai-desk.pages.dev/">
+
+<!-- 공유 카드 (og / twitter) -->
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141311'/%3E%3Ctext x='32' y='45' font-family='Helvetica,Arial,sans-serif' font-size='32' font-weight='700' fill='%23FFFFFF' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E">
+<meta property="og:site_name" content="AI-DESK">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="AI-DESK — AI 가이드 아카이브 · 실전 활용 노트">
+<meta property="og:description" content="직접 써본 AI 기능 요약, 복붙 프롬프트, 작업실 세팅까지 한 곳에 모아둔 무료 자료실.">
+<meta property="og:url" content="https://ai-desk.pages.dev/">
+<meta property="og:image" content="https://ai-desk.pages.dev/assets/thumbs/og-ai-desk.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI-DESK — AI 가이드 아카이브 무료 PDF 2종(Meta Muse 200% · ChatGPT dot) 표지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI-DESK — AI 가이드 아카이브 · 실전 활용 노트">
+<meta name="twitter:description" content="직접 써본 AI 기능 요약, 복붙 프롬프트, 작업실 세팅까지 한 곳에 모아둔 무료 자료실.">
+<meta name="twitter:image" content="https://ai-desk.pages.dev/assets/thumbs/og-ai-desk.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141311'/%3E%3Ctext x='32' y='45' font-family='Helvetica,Arial,sans-serif' font-size='32' font-weight='700' fill='%23FFFFFF' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,22 +48,22 @@
 <!-- ───────────────────────────── TOPBAR (50~54px) ───────────────────────────── -->
 <header class="topbar" id="header">
   <div class="topbar__in">
-    <a class="brand" href="#top" aria-label="DESK ATELIER 홈">
-      <span class="brand__mark" aria-hidden="true">DA</span>
-      <span class="brand__name">DESK ATELIER</span>
+    <a class="brand" href="#top" aria-label="AI-DESK 홈">
+      <span class="brand__mark" aria-hidden="true">A</span>
+      <span class="brand__name">AI-DESK</span>
     </a>
 
     <nav class="nav" aria-label="주요 메뉴">
-      <a href="#pdf">무료 PDF</a>
-      <a href="#collection">셀렉션</a>
+      <a href="#pdf">AI 가이드</a>
+      <a href="#collection">작업실 장비</a>
       <a href="#setup">셋업</a>
-      <a href="#guide">가이드</a>
+      <a href="#guide">고르는 법</a>
     </nav>
 
     <div class="topbar__tools">
       <span class="topbar__badge">
-        <span class="badge-full">무료 PDF 2종 · 데스크 20선</span>
-        <span class="badge-short">PDF 2종 · 20선</span>
+        <span class="badge-full">가이드 2종 · 장비 20선</span>
+        <span class="badge-short">가이드 2 · 장비 20</span>
       </span>
       <button class="icon-btn theme-toggle" id="themeToggle" type="button"
               aria-label="다크 톤으로 전환" aria-pressed="false">
@@ -61,14 +76,22 @@
 
 <main id="top">
 
-  <!-- ───────────────────── 📥 AI 크리에이터 무료 PDF · 슬림 도크 ───────────────────── -->
-  <section class="pdfdock" id="pdf" aria-labelledby="pdfTitle">
-    <div class="wrap pdfdock__head">
-      <h2 class="pdfdock__title" id="pdfTitle">📥 AI 크리에이터 무료 PDF</h2>
-      <span class="pdfdock__hint" id="pdfHint">옆으로 넘기기 →</span>
-    </div>
-    <div class="wrap pdfdock__wrap">
-      <div class="pdfrail" id="pdfRail" aria-label="무료 PDF 2종"></div>
+  <!-- ───────────────────── 📚 AI 가이드 아카이브 · 무료 자료실 ───────────────────── -->
+  <section class="archive" id="pdf" aria-labelledby="archiveTitle">
+    <div class="wrap archive__in">
+      <div class="archive__head">
+        <div class="archive__intro">
+          <p class="archive__eyebrow">
+            <span class="archive__dot" aria-hidden="true"></span>AI-DESK ARCHIVE<b id="archiveCount">2종 공개</b>
+          </p>
+          <h1 class="archive__title" id="archiveTitle">AI 가이드 <em>아카이브</em></h1>
+          <p class="archive__desc">직접 써본 AI 기능 요약, 복붙 프롬프트, 작업실 세팅까지 — PDF로 바로 받아 가세요.</p>
+        </div>
+        <span class="archive__hint" id="pdfHint">옆으로 넘기기 →</span>
+      </div>
+      <div class="archive__rail">
+        <div class="pdfrail" id="pdfRail" aria-label="무료 PDF 2종"></div>
+      </div>
     </div>
   </section>
 
@@ -83,7 +106,7 @@
   <section class="hub" id="collection">
     <div class="wrap">
       <div class="hub__head">
-        <h2 class="hub__title">🖥️ 작업 효율 높이는 <em>데스크 셋업</em></h2>
+        <h2 class="hub__title">🖥️ 내 책상에 맞는 <em>작업실 장비</em></h2>
         <span class="hub__count" id="resultCount" aria-live="polite">20개</span>
       </div>
 
@@ -169,8 +192,8 @@
   <!-- ─────────────────────────── MARQUEE ─────────────────────────── -->
   <div class="marquee" aria-hidden="true">
     <div class="marquee__track">
-      <span>20 CURATED PIECES</span><i>✦</i><span>FREE YOUR DESK</span><i>✦</i><span>WARM LIGHT 2700K</span><i>✦</i><span>CABLE-FREE</span><i>✦</i><span>DESK ATELIER</span><i>✦</i>
-      <span>20 CURATED PIECES</span><i>✦</i><span>FREE YOUR DESK</span><i>✦</i><span>WARM LIGHT 2700K</span><i>✦</i><span>CABLE-FREE</span><i>✦</i><span>DESK ATELIER</span><i>✦</i>
+      <span>AI GUIDE ARCHIVE</span><i>✦</i><span>COPY-READY PROMPTS</span><i>✦</i><span>DESK SETUP LAB</span><i>✦</i><span>20 WORKSPACE GEAR</span><i>✦</i><span>AI-DESK</span><i>✦</i>
+      <span>AI GUIDE ARCHIVE</span><i>✦</i><span>COPY-READY PROMPTS</span><i>✦</i><span>DESK SETUP LAB</span><i>✦</i><span>20 WORKSPACE GEAR</span><i>✦</i><span>AI-DESK</span><i>✦</i>
     </div>
   </div>
 
@@ -178,7 +201,7 @@
   <section class="section section--setup" id="setup">
     <div class="wrap">
       <header class="sec-head sec-head--center">
-        <p class="eyebrow eyebrow--center" data-reveal>SETUPS · 03</p>
+        <p class="eyebrow eyebrow--center" data-reveal>SETUP LAB · 03</p>
         <h2 class="sec-title" data-reveal data-delay="1">하나씩보다,<br><em>한 번에</em></h2>
         <p class="sec-desc sec-desc--center" data-reveal data-delay="2">
           이미 같이 쓰는 사람들이 많은 조합만 세 가지로 묶었어요. 합계는 구성품 가격의 합입니다.
@@ -192,13 +215,13 @@
   <section class="section section--guide" id="guide">
     <div class="wrap guide__grid">
       <div class="guide__intro">
-        <p class="eyebrow" data-reveal>BUYING GUIDE</p>
+        <p class="eyebrow" data-reveal>GEAR GUIDE</p>
         <h2 class="sec-title" data-reveal data-delay="1">사기 전에<br>읽는 <em>네 가지</em></h2>
         <p class="sec-desc" data-reveal data-delay="2">
           데스크테리어는 취향 같지만, 사실은 치수의 문제예요.
           책상 폭, 모니터 무게, 상판 두께 — 세 가지만 재 두면 대부분의 실패를 막을 수 있어요.
         </p>
-        <a class="btn btn--ghost btn--sm" href="#collection" data-reveal data-delay="3">셀렉션에서 다시 고르기</a>
+        <a class="btn btn--ghost btn--sm" href="#collection" data-reveal data-delay="3">작업실 장비에서 다시 고르기</a>
       </div>
       <div class="accordion" id="accordion" data-reveal data-delay="2"></div>
     </div>
@@ -207,13 +230,13 @@
   <!-- ─────────────────────────── ABOUT ─────────────────────────── -->
   <section class="section section--about" id="about">
     <div class="wrap about__in">
-      <p class="eyebrow eyebrow--center" data-reveal>ATELIER NOTE</p>
+      <p class="eyebrow eyebrow--center" data-reveal>AI-DESK NOTE</p>
       <blockquote class="about__quote" data-reveal data-delay="1">
         “좋은 책상은 비싼 책상이 아니라,<br>
         <em>손이 가는 자리에 물건이 있는</em> 책상.”
       </blockquote>
       <p class="about__body" data-reveal data-delay="2">
-        DESK ATELIER는 쿠팡에서 판매되는 데스크테리어 제품을 직접 골라 소개하는 편집숍이에요.
+        AI-DESK는 직접 써본 AI 기능과 프롬프트를 정리한 무료 가이드, 그리고 책상 위에서 매일 쓰는 장비 20점을 함께 모아 둔 작업실 아카이브예요.
         모든 상품에는 왜 이 제품을 골랐는지, 사기 전에 무엇을 확인해야 하는지를 적어 두었습니다.
         제품 이미지는 분위기를 전하기 위해 그린 편집용 일러스트이며, 실제 상품과 모습이 다를 수 있어요.
       </p>
@@ -228,14 +251,14 @@
 <footer class="footer">
   <div class="wrap footer__in">
     <div class="footer__brand">
-      <strong>DESK ATELIER</strong>
-      <p>데스크테리어 편집숍 · 스무 점의 셀렉션<br><span id="updatedAt">업데이트 2026.12</span></p>
+      <strong>AI-DESK</strong>
+      <p>AI 가이드 아카이브 · 작업실 장비 20선<br><span id="updatedAt">업데이트 2026.12</span></p>
     </div>
     <nav class="footer__nav" aria-label="푸터 메뉴">
-      <a href="#pdf">무료 PDF</a>
-      <a href="#collection">셀렉션</a>
+      <a href="#pdf">AI 가이드</a>
+      <a href="#collection">작업실 장비</a>
       <a href="#setup">셋업</a>
-      <a href="#guide">가이드</a>
+      <a href="#guide">고르는 법</a>
     </nav>
     <div class="footer__note">
       <p>이 사이트는 쿠팡 파트너스 및 네이버 쇼핑 커넥트 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 상품 가격은 동일합니다.</p>

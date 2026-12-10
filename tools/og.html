@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>AI-DESK OG card</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  /* 공유 카드(1200×630) 전용 — tools/make-og.py 가 이 파일을 1200×630 으로 촬영합니다. */
+  :root {
+    --ink: #131210;
+    --ink-2: #423E37;
+    --muted: #7E786E;
+    --line: #DDD7CB;
+    --accent: #E5400F;
+    --bg: #F5F3EE;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard Variable", Pretendard, -apple-system, "Noto Sans KR", sans-serif;
+    letter-spacing: -.02em;
+    overflow: hidden;
+    position: relative;
+  }
+  .bg-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(90deg, rgba(19,18,16,.045) 1px, transparent 1px),
+      linear-gradient(0deg, rgba(19,18,16,.045) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: linear-gradient(105deg, rgba(0,0,0,.5), transparent 62%);
+  }
+  .frame {
+    position: absolute; inset: 26px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+  }
+  .inner {
+    position: relative;
+    height: 100%;
+    padding: 66px 72px 60px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 470px;
+    gap: 40px;
+    align-items: center;
+  }
+  .eyebrow {
+    display: flex; align-items: center; gap: 10px;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 17px; font-weight: 500; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: block; }
+  h1 {
+    margin-top: 22px;
+    font-size: 82px; font-weight: 800; line-height: 1.04; letter-spacing: -.055em;
+  }
+  h1 em { font-style: normal; color: var(--accent); }
+  .desc {
+    margin-top: 24px;
+    font-size: 24px; line-height: 1.55; color: var(--ink-2); font-weight: 500;
+    max-width: 560px; word-break: keep-all;
+  }
+  .foot {
+    margin-top: 40px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .pill {
+    display: inline-flex; align-items: center; height: 40px; padding: 0 18px;
+    border-radius: 999px; background: var(--ink); color: #fff;
+    font-size: 17px; font-weight: 700; letter-spacing: -.01em;
+  }
+  .pill--ghost {
+    background: transparent; color: var(--ink-2);
+    border: 1px solid var(--line); font-weight: 600;
+  }
+  .url {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 17px; font-weight: 500; letter-spacing: .04em; color: var(--muted);
+  }
+  .stack { position: relative; height: 468px; }
+  .page {
+    position: absolute;
+    border-radius: 6px;
+    background: #fff;
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .page img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .page--back {
+    right: 6px; top: 24px;
+    width: 300px; height: 424px;
+    transform: rotate(3.2deg);
+    box-shadow: 0 30px 60px -34px rgba(20,16,12,.55);
+    opacity: .96;
+  }
+  .page--front {
+    left: 46px; top: 0;
+    width: 316px; height: 446px;
+    transform: rotate(-2.4deg);
+    box-shadow: 0 40px 80px -40px rgba(20,16,12,.6);
+  }
+  .tag {
+    position: absolute; left: 8px; bottom: -6px;
+    display: inline-flex; align-items: center; gap: 8px;
+    height: 42px; padding: 0 16px; border-radius: 999px;
+    background: #fff; border: 1px solid var(--line);
+    font-size: 16px; font-weight: 700; color: var(--ink);
+    box-shadow: 0 18px 36px -26px rgba(20,16,12,.5);
+  }
+  .tag span { font-family: "Space Grotesk", sans-serif; font-size: 13px; letter-spacing: .1em; color: var(--accent); }
+</style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="frame"></div>
+  <div class="inner">
+    <div>
+      <div class="eyebrow"><i></i>AI-DESK ARCHIVE</div>
+      <h1>AI 가이드<br><em>아카이브</em></h1>
+      <p class="desc">직접 써본 AI 기능 요약, 복붙 프롬프트,<br>작업실 세팅까지 한 곳에.</p>
+      <div class="foot">
+        <span class="pill">무료 PDF 2종</span>
+        <span class="pill pill--ghost">복붙 프롬프트</span>
+        <span class="url">ai-desk.pages.dev</span>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="page page--back"><img src="../assets/thumbs/vol04-cover.webp" alt=""></div>
+      <div class="page page--front"><img src="../assets/thumbs/vol5-cover.webp" alt=""></div>
+      <div class="tag"><span>GUIDE 05</span>Meta Muse 200%</div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""DESK ATELIER — v5 슬림 허브 검수 스크립트
+"""AI-DESK — 아카이브 허브 검수 스크립트
 
 정적 서버를 띄우고 Playwright로 실제 화면을 촬영·검증합니다.
   python3 tools/qa.py
 
-v5 = 무료 PDF 2종(Meta Muse 200% 1번 · ChatGPT dot 2번) 노출 레이아웃
+v6 = AI-DESK 리브랜딩 · AI 가이드 아카이브 헤더 · 무료 PDF 2종(Meta Muse 200% 1번 · ChatGPT dot 2번)
 
 검사 항목
   · 콘솔/페이지 에러, 가로 스크롤, 깨진 이미지
-  · 390×844 첫 화면: PDF 카드 2장 + 상품 카드 1~4장 완전 노출
+  · 390×844 첫 화면: 아카이브(헤더+PDF 카드 2장) 아래로 상품 1열 2장이 함께 보임
   · 2종 카드가 모바일은 도크 폭을 채우고, 넘길 것이 없어 스와이프 힌트는 숨김
   · PDF 2종 HTTP 200 · 표지 썸네일 로드 · download 속성 · 1번=Meta Muse
   · 필터 바텀시트 열기/적용/초기화, 상세 바텀시트, 카드 구매 버튼 새 탭
@@ -27,10 +27,10 @@ from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PREVIEW = os.path.join(ROOT, "preview")
 SHOTS = {
-    "390": "v5-mobile-first.png",
-    "1280": "v5-desktop.png",
-    "768": "v5-tablet.png",
-    "320": "v5-mobile-320.png",
+    "390": "ai-desk-mobile-first.png",
+    "1280": "ai-desk-desktop.png",
+    "768": "ai-desk-tablet.png",
+    "320": "ai-desk-mobile-320.png",
 }
 
 
@@ -62,13 +62,29 @@ LAYOUT_JS = """() => {
     scrollW: de.scrollWidth, clientW: de.clientWidth,
     vh,
     topbarH: Math.round(pick('.topbar').getBoundingClientRect().height),
-    dockH: Math.round(pick('.pdfdock').getBoundingClientRect().height),
+    dockH: Math.round(pick('.archive').getBoundingClientRect().height),
+    archiveTop: Math.round(pick('.archive').getBoundingClientRect().top),
+    archiveHeadH: Math.round(pick('.archive__head').getBoundingClientRect().height),
     gridTop: Math.round(pick('.grid').getBoundingClientRect().top),
+    h1: (pick('h1') || {}).textContent ? pick('h1').textContent.trim() : '',
+    brand: pick('.brand__name').textContent.trim(),
+    title: document.title,
+    bodyHasOldBrand: document.body.innerText.includes('DESK ATELIER'),
+    firstRow: [...document.querySelectorAll('.card')].slice(0, 2).map(c => {
+      const r = c.getBoundingClientRect();
+      const media = c.querySelector('.card__media').getBoundingClientRect();
+      const name = c.querySelector('.card__name').getBoundingClientRect();
+      return {
+        top: Math.round(r.top), mediaBottom: Math.round(media.bottom),
+        nameBottom: Math.round(name.bottom), inView: media.top < vh,
+        mediaInView: media.bottom <= vh, nameInView: name.bottom <= vh
+      };
+    }),
     columns: getComputedStyle(pick('.grid')).gridTemplateColumns.split(' ').length,
     pdfCards: document.querySelectorAll('.pdfcard').length,
     pdfRailScroll: pick('.pdfrail').scrollWidth > pick('.pdfrail').clientWidth + 1,
     pdfSingle: pick('#pdf').classList.contains('is-single'),
-    pdfHintVisible: pick('.pdfdock__hint') ? getComputedStyle(pick('.pdfdock__hint')).display !== 'none' : false,
+    pdfHintVisible: pick('.archive__hint') ? getComputedStyle(pick('.archive__hint')).display !== 'none' : false,
     pdfCardW: Math.round((pick('.pdfcard') || {getBoundingClientRect: () => ({width: 0})}).getBoundingClientRect().width),
     pdfRailW: Math.round(pick('.pdfrail').getBoundingClientRect().width),
     pdfRailInnerW: Math.round(pick('.pdfrail').clientWidth - (parseFloat(getComputedStyle(pick('.pdfrail')).paddingLeft) + parseFloat(getComputedStyle(pick('.pdfrail')).paddingRight))),
@@ -204,6 +220,10 @@ def main():
             info = check(pg, width, label, SHOTS[label], f"{base}/index.html", ctx)
             report[label] = info
 
+            if info["bodyHasOldBrand"]:
+                fails.append(f"{label}: 본문에 옛 브랜드 'DESK ATELIER' 잔존")
+            if info["brand"] != "AI-DESK" or "AI-DESK" not in info["title"]:
+                fails.append(f"{label}: 브랜드/타이틀 {info['brand']!r} {info['title']!r}")
             if info["consoleErrors"] or info["pageErrors"]:
                 fails.append(f"{label}: console/page error {info['consoleErrors']} {info['pageErrors']}")
             if info["scrollW"] > info["clientW"]:
@@ -240,8 +260,13 @@ def main():
                     fails.append(f"390: 첫 화면 카드 {info['fullyVisible']}장")
                 if not (50 <= info["topbarH"] <= 54):
                     fails.append(f"390: 상단바 높이 {info['topbarH']}")
-                if not (78 <= info["pdfs"][0]["height"] <= 100):
+                if not (86 <= info["pdfs"][0]["height"] <= 112):
                     fails.append(f"390: PDF 카드 높이 {info['pdfs'][0]['height']}")
+                # 핵심 조건: 아카이브 아래로 상품 1열 2장의 이미지·제목이 첫 화면에 보여야 함
+                if len(info["firstRow"]) < 2 or not all(r["mediaInView"] and r["nameInView"] for r in info["firstRow"]):
+                    fails.append(f"390: 첫 화면에 상품 1열 2장(이미지+제목) 미노출 {info['firstRow']}")
+                if info["gridTop"] > 430:
+                    fails.append(f"390: 그리드 시작 {info['gridTop']}px (아카이브가 너무 큼)")
 
             # 푸터 방문자 카운터
             vis = info["visitors"]
@@ -271,7 +296,7 @@ def main():
                 low = pg.evaluate("document.querySelectorAll('.card:not(.is-filtered)').length")
                 if low >= 20:
                     fails.append("390: 가격 필터 미적용")
-                pg.screenshot(path=os.path.join(PREVIEW, "v5-mobile-filter.png"))
+                pg.screenshot(path=os.path.join(PREVIEW, "ai-desk-mobile-filter.png"))
                 pg.click("#filterApply")
                 pg.wait_for_timeout(350)
                 pg.click("#resetFilters")
@@ -291,7 +316,7 @@ def main():
                 report["modal"] = modal
                 if not modal["open"] or not modal["buy"] or not modal["naver"]:
                     fails.append(f"390: 상세 시트/듀얼 버튼 {modal}")
-                pg.screenshot(path=os.path.join(PREVIEW, "v5-mobile-detail.png"))
+                pg.screenshot(path=os.path.join(PREVIEW, "ai-desk-mobile-detail.png"))
                 pg.keyboard.press("Escape")
                 pg.wait_for_timeout(500)
 
@@ -303,6 +328,56 @@ def main():
                     fails.append("390: 카드 쿠팡 버튼 새 탭 아님")
 
             ctx.close()
+
+        # ── OG·메타 태그 (AI-DESK B안) ────────────────────────────────
+        ctx = browser.new_context(viewport={"width": 1280, "height": 800})
+        pg = ctx.new_page()
+        pg.goto(f"{base}/index.html", wait_until="domcontentloaded")
+        meta = pg.evaluate(
+            """() => {
+              const m = (sel, attr='content') => { const el = document.querySelector(sel); return el ? el.getAttribute(attr) : null; };
+              return {
+                title: document.title,
+                desc: m('meta[name="description"]'),
+                canonical: m('link[rel="canonical"]', 'href'),
+                ogTitle: m('meta[property="og:title"]'),
+                ogDesc: m('meta[property="og:description"]'),
+                ogUrl: m('meta[property="og:url"]'),
+                ogImage: m('meta[property="og:image"]'),
+                ogType: m('meta[property="og:type"]'),
+                twitterCard: m('meta[name="twitter:card"]'),
+                twitterImage: m('meta[name="twitter:image"]'),
+                favicon: m('link[rel="icon"]', 'href'),
+              };
+            }"""
+        )
+        report["meta"] = meta
+        want_title = "AI-DESK — AI 가이드 아카이브 · 실전 활용 노트"
+        want_desc = "직접 써본 AI 기능 요약, 복붙 프롬프트, 작업실 세팅까지 한 곳에 모아둔 무료 자료실."
+        if meta["title"] != want_title:
+            fails.append(f"title 불일치 {meta['title']!r}")
+        if meta["desc"] != want_desc:
+            fails.append(f"description 불일치 {meta['desc']!r}")
+        for key in ("ogTitle", "ogDesc"):
+            if meta[key] != (want_title if key == "ogTitle" else want_desc):
+                fails.append(f"{key} 불일치 {meta[key]!r}")
+        if meta["ogUrl"] != "https://ai-desk.pages.dev/":
+            fails.append(f"og:url {meta['ogUrl']!r}")
+        if meta["canonical"] != "https://ai-desk.pages.dev/":
+            fails.append(f"canonical {meta['canonical']!r}")
+        if meta["twitterCard"] != "summary_large_image":
+            fails.append(f"twitter:card {meta['twitterCard']!r}")
+        og_path = (meta["ogImage"] or "").replace("https://ai-desk.pages.dev/", "")
+        if not og_path.startswith("assets/thumbs/"):
+            fails.append(f"og:image 경로 {meta['ogImage']!r}")
+        else:
+            r = ctx.request.get(f"{base}/{og_path}")
+            st = {"status": r.status, "type": r.headers.get("content-type"), "bytes": int(r.headers.get("content-length") or 0)}
+            report["ogImage"] = st
+            if st["status"] != 200 or st["type"] != "image/png" or st["bytes"] < 20000:
+                fails.append(f"og:image 파일 {og_path} {st}")
+        if meta["twitterImage"] != meta["ogImage"]:
+            fails.append(f"twitter:image {meta['twitterImage']!r}")
 
         # ── 방문자 카운터: 같은 탭 새로고침 시 중복 +1 없음(/get만) ─────────
         ctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True)
@@ -328,8 +403,8 @@ def main():
         # 푸터 스크린샷 (모바일)
         pg.evaluate("document.querySelector('.footer').scrollIntoView({block:'end'})")
         pg.wait_for_timeout(500)
-        pg.locator("#footerStats").screenshot(path=os.path.join(PREVIEW, "v5-counter-mobile.png"))
-        pg.locator(".footer").screenshot(path=os.path.join(PREVIEW, "v5-mobile-footer.png"))
+        pg.locator("#footerStats").screenshot(path=os.path.join(PREVIEW, "ai-desk-counter-mobile.png"))
+        pg.locator(".footer").screenshot(path=os.path.join(PREVIEW, "ai-desk-mobile-footer.png"))
         ctx.close()
 
         # ── API 실패 시: 오류 없이 조용히 숨기기 ─────────────────
@@ -361,8 +436,8 @@ def main():
         pg.evaluate("document.querySelector('.footer').scrollIntoView({block:'end'})")
         pg.wait_for_timeout(500)
         pg.locator("#visitTotal").scroll_into_view_if_needed()
-        pg.locator("#footerStats").screenshot(path=os.path.join(PREVIEW, "v5-counter-desktop.png"))
-        pg.locator(".footer").screenshot(path=os.path.join(PREVIEW, "v5-desktop-footer.png"))
+        pg.locator("#footerStats").screenshot(path=os.path.join(PREVIEW, "ai-desk-counter-desktop.png"))
+        pg.locator(".footer").screenshot(path=os.path.join(PREVIEW, "ai-desk-desktop-footer.png"))
         ctx.close()
 
         browser.close()

@@ -4,7 +4,7 @@
    용도: file:// 로 열었을 때 fetch가 차단되면 이 데이터로 렌더링합니다. */
 window.__DESK_ATELIER_PRODUCTS__ = {
   "meta": {
-    "title": "DESK ATELIER",
+    "title": "AI-DESK",
     "tagline": "책상은, 하루의 절반이다.",
     "updated": "2026-12-09",
     "currency": "KRW",

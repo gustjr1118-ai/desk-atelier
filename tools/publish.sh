@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# DESK ATELIER — GitHub 퍼블리시 스크립트
+# AI-DESK — GitHub 퍼블리시 스크립트
 # 사용법:  bash tools/publish.sh [owner/repo]
 # 전제:    gh 로그인 상태, 해당 이름의 빈 저장소가 이미 만들어져 있어야 합니다.
 #          (Pickle GitHub 앱에는 저장소 생성 권한이 없어 저장소는 웹에서 먼저 만들어야 합니다.)

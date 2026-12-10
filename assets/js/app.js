@@ -1,5 +1,5 @@
 /* ============================================================
-   DESK ATELIER — app v2
+   AI-DESK — app v2
    data → render → filter/search (sheet) → detail (bottom sheet)
    ============================================================ */
 (() => {
@@ -69,7 +69,7 @@
       return json;
     } catch (err) {
       if (embedded && Array.isArray(embedded.products) && embedded.products.length) {
-        console.info("[DESK ATELIER] fetch를 사용할 수 없어 내장 데이터로 렌더링합니다.", err.message);
+        console.info("[AI-DESK] fetch를 사용할 수 없어 내장 데이터로 렌더링합니다.", err.message);
         return embedded;
       }
       throw err;
@@ -86,7 +86,7 @@
       if (!json || !Array.isArray(json.items) || !json.items.length) throw new Error("empty");
       return json;
     } catch (err) {
-      console.info("[DESK ATELIER] PDF 목록을 불러오지 못했습니다.", err.message);
+      console.info("[AI-DESK] PDF 목록을 불러오지 못했습니다.", err.message);
       return null;
     }
   }
@@ -103,6 +103,9 @@
     const items = data.items
       .slice()
       .sort((a, b) => (a.order == null ? 999 : a.order) - (b.order == null ? 999 : b.order));
+
+    const count = $("#archiveCount");
+    if (count) count.textContent = `${items.length}종 공개`;
 
     rail.innerHTML = items
       .map((it) => {
@@ -951,7 +954,7 @@
     try {
       DATA = await loadData();
     } catch (err) {
-      console.error("[DESK ATELIER] 상품 데이터를 불러오지 못했습니다.", err);
+      console.error("[AI-DESK] 상품 데이터를 불러오지 못했습니다.", err);
       $("#resultCount").textContent = "데이터를 불러오지 못했습니다.";
       return;
     }

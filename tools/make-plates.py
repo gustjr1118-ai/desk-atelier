@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""DESK ATELIER — product plate generator.
+"""AI-DESK — product plate generator.
 
 Draws 20 editorial product illustrations (SVG) in one consistent palette so the
 catalogue never depends on external image hosts. Run:  python3 tools/make-plates.py
