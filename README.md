@@ -222,11 +222,11 @@ python3 tools/qa.py               # 검수 + preview/ v2 스크린샷 재생성 
 
 - 저장소 `gustjr1118-ai/desk-atelier`의 `main` 브랜치와 연결되어 있고, push하면 자동 배포됩니다.
 - 빌드 명령·출력 폴더는 **비워 둡니다**(정적 파일 루트 배포).
-- 도메인: 현재 `https://desk-atelier.pages.dev` · 목표 `https://ai-desk.pages.dev`
+- 도메인: `https://desk-atelier.pages.dev` (확정)
   (2026-12-10 확인 시점에 `ai-desk.pages.dev`는 **다른 Cloudflare Pages 프로젝트가 선점**하고 있어,
-   형이 `ai-desk` 이름으로 프로젝트를 새로 만들면 그때부터 이 저장소가 서빙됩니다.
-   `index.html`의 `canonical`·`og:url`·`og:image`는 `ai-desk.pages.dev` 기준으로 넣어 두었으니,
-   도메인이 바뀌면 이 세 곳(4줄)만 같이 고치면 됩니다.)
+   사이트 주소는 기존 `desk-atelier.pages.dev`를 그대로 쓰기로 확정했습니다.
+   `index.html`의 `canonical`·`og:url`·`og:image`·`twitter:image`와 `tools/og.html`의 도메인 표기도 `desk-atelier.pages.dev` 기준입니다.
+   나중에 도메인을 바꾸면 이 네 곳(5줄)과 `tools/qa.py`의 기대값을 같이 고치고 `python3 tools/make-og.py`로 공유 카드를 다시 구우면 됩니다.)
 
 ### 공유 카드(og:image) 갱신
 

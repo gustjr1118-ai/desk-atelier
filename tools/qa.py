@@ -361,13 +361,13 @@ def main():
         for key in ("ogTitle", "ogDesc"):
             if meta[key] != (want_title if key == "ogTitle" else want_desc):
                 fails.append(f"{key} 불일치 {meta[key]!r}")
-        if meta["ogUrl"] != "https://ai-desk.pages.dev/":
+        if meta["ogUrl"] != "https://desk-atelier.pages.dev/":
             fails.append(f"og:url {meta['ogUrl']!r}")
-        if meta["canonical"] != "https://ai-desk.pages.dev/":
+        if meta["canonical"] != "https://desk-atelier.pages.dev/":
             fails.append(f"canonical {meta['canonical']!r}")
         if meta["twitterCard"] != "summary_large_image":
             fails.append(f"twitter:card {meta['twitterCard']!r}")
-        og_path = (meta["ogImage"] or "").replace("https://ai-desk.pages.dev/", "")
+        og_path = (meta["ogImage"] or "").replace("https://desk-atelier.pages.dev/", "")
         if not og_path.startswith("assets/thumbs/"):
             fails.append(f"og:image 경로 {meta['ogImage']!r}")
         else:
