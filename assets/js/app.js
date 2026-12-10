@@ -125,7 +125,10 @@
       .join("");
 
     // 1종만 있을 때는 "옆으로 넘기기" 힌트·가로 스와이프 없이 단독 카드로 꽉 차게.
-    if (dock) dock.classList.toggle("is-single", items.length === 1);
+    if (dock) {
+      dock.classList.toggle("is-single", items.length === 1);
+      dock.classList.toggle("is-duo", items.length === 2);
+    }
     rail.setAttribute("aria-label", `무료 PDF ${items.length}종`);
   }
 

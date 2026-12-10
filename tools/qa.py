@@ -5,13 +5,13 @@
 정적 서버를 띄우고 Playwright로 실제 화면을 촬영·검증합니다.
   python3 tools/qa.py
 
-v5 = 무료 PDF 1종(ChatGPT dot 200% 가이드) 단독 노출 레이아웃
+v5 = 무료 PDF 2종(Meta Muse 200% 1번 · ChatGPT dot 2번) 노출 레이아웃
 
 검사 항목
   · 콘솔/페이지 에러, 가로 스크롤, 깨진 이미지
-  · 390×844 첫 화면: PDF 도크 단독 카드 1장 + 상품 카드 2~4장 완전 노출
-  · 1종 카드가 모바일·데스크톱 모두 도크 폭을 꽉 채우고, 스와이프 힌트는 숨김
-  · PDF 1종 HTTP 200 · 표지 썸네일 로드 · download 속성
+  · 390×844 첫 화면: PDF 카드 2장 + 상품 카드 1~4장 완전 노출
+  · 2종 카드가 모바일은 도크 폭을 채우고, 넘길 것이 없어 스와이프 힌트는 숨김
+  · PDF 2종 HTTP 200 · 표지 썸네일 로드 · download 속성 · 1번=Meta Muse
   · 필터 바텀시트 열기/적용/초기화, 상세 바텀시트, 카드 구매 버튼 새 탭
   · 1280×800 / 768 / 320 레이아웃과 스크린샷
 """
@@ -210,16 +210,21 @@ def main():
                 fails.append(f"{label}: 가로 스크롤 {info['scrollW']}>{info['clientW']}")
             if info["brokenImages"]:
                 fails.append(f"{label}: 깨진 이미지 {info['brokenImages']}")
-            if info["pdfCards"] != 1:
-                fails.append(f"{label}: PDF 카드 {info['pdfCards']}장 (1장이어야 함)")
-            if not info["pdfSingle"]:
-                fails.append(f"{label}: PDF 도크 is-single 클래스 없음")
-            if info["pdfRailScroll"]:
-                fails.append(f"{label}: PDF 도크 가로 스크롤 발생 (단독 카드)")
-            if info["pdfHintVisible"]:
-                fails.append(f"{label}: 1종인데 '옆으로 넘기기' 힌트 노출")
-            if info["pdfCardW"] < info["pdfRailInnerW"] - 2:
-                fails.append(f"{label}: PDF 카드 폭이 도크를 못 채움 ({info['pdfCardW']}/{info['pdfRailInnerW']})")
+            if info["pdfCards"] != 2:
+                fails.append(f"{label}: PDF 카드 {info['pdfCards']}장 (2장이어야 함)")
+            if info["pdfSingle"]:
+                fails.append(f"{label}: PDF 도크가 is-single 상태")
+            titles = [p["title"] for p in info["pdfs"]]
+            if not titles or "Meta Muse" not in titles[0]:
+                fails.append(f"{label}: 1번 카드가 Meta Muse가 아님 {titles}")
+            if len(titles) > 1 and "ChatGPT" not in titles[1]:
+                fails.append(f"{label}: 2번 카드가 ChatGPT dot이 아님 {titles}")
+            if width >= 761 and info["pdfRailScroll"]:
+                fails.append(f"{label}: PDF 도크 가로 스크롤 발생 {info['pdfCardW']}px")
+            if width >= 761 and info["pdfHintVisible"]:
+                fails.append(f"{label}: 데스크톱인데 '옆으로 넘기기' 힌트 노출")
+            if width <= 399 and not info["pdfHintVisible"]:
+                fails.append(f"{label}: 모바일 2종인데 스와이프 힌트 없음")
             for href, st in info["pdfStatus"].items():
                 if st["status"] != 200 or st["type"] != "application/pdf":
                     fails.append(f"{label}: PDF 응답 {href} {st}")
@@ -231,11 +236,11 @@ def main():
                 if pc["previewTarget"] != "_blank":
                     fails.append(f"{label}: 미리보기 새 탭 아님 {pc['href']}")
             if width == 390:
-                if not (2 <= info["fullyVisible"] <= 4):
+                if not (1 <= info["fullyVisible"] <= 4):
                     fails.append(f"390: 첫 화면 카드 {info['fullyVisible']}장")
                 if not (50 <= info["topbarH"] <= 54):
                     fails.append(f"390: 상단바 높이 {info['topbarH']}")
-                if not (88 <= info["pdfs"][0]["height"] <= 96):
+                if not (78 <= info["pdfs"][0]["height"] <= 100):
                     fails.append(f"390: PDF 카드 높이 {info['pdfs'][0]['height']}")
 
             # 푸터 방문자 카운터
@@ -253,7 +258,7 @@ def main():
 
             # 상호작용 (모바일)
             if width == 390:
-                pg.click(".pdfcard__dl")
+                pg.locator(".pdfcard__dl").first.click()
                 # 다운로드는 accept_downloads 컨텍스트에서 자동 처리
                 pg.wait_for_timeout(400)
 

@@ -1,11 +1,25 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "heading": "AI 크리에이터 무료 PDF",
-  "note": "items 배열에 항목을 추가하면 사이트 카드가 바로 늘어납니다. (VOL.01~03 원본 PDF·썸네일은 assets/pdfs·assets/thumbs에 그대로 보관 중 — 1번·순서는 order 값으로 정합니다.)",
+  "note": "items 배열에 항목을 추가하면 사이트 카드가 바로 늘어납니다. order 값이 작을수록 앞에 노출됩니다. (VOL.01~03 원본 PDF·썸네일은 assets/pdfs·assets/thumbs에 그대로 보관 중 — order를 지우면 다시 맨 뒤로 갑니다.)",
   "items": [
     {
-      "id": "vol04",
+      "id": "vol05",
       "order": 1,
+      "vol": "GUIDE",
+      "pages": 8,
+      "title": "Meta Muse 200% 실사용 활용 가이드",
+      "short": "Meta Muse 200%",
+      "subtitle": "인스타·쇼핑·일정·업무를 대신 처리하는 개인 AI 에이전트 실전 압축본",
+      "file": "assets/pdfs/ai-creator-vol5-meta-muse.pdf",
+      "thumb": "assets/thumbs/vol5-cover.webp",
+      "accent": "#1D4ED8",
+      "accentSoft": "#EDF2FE",
+      "size": "1.1MB"
+    },
+    {
+      "id": "vol04",
+      "order": 2,
       "vol": "GUIDE",
       "pages": 8,
       "title": "ChatGPT dot(닷) 200% 실전 활용 가이드",
