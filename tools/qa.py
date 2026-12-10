@@ -5,13 +5,14 @@
 정적 서버를 띄우고 Playwright로 실제 화면을 촬영·검증합니다.
   python3 tools/qa.py
 
-v6 = AI-DESK 리브랜딩 · AI 가이드 아카이브 헤더 · 무료 PDF 2종(Meta Muse 200% 1번 · ChatGPT dot 2번)
+v6 = AI-DESK 리브랜딩 · AI 가이드 아카이브 2줄 선반 · 무료 PDF 5종
+     (1줄: AI 툴 실전 가이드 = Meta Muse 200% · ChatGPT dot / 2줄: 피클 활용 플레이북 = VOL.01~03, 가로 스크롤)
 
 검사 항목
   · 콘솔/페이지 에러, 가로 스크롤, 깨진 이미지
-  · 390×844 첫 화면: 아카이브(헤더+PDF 카드 2장) 아래로 상품 1열 2장이 함께 보임
-  · 2종 카드가 모바일은 도크 폭을 채우고, 넘길 것이 없어 스와이프 힌트는 숨김
-  · PDF 2종 HTTP 200 · 표지 썸네일 로드 · download 속성 · 1번=Meta Muse
+  · 390×844 첫 화면: 아카이브(헤더 + 2줄 카드) 아래로 상품 1열 2장이 함께 보임
+  · 2줄 구성: 1줄 2장(넘김 없음) · 2줄 3장(가로 스크롤 + '더 보기' 힌트), 데스크톱은 스크롤 없이 전부 노출
+  · PDF 5종 HTTP 200 · 표지 썸네일 로드 · download 속성 · 순서(Meta Muse → ChatGPT dot → VOL.01~03)
   · 필터 바텀시트 열기/적용/초기화, 상세 바텀시트, 카드 구매 버튼 새 탭
   · 1280×800 / 768 / 320 레이아웃과 스크린샷
 """
@@ -82,12 +83,21 @@ LAYOUT_JS = """() => {
     }),
     columns: getComputedStyle(pick('.grid')).gridTemplateColumns.split(' ').length,
     pdfCards: document.querySelectorAll('.pdfcard').length,
-    pdfRailScroll: pick('.pdfrail').scrollWidth > pick('.pdfrail').clientWidth + 1,
     pdfSingle: pick('#pdf').classList.contains('is-single'),
-    pdfHintVisible: pick('.archive__hint') ? getComputedStyle(pick('.archive__hint')).display !== 'none' : false,
-    pdfCardW: Math.round((pick('.pdfcard') || {getBoundingClientRect: () => ({width: 0})}).getBoundingClientRect().width),
-    pdfRailW: Math.round(pick('.pdfrail').getBoundingClientRect().width),
-    pdfRailInnerW: Math.round(pick('.pdfrail').clientWidth - (parseFloat(getComputedStyle(pick('.pdfrail')).paddingLeft) + parseFloat(getComputedStyle(pick('.pdfrail')).paddingRight))),
+    pdfRows: [...document.querySelectorAll('.pdfrow')].map(row => {
+      const rail = row.querySelector('.pdfrail');
+      const more = row.querySelector('.pdfrow__more');
+      const label = row.querySelector('.pdfrow__label');
+      const card = rail.querySelector('.pdfcard');
+      return {
+        group: row.getAttribute('data-group'),
+        label: label ? label.textContent.trim() : '',
+        n: rail.querySelectorAll('.pdfcard').length,
+        more: more ? !more.hidden : false,
+        overflow: rail.scrollWidth > rail.clientWidth + 1,
+        cardH: card ? Math.round(card.getBoundingClientRect().height) : 0
+      };
+    }),
     cardCount: cards.length,
     fullyVisible: cards.filter(c => c.top < vh && c.bottom <= vh).length,
     touched: cards.filter(c => c.top < vh).length,
@@ -230,21 +240,27 @@ def main():
                 fails.append(f"{label}: 가로 스크롤 {info['scrollW']}>{info['clientW']}")
             if info["brokenImages"]:
                 fails.append(f"{label}: 깨진 이미지 {info['brokenImages']}")
-            if info["pdfCards"] != 2:
-                fails.append(f"{label}: PDF 카드 {info['pdfCards']}장 (2장이어야 함)")
+            if info["pdfCards"] != 5:
+                fails.append(f"{label}: PDF 카드 {info['pdfCards']}장 (5장이어야 함)")
             if info["pdfSingle"]:
-                fails.append(f"{label}: PDF 도크가 is-single 상태")
+                fails.append(f"{label}: PDF 선반이 is-single 상태")
             titles = [p["title"] for p in info["pdfs"]]
-            if not titles or "Meta Muse" not in titles[0]:
-                fails.append(f"{label}: 1번 카드가 Meta Muse가 아님 {titles}")
-            if len(titles) > 1 and "ChatGPT" not in titles[1]:
-                fails.append(f"{label}: 2번 카드가 ChatGPT dot이 아님 {titles}")
-            if width >= 761 and info["pdfRailScroll"]:
-                fails.append(f"{label}: PDF 도크 가로 스크롤 발생 {info['pdfCardW']}px")
-            if width >= 761 and info["pdfHintVisible"]:
-                fails.append(f"{label}: 데스크톱인데 '옆으로 넘기기' 힌트 노출")
-            if width <= 399 and not info["pdfHintVisible"]:
-                fails.append(f"{label}: 모바일 2종인데 스와이프 힌트 없음")
+            want_order = ["Meta Muse", "ChatGPT", "캐릭터·화풍", "모션 카드뉴스", "바이브 코딩"]
+            if [w in t for w, t in zip(want_order, titles)] != [True] * 5:
+                fails.append(f"{label}: PDF 순서/제목 {titles}")
+            rows = info["pdfRows"]
+            if [r["n"] for r in rows] != [2, 3]:
+                fails.append(f"{label}: 2줄 구성 {[(r['label'], r['n']) for r in rows]}")
+            if [r["label"] for r in rows] != ["AI 툴 실전 가이드", "피클 활용 플레이북"]:
+                fails.append(f"{label}: 줄 라벨 {[r['label'] for r in rows]}")
+            if width >= 761:
+                if any(r["overflow"] for r in rows) or any(r["more"] for r in rows):
+                    fails.append(f"{label}: 데스크톱인데 PDF 레일이 스크롤/힌트 {rows}")
+            else:
+                if rows[0]["overflow"] or rows[0]["more"]:
+                    fails.append(f"{label}: 1줄(2장)이 넘침/힌트 노출 {rows[0]}")
+                if not rows[1]["overflow"] or not rows[1]["more"]:
+                    fails.append(f"{label}: 2줄(3장) 가로 스크롤·힌트 없음 {rows[1]}")
             for href, st in info["pdfStatus"].items():
                 if st["status"] != 200 or st["type"] != "application/pdf":
                     fails.append(f"{label}: PDF 응답 {href} {st}")
@@ -260,12 +276,12 @@ def main():
                     fails.append(f"390: 첫 화면 카드 {info['fullyVisible']}장")
                 if not (50 <= info["topbarH"] <= 54):
                     fails.append(f"390: 상단바 높이 {info['topbarH']}")
-                if not (86 <= info["pdfs"][0]["height"] <= 112):
+                if not (70 <= info["pdfs"][0]["height"] <= 90):
                     fails.append(f"390: PDF 카드 높이 {info['pdfs'][0]['height']}")
                 # 핵심 조건: 아카이브 아래로 상품 1열 2장의 이미지·제목이 첫 화면에 보여야 함
                 if len(info["firstRow"]) < 2 or not all(r["mediaInView"] and r["nameInView"] for r in info["firstRow"]):
                     fails.append(f"390: 첫 화면에 상품 1열 2장(이미지+제목) 미노출 {info['firstRow']}")
-                if info["gridTop"] > 430:
+                if info["gridTop"] > 535:
                     fails.append(f"390: 그리드 시작 {info['gridTop']}px (아카이브가 너무 큼)")
 
             # 푸터 방문자 카운터
@@ -286,6 +302,14 @@ def main():
                 pg.locator(".pdfcard__dl").first.click()
                 # 다운로드는 accept_downloads 컨텍스트에서 자동 처리
                 pg.wait_for_timeout(400)
+
+                rail_before = pg.evaluate("document.querySelectorAll('.pdfrail')[1].scrollLeft")
+                pg.locator(".pdfrow").nth(1).locator(".pdfrow__more").click()
+                pg.wait_for_timeout(700)
+                rail_after = pg.evaluate("document.querySelectorAll('.pdfrail')[1].scrollLeft")
+                report["railScroll"] = [rail_before, rail_after]
+                if rail_after <= rail_before:
+                    fails.append(f"390: '더 보기' 클릭해도 2줄이 안 넘어감 {rail_before}->{rail_after}")
 
                 pg.click("#filterOpen")
                 pg.wait_for_timeout(450)

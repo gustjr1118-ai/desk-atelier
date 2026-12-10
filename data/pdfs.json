@@ -1,10 +1,25 @@
 {
   "updated": "2026-12-10",
   "heading": "AI 크리에이터 무료 PDF",
-  "note": "items 배열에 항목을 추가하면 사이트 카드가 바로 늘어납니다. order 값이 작을수록 앞에 노출됩니다. (VOL.01~03 원본 PDF·썸네일은 assets/pdfs·assets/thumbs에 그대로 보관 중 — order를 지우면 다시 맨 뒤로 갑니다.)",
+  "note": "groups = 줄(선반) 구성, items = 카드. items의 group 값으로 줄이 나뉘고, order 값이 작을수록 앞에 옵니다. 항목을 추가하면 카드가 바로 늘어납니다.",
+  "groups": [
+    {
+      "id": "tools",
+      "label": "AI 툴 실전 가이드",
+      "sub": "지금 쓰는 AI, 200%로 쓰는 법",
+      "unit": "종"
+    },
+    {
+      "id": "pickle",
+      "label": "피클 활용 플레이북",
+      "sub": "피클(Pickle)로 캐릭터·릴스·웹사이트까지",
+      "unit": "권"
+    }
+  ],
   "items": [
     {
       "id": "vol05",
+      "group": "tools",
       "order": 1,
       "vol": "GUIDE",
       "pages": 8,
@@ -19,6 +34,7 @@
     },
     {
       "id": "vol04",
+      "group": "tools",
       "order": 2,
       "vol": "GUIDE",
       "pages": 8,
@@ -30,6 +46,51 @@
       "accent": "#6D28D9",
       "accentSoft": "#F1EBFE",
       "size": "1.2MB"
+    },
+    {
+      "id": "vol01",
+      "group": "pickle",
+      "order": 3,
+      "vol": "VOL.01",
+      "pages": 8,
+      "title": "AI 캐릭터·화풍 100% 고정 실전 가이드",
+      "short": "AI 캐릭터·화풍 100% 고정",
+      "subtitle": "모바일 피클(Pickle)로 일관된 이모티콘·카드뉴스·릴스 캐릭터 뽑기",
+      "file": "assets/pdfs/ai-creator-vol1-character-consistency.pdf",
+      "thumb": "assets/thumbs/vol01-cover.webp",
+      "accent": "#2B31D6",
+      "accentSoft": "#EDEEFB",
+      "size": "1.2MB"
+    },
+    {
+      "id": "vol02",
+      "group": "pickle",
+      "order": 4,
+      "vol": "VOL.02",
+      "pages": 8,
+      "title": "모션 카드뉴스·릴스 원소스 자동 제작",
+      "short": "모션 카드뉴스·릴스 원소스",
+      "subtitle": "4:5 캐러셀 6장 + 9:16 모션 릴스 10초, 한 번에 뽑는 실전 가이드",
+      "file": "assets/pdfs/ai-creator-vol2-motion-reels.pdf",
+      "thumb": "assets/thumbs/vol02-cover.webp",
+      "accent": "#D9480F",
+      "accentSoft": "#FBEDE4",
+      "size": "1.2MB"
+    },
+    {
+      "id": "vol03",
+      "group": "pickle",
+      "order": 5,
+      "vol": "VOL.03",
+      "pages": 8,
+      "title": "모바일 바이브 코딩 10분 웹사이트 구축",
+      "short": "모바일 바이브 코딩 10분",
+      "subtitle": "코딩 몰라도 피클(Pickle)로 기획 → 제작 → 무료 호스팅(Cloudflare Pages)까지",
+      "file": "assets/pdfs/ai-creator-vol3-vibe-coding-web.pdf",
+      "thumb": "assets/thumbs/vol03-cover.webp",
+      "accent": "#0F766E",
+      "accentSoft": "#E6F3F0",
+      "size": "1.0MB"
     }
   ]
 }

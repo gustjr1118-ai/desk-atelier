@@ -91,11 +91,66 @@
     }
   }
 
+  function pdfCardHTML(it, no) {
+    const fileName = String(it.file || "").split("/").pop();
+    return `<article class="pdfcard" data-idx="${String(no).padStart(2, "0")}" style="--pdf-accent:${esc(it.accent || "#2B31D6")};--surface-pdf:${esc(it.accentSoft || "#FCFBF8")}">
+      <a class="pdfcard__thumb" href="${esc(it.file)}" target="_blank" rel="noopener" aria-label="${esc(it.title)} 미리보기">
+        <img src="${esc(it.thumb)}" alt="${esc(it.title)} 표지" width="40" height="60" decoding="async">
+      </a>
+      <div class="pdfcard__meta">
+        <span class="pdfcard__vol">${esc(it.vol)} · ${esc(it.pages)}P <span>· ${esc(it.size || "PDF")}</span></span>
+        <h3 class="pdfcard__title">${esc(it.title)}</h3>
+        <p class="pdfcard__sub">${esc(it.subtitle || "")}</p>
+        <div class="pdfcard__actions">
+          <a class="pdfcard__dl" href="${esc(it.file)}" download="${esc(fileName)}" aria-label="${esc(it.title)} PDF 내려받기">PDF 받기 ↓</a>
+          <a class="pdfcard__preview" href="${esc(it.file)}" target="_blank" rel="noopener">미리보기</a>
+        </div>
+      </div>
+    </article>`;
+  }
+
+  // 가로로 넘길 내용이 있는 줄에만 '더 보기' 힌트와 오른쪽 페이드를 켭니다.
+  function syncPdfRails() {
+    document.querySelectorAll(".pdfrail").forEach((rail) => {
+      const row = rail.closest(".pdfrow");
+      if (!row) return;
+      const more = row.querySelector(".pdfrow__more");
+      const overflow = rail.scrollWidth - rail.clientWidth > 4;
+      const atEnd = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4;
+      rail.classList.toggle("is-scrollable", overflow);
+      rail.classList.toggle("is-end", !overflow || atEnd);
+      if (more) more.hidden = !overflow || atEnd;
+    });
+  }
+
+  function bindPdfRails() {
+    const wrap = $("#pdfRows");
+    if (!wrap || wrap.dataset.bound) return;
+    wrap.dataset.bound = "1";
+    wrap.addEventListener("click", (e) => {
+      const btn = e.target.closest(".pdfrow__more");
+      if (!btn) return;
+      const rail = btn.closest(".pdfrow").querySelector(".pdfrail");
+      if (rail) rail.scrollBy({ left: Math.round(rail.clientWidth * 0.82), behavior: "smooth" });
+    });
+    wrap.addEventListener("scroll", () => syncPdfRails(), true);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => syncPdfRails());
+    let t = null;
+    window.addEventListener(
+      "resize",
+      () => {
+        clearTimeout(t);
+        t = setTimeout(syncPdfRails, 120);
+      },
+      { passive: true }
+    );
+  }
+
   function renderPdfs(data) {
-    const rail = $("#pdfRail");
-    if (!rail) return;
+    const wrap = $("#pdfRows");
+    if (!wrap) return;
     const dock = $("#pdf");
-    if (!data) {
+    if (!data || !Array.isArray(data.items) || !data.items.length) {
       if (dock) dock.hidden = true;
       return;
     }
@@ -104,35 +159,53 @@
       .slice()
       .sort((a, b) => (a.order == null ? 999 : a.order) - (b.order == null ? 999 : b.order));
 
+    // groups = 줄 구성. group을 지정하지 않은 카드는 첫 줄에 들어갑니다.
+    const groups = Array.isArray(data.groups) && data.groups.length
+      ? data.groups.map((g) => ({ ...g, list: [] }))
+      : [{ id: null, label: "", list: [] }];
+    const fallbackId = groups[0].id;
+    items.forEach((it) => {
+      const key = it.group == null ? fallbackId : it.group;
+      let row = groups.find((g) => g.id === key);
+      if (!row) {
+        row = { id: key, label: key, list: [] };
+        groups.push(row);
+      }
+      row.list.push(it);
+    });
+    const rows = groups.filter((g) => g.list.length);
+
     const count = $("#archiveCount");
     if (count) count.textContent = `${items.length}종 공개`;
 
-    rail.innerHTML = items
-      .map((it) => {
-        const fileName = String(it.file || "").split("/").pop();
-        return `<article class="pdfcard" style="--pdf-accent:${esc(it.accent || "#2B31D6")};--surface-pdf:${esc(it.accentSoft || "#FCFBF8")}">
-          <a class="pdfcard__thumb" href="${esc(it.file)}" target="_blank" rel="noopener" aria-label="${esc(it.title)} 미리보기">
-            <img src="${esc(it.thumb)}" alt="${esc(it.title)} 표지" width="50" height="74" decoding="async">
-          </a>
-          <div class="pdfcard__meta">
-            <span class="pdfcard__vol">${esc(it.vol)} · ${esc(it.pages)}P <span>· ${esc(it.size || "PDF")}</span></span>
-            <h3 class="pdfcard__title">${esc(it.title)}</h3>
-            <p class="pdfcard__sub">${esc(it.subtitle || "")}</p>
-            <div class="pdfcard__actions">
-              <a class="pdfcard__dl" href="${esc(it.file)}" download="${esc(fileName)}" aria-label="${esc(it.title)} PDF 내려받기">PDF 받기 ↓</a>
-              <a class="pdfcard__preview" href="${esc(it.file)}" target="_blank" rel="noopener">미리보기</a>
-            </div>
-          </div>
-        </article>`;
+    let no = 0;
+    wrap.innerHTML = rows
+      .map((g) => {
+        const cards = g.list
+          .map((it) => pdfCardHTML(it, ++no))
+          .join("");
+        const head = g.label
+          ? `<div class="pdfrow__head">
+              <h2 class="pdfrow__label">${esc(g.label)}</h2>
+              <span class="pdfrow__count">${g.list.length}${esc(g.unit || "종")}</span>
+              <button class="pdfrow__more" type="button" aria-label="${esc(g.label)} 다음 자료 보기" hidden>더 보기 <span aria-hidden="true">→</span></button>
+            </div>`
+          : "";
+        return `<section class="pdfrow${g.list.length > 2 ? " pdfrow--peek" : ""}" data-group="${esc(g.id == null ? "" : g.id)}"${g.sub ? ` aria-label="${esc(g.label)}"` : ""}>
+          ${head}
+          <div class="pdfrail" role="group" aria-label="${esc(g.label || "무료 PDF")} ${g.list.length}${esc(g.unit || "종")}" tabindex="0">${cards}</div>
+        </section>`;
       })
       .join("");
 
-    // 1종만 있을 때는 "옆으로 넘기기" 힌트·가로 스와이프 없이 단독 카드로 꽉 차게.
+    // 1종만 있을 때는 힌트·가로 스와이프 없이 단독 카드로 꽉 차게.
     if (dock) {
       dock.classList.toggle("is-single", items.length === 1);
       dock.classList.toggle("is-duo", items.length === 2);
     }
-    rail.setAttribute("aria-label", `무료 PDF ${items.length}종`);
+    bindPdfRails();
+    syncPdfRails();
+    requestAnimationFrame(syncPdfRails);
   }
 
   /* ---------------------------------------------------------- render: category tabs */
