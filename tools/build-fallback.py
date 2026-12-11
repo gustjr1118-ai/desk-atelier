@@ -22,22 +22,21 @@ HEADER = """/* 자동 생성 파일 — 직접 수정하지 마세요.
 def main():
     with open(SRC, encoding="utf-8") as f:
         data = json.load(f)
-    # link.naver 는 비어 있어도 항상 존재해야 합니다(상세 시트의 '네이버에서 보기' 버튼 판별용).
+    # 구매 링크는 쿠팡 단독입니다. partners 가 비어 있어도 search 로 연결되도록 키는 유지합니다.
     for p in data.get("products", []):
         link = p.setdefault("link", {})
         link.setdefault("partners", None)
         link.setdefault("search", "")
-        link.setdefault("naver", "")
     body = json.dumps(data, ensure_ascii=False, indent=2)
     with open(OUT, "w", encoding="utf-8") as f:
         f.write(HEADER)
         f.write("window.__DESK_ATELIER_PRODUCTS__ = ")
         f.write(body)
         f.write(";\n")
-    naver = sum(1 for p in data["products"] if p["link"].get("naver"))
+    coupang = sum(1 for p in data["products"] if p["link"].get("partners") or p["link"].get("search"))
     print(
         f"wrote {OUT} ({len(data['products'])} products, "
-        f"naver links {naver}, {os.path.getsize(OUT):,} bytes)"
+        f"coupang links {coupang}, {os.path.getsize(OUT):,} bytes)"
     )
 
 

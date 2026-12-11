@@ -232,18 +232,9 @@
   }
 
   /* ---------------------------------------------------------- render: products */
-  // 네이버 링크가 아직 발급되지 않은 상품은 네이버 쇼핑 검색 결과로 보냅니다.
-  const naverLink = (p) =>
-    (p.link && p.link.naver) ||
-    `https://search.shopping.naver.com/search/all?query=${encodeURIComponent(p.name)}`;
+  // 구매 링크는 쿠팡 단독입니다. 파트너스 링크가 없으면 쿠팡 검색 결과로 보냅니다.
   const coupangLink = (p) => (p.link && (p.link.partners || p.link.search)) || "#";
-  // 네이버 링크가 카드와 다른 상품을 가리키는 경우(대체 링크)를 표시합니다.
-  const naverAlt = (p) =>
-    p.naverProduct && p.naverProduct.match === "diff" ? p.naverProduct : null;
-  const altPriceText = (a) => {
-    if (!a || !a.price) return "";
-    return `${won(a.price)}원${a.shipping ? ` + 배송 ${won(a.shipping)}원` : ""}`;
-  };
+  const coupangIsPartners = (p) => Boolean(p.link && p.link.partners);
 
   function cardHTML(p) {
     const cat = catById.get(p.category);
@@ -269,10 +260,9 @@
         </div>
         <div class="card__buy">
           <a class="card__cp" href="${esc(coupangLink(p))}" target="_blank" rel="nofollow sponsored noopener"
-             aria-label="${esc(p.name)} 쿠팡에서 보기">쿠팡</a>
-          <a class="card__nv" href="${esc(naverLink(p))}" target="_blank" rel="nofollow sponsored noopener"
-             ${naverAlt(p) ? `title="네이버 링크는 다른 상품이에요: ${esc(naverAlt(p).name)}"` : ""}
-             aria-label="${esc(p.name)} 네이버에서 보기${naverAlt(p) ? " (다른 상품 링크)" : ""}">네이버</a>
+             aria-label="${esc(p.name)} 쿠팡에서 보기">쿠팡에서 보기
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M10 8h6v6"/></svg>
+          </a>
         </div>
       </div>
     </article>`;
@@ -599,40 +589,11 @@
       .join("");
 
     const buy = $("#modalBuy");
-    const naverBuy = $("#modalNaver");
-    const coupangUrl = coupangLink(p);
-    const naverUrl = naverLink(p);
-    const hasPartners = !!(p.link && p.link.partners);
-    const hasNaverAffiliate = !!(p.link && p.link.naver);
+    buy.href = coupangLink(p);
 
-    buy.href = coupangUrl || "#";
-    naverBuy.href = naverUrl || "#";
-    naverBuy.hidden = !naverUrl;
-
-    const alt = naverAlt(p);
-    const altEl = $("#modalAlt");
-    if (altEl) {
-      if (alt) {
-        const price = altPriceText(alt);
-        altEl.innerHTML = `네이버 링크는 이 카드와 다른 상품으로 연결됩니다 — <b>${esc(
-          alt.name
-        )}</b>${price ? ` · ${price}` : ""}${alt.store ? ` (${esc(alt.store)})` : ""}`;
-        altEl.hidden = false;
-      } else {
-        altEl.hidden = true;
-        altEl.textContent = "";
-      }
-    }
-
-    $(".modal__fine", modal).textContent = alt
-      ? "쿠팡 파트너스 · 네이버 쇼핑 커넥트 제휴 링크로 연결됩니다. 위 금액은 쿠팡 기준이고, 네이버 링크의 상품은 이름과 가격이 다릅니다."
-      : hasPartners
-      ? hasNaverAffiliate
-        ? "쿠팡 파트너스 · 네이버 쇼핑 커넥트 제휴 링크로 연결됩니다. 구매 가격은 동일합니다."
-        : "쿠팡 파트너스 링크로 연결됩니다. 구매 가격은 동일합니다."
-      : hasNaverAffiliate
-      ? "쿠팡은 검색 결과, 네이버는 쇼핑 커넥트 링크로 연결됩니다. 구매 가격은 동일합니다."
-      : "쿠팡·네이버 검색 결과로 연결됩니다. 구매 가격은 동일합니다.";
+    $(".modal__fine", modal).textContent = coupangIsPartners(p)
+      ? "쿠팡 파트너스 제휴 링크로 연결됩니다. 구매 가격은 동일합니다."
+      : "쿠팡 검색 결과로 연결됩니다. 구매 가격은 동일합니다.";
 
     modalScroll.scrollTop = 0;
 
@@ -885,7 +846,7 @@
 
     // 카드 / 셋업 / 핀 / 조합 / 픽 → 모달
     document.addEventListener("click", (e) => {
-      // 카드 안 쿠팡·네이버 버튼은 링크 그대로 새 탭에서 엽니다.
+      // 카드 안 쿠팡 버튼은 링크 그대로 새 탭에서 엽니다.
       if (e.target.closest(".card__buy a")) return;
       const opener = e.target.closest("[data-open]");
       if (opener) {

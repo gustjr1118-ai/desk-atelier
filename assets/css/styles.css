@@ -1598,19 +1598,9 @@ html[data-theme="dark"] .footer { background: #080807; }
 }
 .modal__fine { margin: 8px 0 0; font-size: 9.5px; line-height: 1.55; color: var(--muted); text-align: center; }
 
-/* 네이버 링크가 다른 상품을 가리킬 때의 안내 */
-.modal__alt {
-  margin: 10px 0 0; padding: 9px 11px; border-radius: 8px;
-  background: #f7f1e6; color: #5b4a2f; font-size: 10.5px; line-height: 1.55;
-  word-break: keep-all;
-}
-.modal__alt[hidden] { display: none; }
-.modal__alt b { font-weight: 600; }
-
-/* 구매 버튼 — 쿠팡·네이버를 나란히 */
+/* 쿠팡 단독 구매 버튼 */
 .modal__actions { display: flex; gap: 8px; }
 .modal__actions .btn { flex: 1 1 0; min-width: 0; height: 52px; padding: 0 14px; }
-.modal__actions .btn[hidden] { display: none; }
 
 /* ---------------- reveal ---------------- */
 [data-reveal] {
@@ -2195,18 +2185,18 @@ html[data-theme="dark"] .pdfcard { background: #1B1916; box-shadow: none; }
 .card__name { font-size: 12.5px; min-height: 2.75em; }
 .card__foot { margin-top: 3px; }
 
-/* 카드 안 쿠팡·네이버 듀얼 버튼 */
+/* 카드 안 쿠팡 단독 버튼 */
 .card__buy {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 5px;
+  grid-template-columns: 1fr;
   margin-top: 7px;
 }
 .card__buy a {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 27px;
+  gap: 3px;
+  height: 29px;
   border-radius: 6px;
   font-size: 10.5px;
   font-weight: 700;
@@ -2214,12 +2204,20 @@ html[data-theme="dark"] .pdfcard { background: #1B1916; box-shadow: none; }
   white-space: nowrap;
   transition: filter .2s, transform .2s;
 }
+.card__buy a svg {
+  width: 11px;
+  height: 11px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: .75;
+}
 .card__buy a:active { transform: scale(.98); }
 .card__cp { background: #FFF0EC; color: #E84118; }
-.card__nv { background: #EAFBF0; color: #03A94F; }
 .card__buy a:hover { filter: brightness(.96); }
 html[data-theme="dark"] .card__cp { background: #2C1A14; color: #FF8A6B; }
-html[data-theme="dark"] .card__nv { background: #12261A; color: #4ADE80; }
 
 @media (min-width: 761px) {
   :root { --header-h: 56px; }
@@ -2276,8 +2274,8 @@ html[data-theme="dark"] .card__nv { background: #12261A; color: #4ADE80; }
 
   .grid { row-gap: 24px; }
   .card__media { aspect-ratio: 16 / 10; }
-  .card__buy { gap: 6px; margin-top: 8px; }
-  .card__buy a { height: 29px; font-size: 11px; }
+  .card__buy { margin-top: 8px; }
+  .card__buy a { height: 31px; font-size: 11px; }
 }
 
 @media (min-width: 981px) {

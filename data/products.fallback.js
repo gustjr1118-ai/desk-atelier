@@ -8,8 +8,8 @@ window.__DESK_ATELIER_PRODUCTS__ = {
     "tagline": "책상은, 하루의 절반이다.",
     "updated": "2026-12-09",
     "currency": "KRW",
-    "disclosure": "이 사이트는 쿠팡 파트너스 및 네이버 쇼핑 커넥트 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 상품 가격은 동일합니다.",
-    "priceNote": "표기 가격은 2026-12-09에 각 링크의 상품 페이지에서 확인한 쿠팡 판매가입니다. 쿠폰·옵션·시점에 따라 달라지며, 네이버 링크의 상품과 가격은 다를 수 있습니다.",
+    "disclosure": "이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 상품 가격은 동일합니다.",
+    "priceNote": "표기 가격은 2026-12-09에 각 링크의 상품 페이지에서 확인한 쿠팡 판매가입니다. 쿠폰·옵션·시점에 따라 달라질 수 있습니다.",
     "heroPicks": [
       "xiaomi-mijia-1s",
       "logitech-mx-master4",
@@ -146,18 +146,10 @@ window.__DESK_ATELIER_PRODUCTS__ = {
       ],
       "link": {
         "partners": "https://link.coupang.com/a/jlj6ikV5Pg",
-        "search": "https://www.coupang.com/np/search?q=%EC%83%A4%EC%98%A4%EB%AF%B8+1S+%EB%AF%B8%EC%A7%80%EC%95%84+%EB%AA%A8%EB%8B%88%ED%84%B0+%EC%9E%A5%EC%B0%A9+%EB%9E%A8%ED%94%84+MJGJD02YL",
-        "naver": "https://naver.me/FriByDzZ"
+        "search": "https://www.coupang.com/np/search?q=%EC%83%A4%EC%98%A4%EB%AF%B8+1S+%EB%AF%B8%EC%A7%80%EC%95%84+%EB%AA%A8%EB%8B%88%ED%84%B0+%EC%9E%A5%EC%B0%A9+%EB%9E%A8%ED%94%84+MJGJD02YL"
       },
       "image": "assets/img/products/photo-01.webp",
-      "plate": "assets/img/products/01-xiaomi-lightbar.svg",
-      "naverProduct": {
-        "name": "샤오미 미지아 2세대 모니터 조명 램프 스크린바 1S 무선리모컨 MJGJD02YL",
-        "price": 38500,
-        "shipping": 7500,
-        "store": "월드프로",
-        "match": "same"
-      }
+      "plate": "assets/img/products/01-xiaomi-lightbar.svg"
     },
     {
       "id": "homeplanet-screenbar",
@@ -207,8 +199,7 @@ window.__DESK_ATELIER_PRODUCTS__ = {
       ],
       "link": {
         "partners": "https://link.coupang.com/a/jlkcafYX92",
-        "search": "https://www.coupang.com/np/search?q=%ED%99%88%ED%94%8C%EB%9E%98%EB%8B%9B+LED+%EB%AA%A8%EB%8B%88%ED%84%B0+%EC%A1%B0%EB%AA%85+%ED%84%B0%EC%B9%98%EC%8B%9D+%EC%8A%A4%ED%81%AC%EB%A6%B0%EB%B0%94",
-        "naver": null
+        "search": "https://www.coupang.com/np/search?q=%ED%99%88%ED%94%8C%EB%9E%98%EB%8B%9B+LED+%EB%AA%A8%EB%8B%88%ED%84%B0+%EC%A1%B0%EB%AA%85+%ED%84%B0%EC%B9%98%EC%8B%9D+%EC%8A%A4%ED%81%AC%EB%A6%B0%EB%B0%94"
       },
       "image": "assets/img/products/photo-02.webp",
       "plate": "assets/img/products/02-homeplanet-screenbar.svg"
@@ -260,18 +251,10 @@ window.__DESK_ATELIER_PRODUCTS__ = {
       ],
       "link": {
         "partners": "https://link.coupang.com/a/jlkeel1GuG",
-        "search": "https://www.coupang.com/np/search?q=%EC%B9%B4%EB%A9%9C+%EC%8B%B1%EA%B8%80+%EA%B1%B0%EC%B9%98%EB%8C%80+%EB%AA%A8%EB%8B%88%ED%84%B0%EC%95%94+CA1N",
-        "naver": "https://naver.me/5yh1UK7G"
+        "search": "https://www.coupang.com/np/search?q=%EC%B9%B4%EB%A9%9C+%EC%8B%B1%EA%B8%80+%EA%B1%B0%EC%B9%98%EB%8C%80+%EB%AA%A8%EB%8B%88%ED%84%B0%EC%95%94+CA1N"
       },
       "image": "assets/img/products/photo-03.webp",
-      "plate": "assets/img/products/03-camel-monitorarm.svg",
-      "naverProduct": {
-        "name": "카멜 싱글 모니터 거치대 CA1 81cm (32인치)",
-        "price": 39900,
-        "shipping": 5000,
-        "store": "하루만특가",
-        "match": "diff"
-      }
+      "plate": "assets/img/products/03-camel-monitorarm.svg"
     },
     {
       "id": "stonehill-ms01",
@@ -320,18 +303,10 @@ window.__DESK_ATELIER_PRODUCTS__ = {
       ],
       "link": {
         "partners": "https://link.coupang.com/a/jlkiZv0Yh2",
-        "search": "https://www.coupang.com/np/search?q=%EC%8A%A4%ED%86%A4%ED%9E%90+MS-01+%EB%A9%80%ED%8B%B0%ED%99%88+%EB%A9%94%ED%83%88+%EC%99%80%EC%9D%B4%EB%93%9C+%EB%AA%A8%EB%8B%88%ED%84%B0+%EB%B0%9B%EC%B9%A8%EB%8C%80",
-        "naver": "https://naver.me/FG3c6rrx"
+        "search": "https://www.coupang.com/np/search?q=%EC%8A%A4%ED%86%A4%ED%9E%90+MS-01+%EB%A9%80%ED%8B%B0%ED%99%88+%EB%A9%94%ED%83%88+%EC%99%80%EC%9D%B4%EB%93%9C+%EB%AA%A8%EB%8B%88%ED%84%B0+%EB%B0%9B%EC%B9%A8%EB%8C%80"
       },
       "image": "assets/img/products/photo-04.webp",
-      "plate": "assets/img/products/04-stonehill-stand.svg",
-      "naverProduct": {
-        "name": "스톤힐 MS-01 모니터 받침대 400",
-        "price": 13400,
-        "shipping": 3000,
-        "store": "스톤힐",
-        "match": "diff"
-      }
+      "plate": "assets/img/products/04-stonehill-stand.svg"
     },
     {
       "id": "logitech-pebble2",
@@ -380,18 +355,10 @@ window.__DESK_ATELIER_PRODUCTS__ = {
       ],
       "link": {
         "partners": "https://link.coupang.com/a/jlkn7RIxUa",
-        "search": "https://www.coupang.com/np/search?q=%EB%A1%9C%EC%A7%80%ED%85%8D+Pebble+2+Combo+%28K380s+%2B+M350s%29",
-        "naver": "https://naver.me/FVFMC040"
+        "search": "https://www.coupang.com/np/search?q=%EB%A1%9C%EC%A7%80%ED%85%8D+Pebble+2+Combo+%28K380s+%2B+M350s%29"
       },
       "image": "assets/img/products/photo-05.webp",
-      "plate": "assets/img/products/05-pebble2-combo.svg",
-      "naverProduct": {
-        "name": "로지텍 코리아 Pebble2 Combo 무선 키보드 마우스 세트 샌드그레이",
-        "price": 69900,
-        "shipping": 3000,
-        "store": "로지텍코리아 공식 스토어",
-        "match": "same"
-      }
+      "plate": "assets/img/products/05-pebble2-combo.svg"
     },
     {
       "id": "logitech-mx-master4",
@@ -441,18 +408,10 @@ window.__DESK_ATELIER_PRODUCTS__ = {
       ],
       "link": {
         "partners": "https://link.coupang.com/a/jlkqi6rC7V",
-        "search": "https://www.coupang.com/np/search?q=%EB%A1%9C%EC%A7%80%ED%85%8D+MX+Master+4+%EB%AC%B4%EC%84%A0+%EB%A7%88%EC%9A%B0%EC%8A%A4",
-        "naver": "https://naver.me/FgEQBM7b"
+        "search": "https://www.coupang.com/np/search?q=%EB%A1%9C%EC%A7%80%ED%85%8D+MX+Master+4+%EB%AC%B4%EC%84%A0+%EB%A7%88%EC%9A%B0%EC%8A%A4"
       },
       "image": "assets/img/products/photo-06.webp",
-      "plate": "assets/img/products/06-mx-master4.svg",
-      "naverProduct": {
-        "name": "로지텍코리아 공식 MX Master 4 무선 마우스 페일그레이",
-        "price": 179000,
-        "shipping": 0,
-        "store": "로지텍코리아 브랜드 스토어",
-        "match": "same"
-      }
+      "plate": "assets/img/products/06-mx-master4.svg"
     },
     {
       "id": "logitech-wave-lift",
@@ -501,18 +460,10 @@ window.__DESK_ATELIER_PRODUCTS__ = {
       ],
       "link": {
         "partners": "https://link.coupang.com/a/jlkt6SatAO",
-        "search": "https://www.coupang.com/np/search?q=%EB%A1%9C%EC%A7%80%ED%85%8D+Wave+Keys+%26+Lift+%EB%B2%84%ED%8B%B0%EC%BB%AC+%EC%BD%A4%EB%B3%B4",
-        "naver": "https://naver.me/FM9lzZaT"
+        "search": "https://www.coupang.com/np/search?q=%EB%A1%9C%EC%A7%80%ED%85%8D+Wave+Keys+%26+Lift+%EB%B2%84%ED%8B%B0%EC%BB%AC+%EC%BD%A4%EB%B3%B4"
       },
       "image": "assets/img/products/photo-07.webp",
-      "plate": "assets/img/products/07-wave-lift.svg",
-      "naverProduct": {
-        "name": "로지텍코리아 WAVE KEYS 인체공학 무선 키보드 (단품)",
-        "price": 99000,
-        "shipping": 0,
-        "store": "로지텍코리아 인증스토어",
-        "match": "diff"
-      }
+      "plate": "assets/img/products/07-wave-lift.svg"
     },
     {
       "id": "pu-desk-mat-8040",
@@ -561,18 +512,10 @@ window.__DESK_ATELIER_PRODUCTS__ = {
       ],
       "link": {
         "partners": "https://link.coupang.com/a/jlkzdyjLjM",
-        "search": "https://www.coupang.com/np/search?q=%EC%9C%84%EC%96%B4%EC%85%80+%EA%B0%80%EC%A3%BD+%EB%8D%B0%EC%8A%A4%ED%81%AC+%EC%99%80%EC%9D%B4%EB%93%9C+%EC%9E%A5%ED%8C%A8%EB%93%9C",
-        "naver": "https://naver.me/5QsYwMv3"
+        "search": "https://www.coupang.com/np/search?q=%EC%9C%84%EC%96%B4%EC%85%80+%EA%B0%80%EC%A3%BD+%EB%8D%B0%EC%8A%A4%ED%81%AC+%EC%99%80%EC%9D%B4%EB%93%9C+%EC%9E%A5%ED%8C%A8%EB%93%9C"
       },
       "image": "assets/img/products/photo-08.webp",
-      "plate": "assets/img/products/08-desk-mat.svg",
-      "naverProduct": {
-        "name": "PU 가죽 파스텔 데스크 마우스 장패드 2mm 생활방수",
-        "price": 18330,
-        "shipping": 3000,
-        "store": "YONG커머스",
-        "match": "diff"
-      }
+      "plate": "assets/img/products/08-desk-mat.svg"
     },
     {
       "id": "manrep-3in1",
@@ -622,18 +565,10 @@ window.__DESK_ATELIER_PRODUCTS__ = {
       ],
       "link": {
         "partners": "https://link.coupang.com/a/jlkCbV9rhI",
-        "search": "https://www.coupang.com/np/search?q=%EB%A7%8C%EB%A0%99+3in1+%2B+1+%EB%A7%A5%EC%84%B8%EC%9D%B4%ED%94%84+%EB%AC%B4%EC%84%A0%EC%B6%A9%EC%A0%84+%EA%B1%B0%EC%B9%98%EB%8C%80",
-        "naver": "https://naver.me/FmG7RbGY"
+        "search": "https://www.coupang.com/np/search?q=%EB%A7%8C%EB%A0%99+3in1+%2B+1+%EB%A7%A5%EC%84%B8%EC%9D%B4%ED%94%84+%EB%AC%B4%EC%84%A0%EC%B6%A9%EC%A0%84+%EA%B1%B0%EC%B9%98%EB%8C%80"
       },
       "image": "assets/img/products/photo-09.webp",
-      "plate": "assets/img/products/09-manrep-3in1.svg",
-      "naverProduct": {
-        "name": "파우트 HANDS7 3in1 맥세이프 무선충전 스탠드",
-        "price": 35900,
-        "shipping": 0,
-        "store": "파우트",
-        "match": "diff"
-      }
+      "plate": "assets/img/products/09-manrep-3in1.svg"
     },
     {
       "id": "nuat-3in1",
@@ -682,19 +617,10 @@ window.__DESK_ATELIER_PRODUCTS__ = {
       ],
       "link": {
         "partners": "https://link.coupang.com/a/jlkGz7xhPE",
-        "search": "https://www.coupang.com/np/search?q=%EB%88%84%EC%95%84%ED%8A%B8+3in1+%EB%A7%A5%EC%84%B8%EC%9D%B4%ED%94%84+%EB%A7%88%EA%B7%B8%EB%84%A4%ED%8B%B1+%EC%B6%A9%EC%A0%84%EA%B8%B0",
-        "naver": "https://naver.me/GT4jZMBY"
+        "search": "https://www.coupang.com/np/search?q=%EB%88%84%EC%95%84%ED%8A%B8+3in1+%EB%A7%A5%EC%84%B8%EC%9D%B4%ED%94%84+%EB%A7%88%EA%B7%B8%EB%84%A4%ED%8B%B1+%EC%B6%A9%EC%A0%84%EA%B8%B0"
       },
       "image": "assets/img/products/photo-10.webp",
-      "plate": "assets/img/products/10-nuat-3in1.svg",
-      "naverProduct": {
-        "name": "SSOK3 3in1 맥세이프 무선 충전기 아이폰 애플워치",
-        "price": 59900,
-        "shipping": 3000,
-        "store": "SSOK3",
-        "match": "diff",
-        "image": "https://shop-phinf.pstatic.net/20230622_282/1687423592869XnTEn_PNG/588867795126153_2037180407.png?type=o1000"
-      }
+      "plate": "assets/img/products/10-nuat-3in1.svg"
     },
     {
       "id": "anker-nano-hub",
@@ -743,18 +669,10 @@ window.__DESK_ATELIER_PRODUCTS__ = {
       ],
       "link": {
         "partners": "https://link.coupang.com/a/jlkKT0Qokm",
-        "search": "https://www.coupang.com/np/search?q=%EC%95%A4%EC%BB%A4+%EB%82%98%EB%85%B8+USB-C+8-in-1+%EB%93%80%EC%96%BC+%EB%94%94%EC%8A%A4%ED%94%8C%EB%A0%88%EC%9D%B4+%ED%97%88%EB%B8%8C+A210B",
-        "naver": "https://naver.me/xEXEdjwO"
+        "search": "https://www.coupang.com/np/search?q=%EC%95%A4%EC%BB%A4+%EB%82%98%EB%85%B8+USB-C+8-in-1+%EB%93%80%EC%96%BC+%EB%94%94%EC%8A%A4%ED%94%8C%EB%A0%88%EC%9D%B4+%ED%97%88%EB%B8%8C+A210B"
       },
       "image": "assets/img/products/photo-11.webp",
-      "plate": "assets/img/products/11-anker-hub.svg",
-      "naverProduct": {
-        "name": "앤커 나노 USB-C 8-in-1 듀얼 디스플레이 허브 A210B",
-        "price": 49900,
-        "shipping": 0,
-        "store": "앤커 공식 브랜드스토어",
-        "match": "same"
-      }
+      "plate": "assets/img/products/11-anker-hub.svg"
     },
     {
       "id": "cable-organizer-box",
@@ -803,18 +721,10 @@ window.__DESK_ATELIER_PRODUCTS__ = {
       ],
       "link": {
         "partners": "https://link.coupang.com/a/jlkPcQYl40",
-        "search": "https://www.coupang.com/np/search?q=%EC%8A%88%ED%8C%8C%EB%93%80%ED%8C%8C%ED%94%BD+B2+%ED%95%98%EC%9D%B4%ED%83%91+%EB%AC%B4%ED%83%80%EA%B3%B5+%EB%A9%80%ED%8B%B0%ED%83%AD+%EC%84%A0%EB%B0%98",
-        "naver": "https://naver.me/574EmsFM"
+        "search": "https://www.coupang.com/np/search?q=%EC%8A%88%ED%8C%8C%EB%93%80%ED%8C%8C%ED%94%BD+B2+%ED%95%98%EC%9D%B4%ED%83%91+%EB%AC%B4%ED%83%80%EA%B3%B5+%EB%A9%80%ED%8B%B0%ED%83%AD+%EC%84%A0%EB%B0%98"
       },
       "image": "assets/img/products/photo-12.webp",
-      "plate": "assets/img/products/12-cable-box.svg",
-      "naverProduct": {
-        "name": "큐데스크 멀티탭 정리함 무타공 멀티탭 거치대 60cm",
-        "price": 34900,
-        "shipping": 0,
-        "store": "큐데스크",
-        "match": "diff"
-      }
+      "plate": "assets/img/products/12-cable-box.svg"
     },
     {
       "id": "clamp-pegboard",
@@ -863,18 +773,10 @@ window.__DESK_ATELIER_PRODUCTS__ = {
       ],
       "link": {
         "partners": "https://link.coupang.com/a/jlkTsuHYLk",
-        "search": "https://www.coupang.com/np/search?q=%EC%97%94%EC%82%B0%EB%A7%88%EC%9A%B4%ED%8A%B8+%EC%B1%85%EC%83%81+%ED%83%80%EA%B3%B5%ED%8C%90+PEG520",
-        "naver": "https://naver.me/FWTz4mVi"
+        "search": "https://www.coupang.com/np/search?q=%EC%97%94%EC%82%B0%EB%A7%88%EC%9A%B4%ED%8A%B8+%EC%B1%85%EC%83%81+%ED%83%80%EA%B3%B5%ED%8C%90+PEG520"
       },
       "image": "assets/img/products/photo-13.webp",
-      "plate": "assets/img/products/13-pegboard.svg",
-      "naverProduct": {
-        "name": "책상 타공판 철제 클램프형 브라켓 타공보드",
-        "price": 87700,
-        "shipping": 0,
-        "store": "판다아크",
-        "match": "diff"
-      }
+      "plate": "assets/img/products/13-pegboard.svg"
     },
     {
       "id": "woodwell-shelf",
@@ -923,18 +825,10 @@ window.__DESK_ATELIER_PRODUCTS__ = {
       ],
       "link": {
         "partners": "https://link.coupang.com/a/jlkYm2NYTQ",
-        "search": "https://www.coupang.com/np/search?q=%EC%9D%BC%EB%A6%AC%EC%95%88+%EB%AA%A8%EB%8B%88%ED%84%B0+%EB%B0%9B%EC%B9%A8%EB%8C%80+L+%28%EC%9B%90%EB%AA%A9+%EB%AA%A8%EB%93%88%EB%9F%AC%29",
-        "naver": "https://naver.me/x3crWOF0"
+        "search": "https://www.coupang.com/np/search?q=%EC%9D%BC%EB%A6%AC%EC%95%88+%EB%AA%A8%EB%8B%88%ED%84%B0+%EB%B0%9B%EC%B9%A8%EB%8C%80+L+%28%EC%9B%90%EB%AA%A9+%EB%AA%A8%EB%93%88%EB%9F%AC%29"
       },
       "image": "assets/img/products/photo-14.webp",
-      "plate": "assets/img/products/14-woodwell-shelf.svg",
-      "naverProduct": {
-        "name": "일리안 베이직 모듈러 모니터 받침대 데스크 스탠드 선반",
-        "price": 95000,
-        "shipping": 0,
-        "store": "일리안",
-        "match": "diff"
-      }
+      "plate": "assets/img/products/14-woodwell-shelf.svg"
     },
     {
       "id": "led-digital-clock",
@@ -983,18 +877,10 @@ window.__DESK_ATELIER_PRODUCTS__ = {
       ],
       "link": {
         "partners": "https://link.coupang.com/a/jlk2VGwVnU",
-        "search": "https://www.coupang.com/np/search?q=%EB%B2%A8%EB%A0%88%EC%8A%A4+%EA%B3%B0%EB%8F%8C%EC%9D%B4+%EC%98%A4%EB%B8%8C%EC%A0%9C+LED+%ED%83%81%EC%83%81%EC%8B%9C%EA%B3%84",
-        "naver": "https://naver.me/Fz8Y3H80"
+        "search": "https://www.coupang.com/np/search?q=%EB%B2%A8%EB%A0%88%EC%8A%A4+%EA%B3%B0%EB%8F%8C%EC%9D%B4+%EC%98%A4%EB%B8%8C%EC%A0%9C+LED+%ED%83%81%EC%83%81%EC%8B%9C%EA%B3%84"
       },
       "image": "assets/img/products/photo-15.webp",
-      "plate": "assets/img/products/15-led-clock.svg",
-      "naverProduct": {
-        "name": "디스플레이 탁상시계 전자시계 장식 온도 프로젝션",
-        "price": 39690,
-        "shipping": 0,
-        "store": "픽앤라이프",
-        "match": "diff"
-      }
+      "plate": "assets/img/products/15-led-clock.svg"
     },
     {
       "id": "focus-on-timer",
@@ -1043,18 +929,10 @@ window.__DESK_ATELIER_PRODUCTS__ = {
       ],
       "link": {
         "partners": "https://link.coupang.com/a/jlk9yV0EG4",
-        "search": "https://www.coupang.com/np/search?q=%EB%82%BC%EB%82%98+%ED%8F%AC%EC%BB%A4%EC%8A%A4+%EC%98%A8+%ED%83%80%EC%9D%B4%EB%A8%B8+%ED%81%B4%EB%9E%98%EC%8B%9D",
-        "naver": "https://naver.me/IIDLzqjW"
+        "search": "https://www.coupang.com/np/search?q=%EB%82%BC%EB%82%98+%ED%8F%AC%EC%BB%A4%EC%8A%A4+%EC%98%A8+%ED%83%80%EC%9D%B4%EB%A8%B8+%ED%81%B4%EB%9E%98%EC%8B%9D"
       },
       "image": "assets/img/products/photo-16.webp",
-      "plate": "assets/img/products/16-pomodoro.svg",
-      "naverProduct": {
-        "name": "낼나 포커스 온 타이머",
-        "price": null,
-        "shipping": 0,
-        "store": "네이버",
-        "match": "unverified"
-      }
+      "plate": "assets/img/products/16-pomodoro.svg"
     },
     {
       "id": "toast-mood-light",
@@ -1103,18 +981,10 @@ window.__DESK_ATELIER_PRODUCTS__ = {
       ],
       "link": {
         "partners": "https://link.coupang.com/a/jllcZzVsmy",
-        "search": "https://www.coupang.com/np/search?q=%ED%99%88%ED%94%8C%EB%9E%98%EB%8B%9B+%ED%86%A0%EC%8A%A4%ED%8A%B8+LED+%EB%AC%B4%EB%93%9C%EB%93%B1",
-        "naver": "https://naver.me/G8f23g07"
+        "search": "https://www.coupang.com/np/search?q=%ED%99%88%ED%94%8C%EB%9E%98%EB%8B%9B+%ED%86%A0%EC%8A%A4%ED%8A%B8+LED+%EB%AC%B4%EB%93%9C%EB%93%B1"
       },
       "image": "assets/img/products/photo-17.webp",
-      "plate": "assets/img/products/17-toast-lamp.svg",
-      "naverProduct": {
-        "name": "식빵램프 토스트 LED 무드등",
-        "price": 21700,
-        "shipping": 0,
-        "store": "미니어처몰",
-        "match": "diff"
-      }
+      "plate": "assets/img/products/17-toast-lamp.svg"
     },
     {
       "id": "muas-sunrise",
@@ -1163,18 +1033,10 @@ window.__DESK_ATELIER_PRODUCTS__ = {
       ],
       "link": {
         "partners": "https://link.coupang.com/a/jllg8XQrVA",
-        "search": "https://www.coupang.com/np/search?q=%EB%AC%B4%EC%95%84%EC%8A%A4+%EC%84%A0%EB%9D%BC%EC%9D%B4%EC%A6%88+15W+%EB%AC%B4%EC%84%A0%EC%B6%A9%EC%A0%84+%EC%8A%A4%ED%94%BC%EC%BB%A4+%EB%AC%B4%EB%93%9C%EB%93%B1",
-        "naver": "https://naver.me/FkaoYmsC"
+        "search": "https://www.coupang.com/np/search?q=%EB%AC%B4%EC%95%84%EC%8A%A4+%EC%84%A0%EB%9D%BC%EC%9D%B4%EC%A6%88+15W+%EB%AC%B4%EC%84%A0%EC%B6%A9%EC%A0%84+%EC%8A%A4%ED%94%BC%EC%BB%A4+%EB%AC%B4%EB%93%9C%EB%93%B1"
       },
       "image": "assets/img/products/photo-18.webp",
-      "plate": "assets/img/products/18-muas-sunrise.svg",
-      "naverProduct": {
-        "name": "무아스 선라이즈",
-        "price": null,
-        "shipping": 0,
-        "store": "네이버",
-        "match": "unverified"
-      }
+      "plate": "assets/img/products/18-muas-sunrise.svg"
     },
     {
       "id": "axto-bts64",
@@ -1223,18 +1085,10 @@ window.__DESK_ATELIER_PRODUCTS__ = {
       ],
       "link": {
         "partners": "https://link.coupang.com/a/jlljgXvWKG",
-        "search": "https://www.coupang.com/np/search?q=%EC%97%91%ED%86%A0+%EC%95%A4%ED%8B%B1+%EB%A0%88%ED%8A%B8%EB%A1%9C+%EC%9A%B0%EB%93%9C+%EC%BA%A0%ED%95%91+%EB%B8%94%EB%A3%A8%ED%88%AC%EC%8A%A4+%EC%8A%A4%ED%94%BC%EC%BB%A4",
-        "naver": "https://naver.me/xbKerpEW"
+        "search": "https://www.coupang.com/np/search?q=%EC%97%91%ED%86%A0+%EC%95%A4%ED%8B%B1+%EB%A0%88%ED%8A%B8%EB%A1%9C+%EC%9A%B0%EB%93%9C+%EC%BA%A0%ED%95%91+%EB%B8%94%EB%A3%A8%ED%88%AC%EC%8A%A4+%EC%8A%A4%ED%94%BC%EC%BB%A4"
       },
       "image": "assets/img/products/photo-19.webp",
-      "plate": "assets/img/products/19-axto-speaker.svg",
-      "naverProduct": {
-        "name": "엑토 앤틱 레트로 우드 블루투스 스피커",
-        "price": null,
-        "shipping": 0,
-        "store": "네이버",
-        "match": "unverified"
-      }
+      "plate": "assets/img/products/19-axto-speaker.svg"
     },
     {
       "id": "lightbalance-ring",
@@ -1283,18 +1137,10 @@ window.__DESK_ATELIER_PRODUCTS__ = {
       ],
       "link": {
         "partners": "https://link.coupang.com/a/jllnaX3UHY",
-        "search": "https://www.coupang.com/np/search?q=%EB%9D%BC%EC%9D%B4%ED%8A%B8%EB%B0%B8%EB%9F%B0%EC%8A%A4+%EB%A7%81%EB%9D%BC%EC%9D%B4%ED%8A%B8+%ED%83%81%EC%83%81%EC%9A%A9+%EC%B4%AC%EC%98%81+%EC%A1%B0%EB%AA%85+%EA%B1%B0%EC%B9%98%EB%8C%80+%EC%84%B8%ED%8A%B8",
-        "naver": "https://naver.me/Fz8Y3IL8"
+        "search": "https://www.coupang.com/np/search?q=%EB%9D%BC%EC%9D%B4%ED%8A%B8%EB%B0%B8%EB%9F%B0%EC%8A%A4+%EB%A7%81%EB%9D%BC%EC%9D%B4%ED%8A%B8+%ED%83%81%EC%83%81%EC%9A%A9+%EC%B4%AC%EC%98%81+%EC%A1%B0%EB%AA%85+%EA%B1%B0%EC%B9%98%EB%8C%80+%EC%84%B8%ED%8A%B8"
       },
       "image": "assets/img/products/photo-20.webp",
-      "plate": "assets/img/products/20-ringlight.svg",
-      "naverProduct": {
-        "name": "라이트밸런스 링라이트",
-        "price": null,
-        "shipping": 0,
-        "store": "네이버",
-        "match": "unverified"
-      }
+      "plate": "assets/img/products/20-ringlight.svg"
     }
   ]
 };

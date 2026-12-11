@@ -7,6 +7,7 @@
 
 v6 = AI-DESK 리브랜딩 · AI 가이드 아카이브 2줄 선반 · 무료 PDF 5종
      (1줄: AI 툴 실전 가이드 = Meta Muse 200% · ChatGPT dot / 2줄: 피클 활용 플레이북 = VOL.01~03, 가로 스크롤)
+v7 = 구매 링크를 쿠팡 파트너스 단독으로 정리(네이버 링크·버튼·대체 안내 제거)
 
 검사 항목
   · 콘솔/페이지 에러, 가로 스크롤, 깨진 이미지
@@ -103,6 +104,12 @@ LAYOUT_JS = """() => {
     touched: cards.filter(c => c.top < vh).length,
     categoryChips: document.querySelectorAll('.cat').length,
     filterBtnVisible: pick('.filter-btn') ? getComputedStyle(pick('.filter-btn')).display !== 'none' : false,
+    // 구매 링크는 쿠팡 단독이어야 합니다.
+    naverLinks: [...document.querySelectorAll('a[href]')].filter(a => (a.getAttribute('href') || '').toLowerCase().includes('naver')).length,
+    naverText: /네이버/.test(document.body.innerText),
+    naverNodes: document.querySelectorAll('#modalNaver, #modalAlt, .card__nv').length,
+    buyPerCard: [...document.querySelectorAll('.card')].map(c => c.querySelectorAll('.card__buy a').length),
+    buyHrefs: [...document.querySelectorAll('.card__buy a')].map(a => a.getAttribute('href') || ''),
   };
 }"""
 
@@ -240,6 +247,15 @@ def main():
                 fails.append(f"{label}: 가로 스크롤 {info['scrollW']}>{info['clientW']}")
             if info["brokenImages"]:
                 fails.append(f"{label}: 깨진 이미지 {info['brokenImages']}")
+            if info["naverLinks"] or info["naverNodes"]:
+                fails.append(f"{label}: 네이버 링크/요소 잔존 links={info['naverLinks']} nodes={info['naverNodes']}")
+            if info["naverText"]:
+                fails.append(f"{label}: 화면 문구에 '네이버' 잔존")
+            if info["buyPerCard"] != [1] * len(info["buyPerCard"]) or len(info["buyPerCard"]) != 20:
+                fails.append(f"{label}: 카드 구매 버튼 구성 {info['buyPerCard']}")
+            bad_hrefs = [h for h in info["buyHrefs"] if not h.startswith("https://link.coupang.com/")]
+            if bad_hrefs:
+                fails.append(f"{label}: 쿠팡 파트너스가 아닌 카드 링크 {bad_hrefs}")
             if info["pdfCards"] != 5:
                 fails.append(f"{label}: PDF 카드 {info['pdfCards']}장 (5장이어야 함)")
             if info["pdfSingle"]:
@@ -329,17 +345,35 @@ def main():
                 pg.click(".card__media")
                 pg.wait_for_timeout(550)
                 modal = pg.evaluate(
-                    """() => ({
-                        open: !document.querySelector('#modal').hidden,
-                        title: document.querySelector('#modalTitle').textContent,
-                        buy: document.querySelector('#modalBuy').getAttribute('href'),
-                        naver: document.querySelector('#modalNaver').getAttribute('href'),
-                        naverHidden: document.querySelector('#modalNaver').hidden,
-                    })"""
+                    """() => {
+                        const buy = document.querySelector('#modalBuy');
+                        const foot = document.querySelector('.modal__foot');
+                        const fine = document.querySelector('.modal__fine');
+                        const b = buy.getBoundingClientRect();
+                        const f = foot.getBoundingClientRect();
+                        return {
+                            open: !document.querySelector('#modal').hidden,
+                            title: document.querySelector('#modalTitle').textContent,
+                            buy: buy.getAttribute('href'),
+                            buyText: buy.textContent.replace(/\\s+/g, ' ').trim(),
+                            buyW: Math.round(b.width), footW: Math.round(f.width),
+                            naverButton: !!document.querySelector('#modalNaver'),
+                            altBox: !!document.querySelector('#modalAlt'),
+                            fine: fine ? fine.textContent.trim() : '',
+                        };
+                    }"""
                 )
                 report["modal"] = modal
-                if not modal["open"] or not modal["buy"] or not modal["naver"]:
-                    fails.append(f"390: 상세 시트/듀얼 버튼 {modal}")
+                if not modal["open"] or not (modal["buy"] or "").startswith("https://link.coupang.com/"):
+                    fails.append(f"390: 상세 시트/쿠팡 버튼 {modal}")
+                if modal["naverButton"] or modal["altBox"]:
+                    fails.append(f"390: 상세 시트에 네이버 버튼/대체 안내 잔존 {modal}")
+                if "네이버" in modal["fine"]:
+                    fails.append(f"390: 상세 하단 문구에 네이버 언급 {modal['fine']!r}")
+                if "쿠팡" not in modal["buyText"]:
+                    fails.append(f"390: 구매 버튼 라벨 {modal['buyText']!r}")
+                if modal["buyW"] < modal["footW"] * 0.85:
+                    fails.append(f"390: 구매 버튼이 폭을 채우지 못함 {modal['buyW']}/{modal['footW']}")
                 pg.screenshot(path=os.path.join(PREVIEW, "ai-desk-mobile-detail.png"))
                 pg.keyboard.press("Escape")
                 pg.wait_for_timeout(500)
