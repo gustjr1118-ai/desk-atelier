@@ -2116,48 +2116,31 @@ html[data-theme="dark"] .pdfcard { background: #1B1916; box-shadow: none; }
 .archive.is-single .pdfcard { flex: 1 1 100%; }
 .archive.is-single .pdfrow__more { display: none; }
 
-/* ---------------- 공정위 최상단 고지 (승인 기준: 본문보다 크게 · 눈에 띄는 색) ---------------- */
+/* ---------------- 공정위 상단 고지 (한 줄) ---------------- */
 .notice-strip {
-  background: #FFF0EA;
-  border-top: 2px solid #D93800;
-  border-bottom: 2px solid #D93800;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
 }
-[data-theme="dark"] .notice-strip {
-  background: rgba(255, 87, 34, 0.18);
-  border-color: #FF784E;
-}
-.notice-strip .wrap { display: flex; align-items: center; min-height: 48px; padding-block: 11px; }
+.notice-strip .wrap { display: flex; align-items: center; min-height: 28px; padding-block: 5px; }
 .notice-strip p {
   position: relative;
   margin: 0;
-  font-size: 16px;
-  font-weight: 800;
-  line-height: 1.5;
-  letter-spacing: -.015em;
-  color: #D93800;
-  word-break: keep-all;
-}
-[data-theme="dark"] .notice-strip p { color: #FF8A65; }
-.notice-strip__badge {
-  display: inline-block;
-  margin-right: 8px;
-  padding: 2px 7px;
-  border-radius: 4px;
-  background: #D93800;
-  color: #FFFFFF;
-  font-size: 13px;
-  font-weight: 800;
-  vertical-align: 1px;
-}
-.hub__disclosure {
-  margin: -4px 0 12px;
-  font-size: 14px;
-  font-weight: 700;
+  padding-left: 10px;
+  font-size: 9.5px;
   line-height: 1.45;
-  color: #D93800;
+  letter-spacing: -.005em;
+  color: var(--muted);
   word-break: keep-all;
 }
-[data-theme="dark"] .hub__disclosure { color: #FF8A65; }
+.notice-strip strong { font-weight: 700; color: var(--ink-2); }
+.notice-strip__dot {
+  position: absolute;
+  left: 0;
+  top: 5px;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+}
 
 /* ---------------- hub (filter + grid) ---------------- */
 .hub { padding: 10px 0 26px; scroll-margin-top: var(--header-h); }
@@ -2272,8 +2255,8 @@ html[data-theme="dark"] .card__cp { background: #2C1A14; color: #FF8A6B; }
   /* 1종 단독 — 레일을 한 칸짜리 그리드로 */
   .archive.is-single .pdfrail { grid-auto-flow: row; }
 
-  .notice-strip .wrap { min-height: 52px; }
-  .notice-strip p { font-size: 17px; }
+  .notice-strip .wrap { min-height: 32px; }
+  .notice-strip p { font-size: 10.5px; }
 
   .cat__long { display: inline; }
   .cat__short { display: none; }
