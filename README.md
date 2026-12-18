@@ -1,6 +1,6 @@
 # AI-DESK — AI 가이드 아카이브 · 작업실 장비
 
-직접 써본 AI 기능·프롬프트를 PDF로 묶은 **무료 자료실**과, 쿠팡 파트너스 제휴 링크로 소개하는 **작업실 장비 20선**을 한 페이지에 담은 정적 사이트입니다.
+직접 써본 AI 기능·프롬프트를 PDF로 묶은 **무료 자료실**과, 쿠팡 파트너스 제휴 링크로 소개하는 **작업실 장비 30선**을 한 페이지에 담은 정적 사이트입니다.
 빌드 도구 없이 `HTML + CSS + Vanilla JS`만으로 동작하며, 상품은 `data/products.json`, 무료 PDF는 `data/pdfs.json` 한 파일씩에서 관리합니다.
 
 - 콘셉트: **화이트·블랙 + 탠저린 포인트의 자료실/작업실 아카이브** (모바일 퍼스트)
@@ -9,7 +9,7 @@
 - 데스크톱: 3~4열 그리드, 아카이브는 좌측 소개 + 우측 카드 그리드(auto-fit 250px), 상세는 중앙 다이얼로그
 - 공유 카드(og:image)는 `tools/make-og.py`가 `tools/og.html`을 1200×630으로 촬영해 만듭니다
 - 라이트/다크 톤 전환 (토글, `localStorage` 저장 · 기본 라이트)
-- 20개 셀렉션 · 5개 카테고리 · 3개 셋업 제안
+- 30개 셀렉션 · 5개 카테고리 · 3개 셋업 제안
 
 ---
 
@@ -21,7 +21,7 @@ desk-atelier/
 ├── assets/
 │   ├── css/styles.css          # 디자인 토큰·레이아웃·컴포넌트 (모바일 퍼스트)
 │   ├── js/app.js               # 데이터 로드 → 렌더 → 필터·검색·바텀시트
-│   ├── img/products/*.svg      # 상품별 편집 일러스트 20점 (= plate)
+│   ├── img/products/*.svg      # 상품별 편집 일러스트 30점 (= plate)
 │   ├── pdfs/*.pdf              # 무료 PDF 원본 (Vol.01~05)
 │   ├── thumbs/*.webp           # PDF 표지 썸네일 (폭 240px)
 │   ├── thumbs/og-ai-desk.png   # 공유 카드 1200×630 (make-og.py 생성)
@@ -266,7 +266,7 @@ python3 tools/qa.py
   390×844 첫 화면에서 아카이브 아래 **장비 1열 2장(이미지+제목)이 함께 노출**되는지(그리드 시작 ≤430px),
   PDF 카드 2장·응답 200·표지 썸네일·`download` 속성·1번=Meta Muse/2번=ChatGPT dot,
   스티키 상단바 위치, 필터 바텀시트 열기·적용·초기화, 상세 바텀시트·쿠팡 단독 버튼, 카드 구매 버튼 새 탭,
-  네이버 링크·문구 및 `#modalNaver`/`#modalAlt` 미존재, 카드 20장 모두 쿠팡 파트너스 링크 1개씩,
+  네이버 링크·문구 및 `#modalNaver`/`#modalAlt` 미존재, 카드 30장 모두 쿠팡 파트너스 링크 1개씩,
   푸터 방문자 카운터(표시·새로고침 시 `hit` 없이 `get`만·API 실패 시 숨김).
    QA 중에는 카운터 응답을 가로채 실제 방문 수를 올리지 않습니다.
 - 스크린샷: `preview/ai-desk-mobile-first.png`, `ai-desk-mobile-filter.png`, `ai-desk-mobile-detail.png`,

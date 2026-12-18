@@ -657,6 +657,213 @@ add(
 )
 
 
+# ------------------------------------------------------------ 21 ditoo pro
+add(
+    "21-ditoo-pro",
+    "픽셀아트 미니 블루투스 스피커 일러스트",
+    f"""
+<rect x="196" y="112" width="248" height="220" rx="34" fill="url(#ivory)" stroke="#C9BFAE" stroke-width="2"/>
+<rect x="224" y="136" width="192" height="120" rx="16" fill="url(#screen)"/>
+""" + "".join(
+        f'<rect x="{px}" y="{py}" width="18" height="18" rx="3" fill="{c}" opacity="0.92"/>'
+        for (i, row) in enumerate([
+            "..YY..PP..GG..",
+            ".YY..PP..GG...",
+            "..PP..GG..YY..",
+            ".PP..GG..YY..B",
+        ])
+        for (j, ch) in enumerate(row)
+        for c in [{"Y": "#F6D37A", "P": "#E9A6B8", "G": "#9BD3C4", "B": "#A9B6E8"}.get(ch, "")]
+        if ch != "."
+        for px in [236 + j * 13]
+        for py in [150 + i * 24]
+    ) + f"""
+<rect x="224" y="268" width="192" height="46" rx="12" fill="#EFE7D8" stroke="#D7CDBC" stroke-width="1.5"/>
+<rect x="236" y="278" width="26" height="26" rx="7" fill="#F6D37A"/>
+<rect x="268" y="278" width="26" height="26" rx="7" fill="#9BD3C4"/>
+<rect x="300" y="278" width="26" height="26" rx="7" fill="#E9A6B8"/>
+<rect x="332" y="278" width="26" height="26" rx="7" fill="#A9B6E8"/>
+<circle cx="396" cy="291" r="15" fill="{GRAPH}"/>
+<circle cx="396" cy="291" r="6" fill="{BRASS_L}"/>
+""",
+)
+
+# -------------------------------------------------------- 22 aurora speaker
+add(
+    "22-aurora-speaker",
+    "턴테이블 모양 오로라 무드 스피커 일러스트",
+    f"""
+<ellipse cx="320" cy="250" rx="190" ry="96" fill="url(#warm)" opacity="0.55"/>
+<path d="M198 214 L 430 180 L 442 196 L 210 238 Z" fill="#F7E6EC" fill-opacity="0.75" stroke="#DFBBC9" stroke-width="2"/>
+<rect x="186" y="236" width="268" height="108" rx="16" fill="#F2C7D3" stroke="#DFA8B8" stroke-width="2"/>
+<rect x="186" y="236" width="268" height="14" rx="7" fill="#FBE3EA" opacity="0.9"/>
+<circle cx="320" cy="292" r="44" fill="#FBE3EA" stroke="#E3B2C2" stroke-width="2"/>
+<circle cx="320" cy="292" r="26" fill="none" stroke="#E3B2C2" stroke-width="2"/>
+<circle cx="320" cy="292" r="7" fill="{BRASS_L}"/>
+<g fill="#FFFFFF" opacity="0.85">
+  <circle cx="238" cy="268" r="4"/><circle cx="256" cy="316" r="3"/>
+  <circle cx="404" cy="270" r="4"/><circle cx="418" cy="312" r="3"/>
+</g>
+<rect x="418" y="256" width="22" height="22" rx="6" fill="#E3B2C2"/>
+""",
+)
+
+# ------------------------------------------------------------ 23 actto b303
+add(
+    "23-actto-b303",
+    "아이보리 레트로 텐키리스 키보드 일러스트",
+    f"""
+<rect x="116" y="206" width="408" height="150" rx="20" fill="#F7F0DE" stroke="#D8CBAE" stroke-width="2"/>
+<rect x="116" y="206" width="408" height="14" rx="7" fill="#FCF7EA"/>
+""" + "".join(
+        f'<circle cx="{x}" cy="{y}" r="9.5" fill="#FFFDF6" stroke="#D8CBAE" stroke-width="1.6"/>'
+        for y in [242, 270, 298, 326]
+        for x in range(140, 508, 24)
+    ) + f"""
+<rect x="234" y="336" width="168" height="14" rx="7" fill="#FFFDF6" stroke="#D8CBAE" stroke-width="1.6"/>
+<rect x="152" y="194" width="336" height="16" rx="8" fill="#EDE3CB" stroke="#D8CBAE" stroke-width="1.5"/>
+""",
+)
+
+# ------------------------------------------------------------ 24 actto btk03
+add(
+    "24-actto-btk03",
+    "퍼플 레트로 미니 텐키리스 키보드 일러스트",
+    f"""
+<rect x="116" y="206" width="408" height="150" rx="26" fill="#CDBBE3" stroke="#A992C9" stroke-width="2"/>
+<rect x="116" y="206" width="408" height="14" rx="7" fill="#E2D6F1"/>
+""" + "".join(
+        f'<circle cx="{x}" cy="{y}" r="9.5" fill="#FBF7FF" stroke="#B9A5D6" stroke-width="1.6"/>'
+        for y in [242, 270, 298, 326]
+        for x in range(140, 508, 24)
+    ) + f"""
+<rect x="234" y="336" width="168" height="14" rx="7" fill="#FBF7FF" stroke="#B9A5D6" stroke-width="1.6"/>
+""",
+)
+
+# -------------------------------------------------------- 25 cloud palmrest
+add(
+    "25-cloud-palmrest",
+    "구름 모양 팜레스트 세트 일러스트",
+    f"""
+<g fill="#FBF8F2" stroke="#D7D0C4" stroke-width="2">
+  <circle cx="214" cy="182" r="58"/><circle cx="300" cy="156" r="66"/>
+  <circle cx="388" cy="184" r="56"/><circle cx="262" cy="214" r="48"/>
+  <circle cx="342" cy="216" r="48"/>
+</g>
+<rect x="180" y="212" width="250" height="46" rx="23" fill="#FBF8F2" stroke="#D7D0C4" stroke-width="2"/>
+<g fill="#FBF8F2" stroke="#D7D0C4" stroke-width="2">
+  <circle cx="462" cy="296" r="22"/><circle cx="494" cy="288" r="24"/><circle cx="522" cy="300" r="20"/>
+</g>
+<rect x="448" y="300" width="88" height="26" rx="13" fill="#FBF8F2" stroke="#D7D0C4" stroke-width="2"/>
+<rect x="182" y="262" width="246" height="24" rx="12" fill="#EFE9DD"/>
+""",
+)
+
+# --------------------------------------------------------- 26 mug warmer
+add(
+    "26-mug-warmer",
+    "화이트 스마트 머그 워머 일러스트",
+    f"""
+<ellipse cx="320" cy="214" rx="110" ry="34" fill="url(#warm)" opacity="0.5"/>
+<path d="M282 142 c -10 -18 10 -26 0 -44" stroke="#D9CDBB" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path d="M318 138 c -10 -18 10 -26 0 -44" stroke="#D9CDBB" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path d="M354 142 c -10 -18 10 -26 0 -44" stroke="#D9CDBB" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path d="M240 196 h 160 v 44 c 0 30 -26 46 -80 46 s -80 -16 -80 -46 z" fill="url(#ivory)" stroke="#C9BFAE" stroke-width="2"/>
+<ellipse cx="320" cy="196" rx="80" ry="24" fill="#FBF6EC" stroke="#C9BFAE" stroke-width="2"/>
+<ellipse cx="320" cy="198" rx="66" ry="17" fill="#6B4B33"/>
+<ellipse cx="320" cy="292" rx="150" ry="44" fill="#F3EEE4" stroke="#CFC6B5" stroke-width="2"/>
+<ellipse cx="320" cy="284" rx="112" ry="30" fill="#2E2C29"/>
+<circle cx="320" cy="284" r="20" fill="none" stroke="#8A8172" stroke-width="2"/>
+<circle cx="196" cy="306" r="9" fill="{BRASS}"/>
+""",
+)
+
+# --------------------------------------------------- 27 mist humidifier
+add(
+    "27-mist-humidifier",
+    "USB 무드등 미니 가습기 일러스트",
+    f"""
+<ellipse cx="320" cy="220" rx="120" ry="90" fill="url(#warm)" opacity="0.5"/>
+<path d="M300 168 c -26 -18 12 -34 -6 -58" stroke="#CFE0E8" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M344 162 c -20 -14 10 -26 -4 -44" stroke="#CFE0E8" stroke-width="6" fill="none" stroke-linecap="round"/>
+<rect x="236" y="186" width="168" height="150" rx="34" fill="url(#ivory)" stroke="#C9BFAE" stroke-width="2"/>
+<ellipse cx="320" cy="188" rx="84" ry="22" fill="#F7F1E5" stroke="#C9BFAE" stroke-width="2"/>
+<circle cx="320" cy="188" r="9" fill="{GRAPH_L}"/>
+<rect x="254" y="236" width="132" height="66" rx="18" fill="#FFE6C4" opacity="0.8"/>
+<circle cx="320" cy="304" r="7" fill="{BRASS_L}"/>
+""",
+)
+
+# --------------------------------------------------- 28 butter desk cleaner
+add(
+    "28-butter-cleaner",
+    "버터패밀리 데스크 먼지 청소기 일러스트",
+    f"""
+<rect x="212" y="152" width="216" height="196" rx="40" fill="#BFE3F2" stroke="#93C6DF" stroke-width="2"/>
+<ellipse cx="320" cy="160" rx="108" ry="34" fill="#D6EFF9" stroke="#93C6DF" stroke-width="2"/>
+<circle cx="276" cy="104" r="26" fill="#F6C9D6"/>
+<circle cx="320" cy="94" r="28" fill="#F8E08A"/>
+<circle cx="362" cy="108" r="24" fill="#FBF6EC"/>
+<circle cx="276" cy="106" r="4" fill="{INK}"/><circle cx="320" cy="96" r="4" fill="{INK}"/><circle cx="362" cy="110" r="4" fill="{INK}"/>
+<rect x="236" y="250" width="168" height="16" rx="8" fill="#8FC6DF" opacity="0.7"/>
+<rect x="252" y="300" width="48" height="24" rx="12" fill="#8FC6DF"/>
+<rect x="340" y="300" width="48" height="24" rx="12" fill="#8FC6DF"/>
+""",
+)
+
+# ------------------------------------------------------ 29 memo board
+add(
+    "29-memo-board",
+    "아이보리 자석 메모 보드 일러스트",
+    f"""
+<rect x="196" y="96" width="248" height="296" rx="26" fill="#FBF7EE" stroke="#CFC6B5" stroke-width="2"/>
+<rect x="212" y="112" width="216" height="264" rx="18" fill="#FFFDF8" stroke="#E1D9C9" stroke-width="1.5"/>
+<rect x="232" y="138" width="92" height="68" rx="6" fill="#F6E3B4" transform="rotate(-4 278 172)"/>
+<rect x="340" y="156" width="68" height="52" rx="6" fill="#BFDCE6" transform="rotate(5 374 182)"/>
+<rect x="240" y="236" width="112" height="16" rx="8" fill="#E8E0D0"/>
+<rect x="240" y="264" width="86" height="16" rx="8" fill="#E8E0D0"/>
+<rect x="240" y="292" width="124" height="16" rx="8" fill="#E8E0D0"/>
+<circle cx="316" cy="138" r="8" fill="{TERRA}"/>
+<circle cx="404" cy="232" r="9" fill="{BRASS}"/>
+<circle cx="356" cy="300" r="8" fill="{SAGE}"/>
+""",
+)
+
+# ------------------------------------------------ 30 animal cable holder
+add(
+    "30-animal-cable-holder",
+    "동물 모양 케이블 홀더 3개입 일러스트",
+    f"""
+<g>
+  <circle cx="176" cy="176" r="44" fill="#FBF6EC" stroke="#CFC6B5" stroke-width="2"/>
+  <circle cx="150" cy="134" r="16" fill="#FBF6EC" stroke="#CFC6B5" stroke-width="2"/>
+  <circle cx="202" cy="134" r="16" fill="#FBF6EC" stroke="#CFC6B5" stroke-width="2"/>
+  <circle cx="164" cy="176" r="5" fill="{INK}"/><circle cx="190" cy="176" r="5" fill="{INK}"/>
+  <circle cx="178" cy="192" r="5" fill="#D9A0A0"/>
+</g>
+<g>
+  <circle cx="320" cy="196" r="46" fill="#B07A52" stroke="#8F623F" stroke-width="2"/>
+  <circle cx="292" cy="154" r="17" fill="#B07A52" stroke="#8F623F" stroke-width="2"/>
+  <circle cx="348" cy="154" r="17" fill="#B07A52" stroke="#8F623F" stroke-width="2"/>
+  <circle cx="306" cy="196" r="5" fill="{CREAM}"/><circle cx="334" cy="196" r="5" fill="{CREAM}"/>
+  <ellipse cx="320" cy="214" rx="12" ry="8" fill="{CREAM}"/>
+</g>
+<g>
+  <circle cx="464" cy="176" r="44" fill="#F3F1EC" stroke="#C9C3B8" stroke-width="2"/>
+  <circle cx="438" cy="134" r="16" fill="{INK}"/><circle cx="490" cy="134" r="16" fill="{INK}"/>
+  <ellipse cx="446" cy="176" rx="12" ry="14" fill="{INK}"/><ellipse cx="482" cy="176" rx="12" ry="14" fill="{INK}"/>
+  <circle cx="446" cy="174" r="4" fill="{CREAM}"/><circle cx="482" cy="174" r="4" fill="{CREAM}"/>
+  <ellipse cx="464" cy="206" rx="8" ry="5" fill="{INK}"/>
+</g>
+<path d="M120 282 h 400" stroke="#5C564C" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+<rect x="150" y="268" width="44" height="30" rx="10" fill="#FBF6EC" stroke="#CFC6B5" stroke-width="2"/>
+<rect x="298" y="268" width="44" height="30" rx="10" fill="#B07A52" stroke="#8F623F" stroke-width="2"/>
+<rect x="446" y="268" width="44" height="30" rx="10" fill="#F3F1EC" stroke="#C9C3B8" stroke-width="2"/>
+""",
+)
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     for name, svg in FILES.items():

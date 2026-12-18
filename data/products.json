@@ -2,10 +2,10 @@
   "meta": {
     "title": "AI-DESK",
     "tagline": "책상은, 하루의 절반이다.",
-    "updated": "2026-12-09",
+    "updated": "2026-12-18",
     "currency": "KRW",
     "disclosure": "이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 상품 가격은 동일합니다.",
-    "priceNote": "표기 가격은 2026-12-09에 각 링크의 상품 페이지에서 확인한 쿠팡 판매가입니다. 쿠폰·옵션·시점에 따라 달라질 수 있습니다.",
+    "priceNote": "표기 가격은 2026-12-09~12-18에 각 링크의 상품 페이지에서 확인한 쿠팡 판매가입니다. 쿠폰·옵션·시점에 따라 달라질 수 있습니다.",
     "heroPicks": [
       "toast-mood-light",
       "led-digital-clock",
@@ -353,6 +353,526 @@
       },
       "image": "assets/img/products/photo-18.webp",
       "plate": "assets/img/products/18-muas-sunrise.svg"
+    },
+    {
+      "id": "divoom-ditoo-pro",
+      "name": "디붐 디투 프로 픽셀아트 미니 블루투스 스피커",
+      "brand": "DIVOOM",
+      "category": "mood",
+      "price": 94580,
+      "tagline": "픽셀로 그리는 책상 위 미니 컴퓨터",
+      "summary": "16×16 픽셀 LED 화면에 기계식 키캡과 조이스틱을 얹은 레트로 컴퓨터 모양 블루투스 스피커입니다. 앱으로 픽셀아트·시계·글자를 띄우고, 15W 스피커로 음악을 들을 수 있습니다.",
+      "reasons": [
+        "픽셀 화면에 시간·글자·애니메이션을 띄울 수 있어 책상의 중심 포인트가 됩니다.",
+        "15W 출력이라 작은 책상 스피커로는 소리가 꽤 괜찮은 편입니다.",
+        "레트로 컴퓨터 디자인이라 화이트 책상에 두면 사진이 확실히 달라집니다."
+      ],
+      "checkpoints": [
+        {
+          "title": "앱 연동",
+          "text": "픽셀아트·시계 설정 대부분이 Divoom 앱을 거칩니다. 휴대폰과 블루투스로 연결해 앱을 설치할 수 있는지 먼저 확인하세요."
+        },
+        {
+          "title": "소리의 한계",
+          "text": "스피커라서 알림음·백색소음용으로 틀어 두기 좋습니다. 방 전체를 채우는 큰 소리를 기대하기보다 책상 옆 스피커로 보세요."
+        },
+        {
+          "title": "충전",
+          "text": "내장 배터리로 무선 사용이 되지만 충전은 USB-C 케이블이 필요합니다. 책상 위 케이블이 보이지 않게 둘 자리를 미리 잡아 두세요."
+        }
+      ],
+      "specs": [
+        {
+          "label": "화면",
+          "value": "16×16 픽셀 LED"
+        },
+        {
+          "label": "출력",
+          "value": "15W"
+        },
+        {
+          "label": "연결",
+          "value": "블루투스 5.0"
+        }
+      ],
+      "combo": [
+        "dami-aurora-speaker",
+        "led-digital-clock"
+      ],
+      "link": {
+        "partners": "https://link.coupang.com/a/jzJoSxbkPc",
+        "search": "https://www.coupang.com/vp/products/8411016894"
+      },
+      "image": "assets/img/products/photo-21.webp",
+      "plate": "assets/img/products/21-ditoo-pro.svg"
+    },
+    {
+      "id": "dami-aurora-speaker",
+      "name": "단미 오로라 미니 레트로 감성 무드 블루투스 스피커",
+      "brand": "DAMI",
+      "category": "mood",
+      "price": 39300,
+      "tagline": "턴테이블처럼 생긴 작은 오로라 조명",
+      "summary": "투명 뚜껑 안에서 조명이 빛나는 턴테이블 모양 블루투스 스피커입니다. 오로라 색 조명과 5W 스피커, 블루투스 5.3을 갖췄고 1,800mAh 내장 배터리로 충전해 씁니다.",
+      "reasons": [
+        "레트로 턴테이블 디자인과 무드등이 하나로 합쳐져 책상 위 오브제가 됩니다.",
+        "무지개·빨강·노랑·파랑 등 조명 색을 바꿀 수 있어 밤 분위기를 만들어 줍니다.",
+        "선셋 핑크 컬러라 화이트 책상에서 은은한 포인트가 됩니다."
+      ],
+      "checkpoints": [
+        {
+          "title": "조명 밝기",
+          "text": "무드등이지 독서등이 아닙니다. 책상 주변을 환하게 비추기보다 분위기 조명으로 생각하세요."
+        },
+        {
+          "title": "출력",
+          "text": "스피커 출력은 5W입니다. 가까이 두고 듣는 용도에 맞고, 저음을 크게 기대하지 않는 게 좋습니다."
+        },
+        {
+          "title": "배터리 사용",
+          "text": "내장 배터리 1,800mAh라 조명을 켜 두면 사용 시간이 줄어듭니다. 오래 켜 둘 거면 USB-C 케이블 연결을 염두에 두세요."
+        }
+      ],
+      "specs": [
+        {
+          "label": "출력",
+          "value": "5W"
+        },
+        {
+          "label": "연결",
+          "value": "블루투스 5.3"
+        },
+        {
+          "label": "조명",
+          "value": "오로라 무드등"
+        }
+      ],
+      "combo": [
+        "divoom-ditoo-pro",
+        "toast-mood-light"
+      ],
+      "link": {
+        "partners": "https://link.coupang.com/a/jzJo00oo7U",
+        "search": "https://www.coupang.com/vp/products/9289483457"
+      },
+      "image": "assets/img/products/photo-22.webp",
+      "plate": "assets/img/products/22-aurora-speaker.svg"
+    },
+    {
+      "id": "actto-b303",
+      "name": "엑토 레트로 미니 블루투스 무선 텐키리스 키보드",
+      "brand": "ACTTO",
+      "category": "input",
+      "price": 34550,
+      "tagline": "아이보리 타자기, 86키 텐키리스",
+      "summary": "둥근 키캡에 아이보리 바디인 레트로 미니 키보드입니다. 86키 텐키리스 배열에 블루투스 멀티페어링을 지원해 태블릿·노트북·폰을 오가며 쓸 수 있습니다.",
+      "reasons": [
+        "아이보리 바디와 둥근 키캡이라 화이트·우드 책상에 자연스럽게 얹힙니다.",
+        "숫자 키패드가 없는 86키 배열이라 책상 폭을 덜 차지합니다.",
+        "블루투스 멀티페어링으로 기기 여러 대를 바꿔 가며 연결할 수 있습니다."
+      ],
+      "checkpoints": [
+        {
+          "title": "키감과 소음",
+          "text": "멤브레인 방식의 둥근 키캡이라 일반 사각 키보드와 타자감이 다릅니다. 사무실·도서관에서 쓸 거면 소음 후기를 확인하세요."
+        },
+        {
+          "title": "건전지",
+          "text": "충전식이 아니라 AAA 건전지 2개로 동작합니다. 충전 키보드에 익숙하다면 건전지를 함께 준비하세요."
+        },
+        {
+          "title": "배열",
+          "text": "86키 텐키리스라 숫자 키패드가 없습니다. 숫자 입력이 많다면 별도 키패드를 같이 두는 게 편합니다."
+        }
+      ],
+      "specs": [
+        {
+          "label": "배열",
+          "value": "86키 텐키리스"
+        },
+        {
+          "label": "연결",
+          "value": "블루투스 5.0"
+        },
+        {
+          "label": "전원",
+          "value": "AAA 건전지 2개"
+        }
+      ],
+      "combo": [
+        "walkids-cloud-palmrest",
+        "pu-desk-mat-8040"
+      ],
+      "link": {
+        "partners": "https://link.coupang.com/a/jzJo7SKi0i",
+        "search": "https://www.coupang.com/vp/products/6319901401"
+      },
+      "image": "assets/img/products/photo-23.webp",
+      "plate": "assets/img/products/23-actto-b303.svg"
+    },
+    {
+      "id": "actto-btk03",
+      "name": "엑토 레트로 팝 미니 블루투스 무선 텐키리스 키보드",
+      "brand": "ACTTO",
+      "category": "input",
+      "price": 22670,
+      "tagline": "연보라 둥근 키캡, 책상 위 작은 팝",
+      "summary": "파스텔 퍼플 바디에 둥근 키캡을 얹은 86키 텐키리스 블루투스 키보드입니다. B303과 같은 레트로 라인이지만 더 가벼운 가격과 팝한 색감이 특징입니다.",
+      "reasons": [
+        "연보라 컬러라 검은 장비 사이에서 책상의 포인트가 됩니다.",
+        "2만 원대로 레트로 디자인 키보드 중 부담이 적습니다.",
+        "86키 미니 배열이라 노트북 앞에 놓아도 자리를 많이 차지하지 않습니다."
+      ],
+      "checkpoints": [
+        {
+          "title": "건전지",
+          "text": "이 모델도 건전지로 동작합니다. 충전식은 아니니 건전지를 함께 준비하세요."
+        },
+        {
+          "title": "키감과 소음",
+          "text": "멤브레인 둥근 키캡이라 경쾌한 타자 소리가 납니다. 조용한 곳에서는 소음이 신경 쓰일 수 있습니다."
+        },
+        {
+          "title": "숫자 키패드",
+          "text": "텐키리스라 숫자 키패드가 없습니다. 회계·숫자 작업이 많다면 숫자 키패드가 있는 풀배열 키보드를 따로 보세요."
+        }
+      ],
+      "specs": [
+        {
+          "label": "배열",
+          "value": "86키 텐키리스"
+        },
+        {
+          "label": "연결",
+          "value": "블루투스"
+        },
+        {
+          "label": "전원",
+          "value": "건전지"
+        }
+      ],
+      "combo": [
+        "walkids-cloud-palmrest",
+        "actto-b303"
+      ],
+      "link": {
+        "partners": "https://link.coupang.com/a/jzJpeOUQw0",
+        "search": "https://www.coupang.com/vp/products/1731640548"
+      },
+      "image": "assets/img/products/photo-24.webp",
+      "plate": "assets/img/products/24-actto-btk03.svg"
+    },
+    {
+      "id": "walkids-cloud-palmrest",
+      "name": "워키즈 구름 팜레스트 풀배열 메모리폼 키보드 마우스 손목 받침대 세트",
+      "brand": "WALKIDS",
+      "category": "input",
+      "price": 15900,
+      "tagline": "구름 위에 손목을 얹는 팜레스트 세트",
+      "summary": "구름 모양 메모리폼 키보드·마우스 손목 받침대 세트입니다. 풀배열 키보드 기준 길이의 키보드 팜레스트와 마우스 받침이 함께 들어 있습니다.",
+      "reasons": [
+        "하얀 구름 모양이라 흰 키보드·화이트 책상 톤과 잘 어울립니다.",
+        "메모리폼이 손목 모양에 맞게 눌리며 받쳐 줘, 키보드 앞면 높이가 있는 키보드에 특히 좋습니다.",
+        "키보드 받침과 마우스 받침이 세트라 두 손을 같이 챙길 수 있습니다."
+      ],
+      "checkpoints": [
+        {
+          "title": "키보드 길이",
+          "text": "풀배열 기준 세트입니다. 텐키리스·미니 키보드에 놓으면 받침이 옆으로 남습니다. 쓰는 키보드 가로 길이와 맞는지 확인하세요."
+        },
+        {
+          "title": "커버 세탁",
+          "text": "패브릭 커버가 분리되는지, 손으로 세탁할 수 있는지 상품 페이지에서 확인하세요."
+        },
+        {
+          "title": "두께",
+          "text": "팜레스트를 깔면 손목 높이가 올라갑니다. 키보드가 이미 높은 입체형이면 오히려 불편할 수 있어요."
+        }
+      ],
+      "specs": [
+        {
+          "label": "소재",
+          "value": "메모리폼"
+        },
+        {
+          "label": "구성",
+          "value": "키보드+마우스"
+        },
+        {
+          "label": "크기",
+          "value": "풀배열 기준"
+        }
+      ],
+      "combo": [
+        "actto-b303",
+        "logitech-pebble2"
+      ],
+      "link": {
+        "partners": "https://link.coupang.com/a/jzJpmEsgCq",
+        "search": "https://www.coupang.com/vp/products/9339696108"
+      },
+      "image": "assets/img/products/photo-25.webp",
+      "plate": "assets/img/products/25-cloud-palmrest.svg"
+    },
+    {
+      "id": "tati-mug-warmer-us11",
+      "name": "따티 스마트 머그 워머 US11",
+      "brand": "TATI",
+      "category": "storage",
+      "price": 35300,
+      "tagline": "식어 가는 커피를 책상 위에서 붙잡는 보온 코스터",
+      "summary": "36W 전기 보온 코스터입니다. 터치로 온도를 조절하고, 화이트 원형 바디에 컵을 올려 두면 따뜻한 온도를 오래 유지해 줍니다.",
+      "reasons": [
+        "회의를 다녀오거나 작업에 집중하는 사이 커피가 식는 걸 막아 줍니다.",
+        "화이트 원형 바디라 책상 위에 놓아도 부담스럽지 않습니다.",
+        "터치 조절 방식이라 버튼이 없어 깔끔합니다."
+      ],
+      "checkpoints": [
+        {
+          "title": "컵 바닥",
+          "text": "바닥이 평평한 도자기·유리 머그가 열을 잘 받습니다. 바닥이 오목하거나 이중 진공 텀블러는 보온이 잘 안 됩니다."
+        },
+        {
+          "title": "자동 꺼짐",
+          "text": "상품명에 자동 전원 차단 표기가 없습니다. 켜 두고 자리를 오래 비우게 된다면 사용 전에 자동 꺼짐 여부를 상품 페이지에서 확인하세요."
+        },
+        {
+          "title": "전원",
+          "text": "36W 전기 제품이라 콘센트 자리가 필요합니다. 끓이는 기기가 아니라 온도를 유지해 주는 기기라는 점을 기대치에 맞추세요."
+        }
+      ],
+      "specs": [
+        {
+          "label": "소비전력",
+          "value": "36W"
+        },
+        {
+          "label": "조절",
+          "value": "터치"
+        },
+        {
+          "label": "형태",
+          "value": "1구 보온 코스터"
+        }
+      ],
+      "combo": [
+        "butter-family-desk-cleaner",
+        "ilsangchaeum-memo-board"
+      ],
+      "link": {
+        "partners": "https://link.coupang.com/a/jzJptD1ZHU",
+        "search": "https://www.coupang.com/vp/products/8429449132"
+      },
+      "image": "assets/img/products/photo-26.webp",
+      "plate": "assets/img/products/26-mug-warmer.svg"
+    },
+    {
+      "id": "sinjimoru-mist-humidifier",
+      "name": "신지모루 오퓨리엠 테이블 미스트 USB 무드등 미니 가습기 600ml",
+      "brand": "SINJIMORU",
+      "category": "mood",
+      "price": 11900,
+      "tagline": "책상 한 칸에 두는 600ml 미스트",
+      "summary": "USB-C 케이블로 쓰는 600ml 탁상용 초음파 미니 가습기입니다. 싱글·인터벌 두 가지 분사 모드와 2단계 무드등을 갖췄고, 30~35dB 저소음으로 설계됐습니다.",
+      "reasons": [
+        "난방으로 건조한 사무실 책상에 두기 좋은 크기(98×98×145mm)입니다.",
+        "600ml 수조로 싱글 모드 최대 9시간, 인터벌 모드 최대 18시간 쓸 수 있습니다.",
+        "무드등이 2단계로 조절돼 밤에는 작은 조명 역할도 합니다."
+      ],
+      "checkpoints": [
+        {
+          "title": "유선 전원",
+          "text": "충전식이 아니라 USB-C 케이블을 꽂아야 작동하는 유선 제품입니다. 책상에 USB 포트나 어댑터 자리를 마련하세요."
+        },
+        {
+          "title": "필터",
+          "text": "교체형 필터를 2~3개월마다 갈아야 합니다. 필터 없이 물만 넣는 방식이 아니니 관리가 번거로울 수 있습니다."
+        },
+        {
+          "title": "물",
+          "text": "수돗물만 쓰도록 안내합니다. 생수나 방향제를 넣으면 수조에 미생물이 생기기 쉽습니다."
+        }
+      ],
+      "specs": [
+        {
+          "label": "용량",
+          "value": "600ml"
+        },
+        {
+          "label": "전원",
+          "value": "USB-C 유선"
+        },
+        {
+          "label": "소음",
+          "value": "30~35dB"
+        }
+      ],
+      "combo": [
+        "toast-mood-light",
+        "led-digital-clock"
+      ],
+      "link": {
+        "partners": "https://link.coupang.com/a/jzJpAJuQx2",
+        "search": "https://www.coupang.com/vp/products/7821938293"
+      },
+      "image": "assets/img/products/photo-27.webp",
+      "plate": "assets/img/products/27-mist-humidifier.svg"
+    },
+    {
+      "id": "butter-family-desk-cleaner",
+      "name": "모던하우스 버터샵 버터패밀리 데스크 먼지 청소기",
+      "brand": "MODERN HOUSE",
+      "category": "storage",
+      "price": 9400,
+      "tagline": "버터패밀리가 책상 먼지를 쓱",
+      "summary": "버터패밀리 캐릭터를 얹은 85×85×70mm 미니 데스크 청소기입니다. 건전지로 동작하고 흡입 전용이라 키보드 틈과 책상 위 먼지를 가볍게 털어 내는 용도입니다.",
+      "reasons": [
+        "책상 위에 두고 싶은 오브제처럼 생겨 꺼내는 일이 즐겁습니다.",
+        "9천 원대로 부담이 적어 사무실·아이 책상에 하나씩 두기 좋습니다.",
+        "작은 크기라 키보드 옆이나 서랍에 넣어 두기 편합니다."
+      ],
+      "checkpoints": [
+        {
+          "title": "건전지",
+          "text": "충전식이 아니라 건전지로 동작합니다. 건전지가 같이 오는지, 별도인지 상품 페이지에서 확인하세요."
+        },
+        {
+          "title": "흡입력",
+          "text": "미니 청소기라 먼지·가루용입니다. 동전이나 클립 같은 무거운 물건, 액체는 흡입하지 마세요."
+        },
+        {
+          "title": "필터 청소",
+          "text": "먼지통을 비우고 필터를 털어 주는 관리가 필요합니다. 필터 교체용인지 확인해 두면 좋습니다."
+        }
+      ],
+      "specs": [
+        {
+          "label": "전원",
+          "value": "건전지"
+        },
+        {
+          "label": "크기",
+          "value": "85×85×70mm"
+        },
+        {
+          "label": "방식",
+          "value": "흡입 전용"
+        }
+      ],
+      "combo": [
+        "ilsangchaeum-memo-board",
+        "damda-animal-cable-holder"
+      ],
+      "link": {
+        "partners": "https://link.coupang.com/a/jzJpHGBJDM",
+        "search": "https://www.coupang.com/vp/products/8643120717"
+      },
+      "image": "assets/img/products/photo-28.webp",
+      "plate": "assets/img/products/28-butter-cleaner.svg"
+    },
+    {
+      "id": "ilsangchaeum-memo-board",
+      "name": "일상채움 사각 라운드 데스크 메모 보드 자석 철판",
+      "brand": "일상채움",
+      "category": "storage",
+      "price": 9900,
+      "tagline": "할 일과 사진을 붙여 두는 흰 메모판",
+      "summary": "모서리가 둥근 20×27.9cm 자석 철판 메모 보드입니다. 벽면에 붙이거나 책상 위에 기대 두고 자석·포스트잇·사진을 붙여 할 일을 한눈에 보게 해 줍니다.",
+      "reasons": [
+        "아이보리 철판이라 우드·화이트 책상에 자연스럽게 어울립니다.",
+        "20×27.9cm라 모니터 옆이나 벽면 빈자리에 들어갑니다.",
+        "자석으로 고정하는 방식이라 포스트잇·사진·메모를 자유롭게 바꿔 붙일 수 있습니다."
+      ],
+      "checkpoints": [
+        {
+          "title": "부착 방식",
+          "text": "벽면 부착용인지, 스탠드로 기대어 두는 구성인지 확인하세요. 벽에 붙인다면 양면테이프·나사 흔적이 남는지도 보세요."
+        },
+        {
+          "title": "자석 포함 여부",
+          "text": "철판이지만 자석·마커는 별도인 경우가 있습니다. 함께 오는 구성품을 확인하세요."
+        },
+        {
+          "title": "크기",
+          "text": "20×27.9cm라 A4보다 조금 큽니다. 모니터 뒤나 모니터 옆에 둘 자리를 먼저 재 보세요."
+        }
+      ],
+      "specs": [
+        {
+          "label": "크기",
+          "value": "20×27.9cm"
+        },
+        {
+          "label": "소재",
+          "value": "자석 철판"
+        },
+        {
+          "label": "형태",
+          "value": "사각 라운드"
+        }
+      ],
+      "combo": [
+        "focus-on-timer",
+        "led-digital-clock"
+      ],
+      "link": {
+        "partners": "https://link.coupang.com/a/jzJpOL4AtU",
+        "search": "https://www.coupang.com/vp/products/9221222496"
+      },
+      "image": "assets/img/products/photo-29.webp",
+      "plate": "assets/img/products/29-memo-board.svg"
+    },
+    {
+      "id": "damda-animal-cable-holder",
+      "name": "담다 3개입 다용도 귀여운 동물 케이블 홀더",
+      "brand": "DAMDA",
+      "category": "power",
+      "price": 6600,
+      "tagline": "곰·판다·토끼가 케이블을 잡아 주는 홀더",
+      "summary": "동물 모양 3개입 케이블 홀더 세트입니다. 충전 케이블을 책상 위에 고정해 두어 선이 흘러내리거나 바닥으로 떨어지는 일을 줄여 줍니다.",
+      "reasons": [
+        "6,600원으로 책상 선정리 중 가장 부담 없는 시작입니다.",
+        "곰·판다·토끼 동물 3개가 들어 있어 케이블마다 나눠 끼우기 좋습니다.",
+        "작은 오브제처럼 생겨 선정리 아이템도 책상 소품이 됩니다."
+      ],
+      "checkpoints": [
+        {
+          "title": "부착 방식",
+          "text": "접착식인지 클립형인지 상품 페이지에서 확인하세요. 접착식이면 나중에 뗄 때 자국이 남지 않는지도 보세요."
+        },
+        {
+          "title": "케이블 굵기",
+          "text": "동물 홀더 사이즈가 케이블 굵기와 맞아야 합니다. 두꺼운 모니터·전원 케이블보다 얇은 충전선에 맞습니다."
+        },
+        {
+          "title": "개수",
+          "text": "3개입 1세트입니다. 책상에 정리할 케이블 개수를 세어 두면 한 세트로 충분한지 바로 알 수 있습니다."
+        }
+      ],
+      "specs": [
+        {
+          "label": "구성",
+          "value": "3개입 1세트"
+        },
+        {
+          "label": "용도",
+          "value": "케이블 고정"
+        },
+        {
+          "label": "형태",
+          "value": "동물 캐릭터"
+        }
+      ],
+      "combo": [
+        "cable-organizer-box",
+        "anker-nano-hub"
+      ],
+      "link": {
+        "partners": "https://link.coupang.com/a/jzJpVE4rMi",
+        "search": "https://www.coupang.com/vp/products/9490746630"
+      },
+      "image": "assets/img/products/photo-30.webp",
+      "plate": "assets/img/products/30-animal-cable-holder.svg"
     },
     {
       "id": "logitech-pebble2",

@@ -251,7 +251,7 @@ def main():
                 fails.append(f"{label}: 네이버 링크/요소 잔존 links={info['naverLinks']} nodes={info['naverNodes']}")
             if info["naverText"]:
                 fails.append(f"{label}: 화면 문구에 '네이버' 잔존")
-            if info["buyPerCard"] != [1] * len(info["buyPerCard"]) or len(info["buyPerCard"]) != 20:
+            if info["buyPerCard"] != [1] * len(info["buyPerCard"]) or len(info["buyPerCard"]) != 30:
                 fails.append(f"{label}: 카드 구매 버튼 구성 {info['buyPerCard']}")
             bad_hrefs = [h for h in info["buyHrefs"] if not h.startswith("https://link.coupang.com/")]
             if bad_hrefs:
