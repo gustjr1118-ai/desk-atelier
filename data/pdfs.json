@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-18",
   "heading": "AI 크리에이터 무료 PDF",
   "note": "groups = 줄(선반) 구성, items = 카드. items의 group 값으로 줄이 나뉘고, order 값이 작을수록 앞에 옵니다. 항목을 추가하면 카드가 바로 늘어납니다.",
   "groups": [
@@ -48,9 +48,24 @@
       "size": "1.2MB"
     },
     {
+      "id": "vol06",
+      "group": "tools",
+      "order": 3,
+      "vol": "GUIDE",
+      "pages": 8,
+      "title": "나노바나나3 200% 실전 프롬프트 가이드",
+      "short": "나노바나나3 200%",
+      "subtitle": "사진 한 장 + 프롬프트 한 줄로 끝내는 실무 이미지 편집 10선",
+      "file": "assets/pdfs/ai-creator-vol6-nanobanana3.pdf",
+      "thumb": "assets/thumbs/vol6-cover.webp",
+      "accent": "#B45309",
+      "accentSoft": "#FEF3C7",
+      "size": "2.1MB"
+    },
+    {
       "id": "vol01",
       "group": "pickle",
-      "order": 3,
+      "order": 4,
       "vol": "VOL.01",
       "pages": 8,
       "title": "AI 캐릭터·화풍 100% 고정 실전 가이드",
@@ -65,7 +80,7 @@
     {
       "id": "vol02",
       "group": "pickle",
-      "order": 4,
+      "order": 5,
       "vol": "VOL.02",
       "pages": 8,
       "title": "모션 카드뉴스·릴스 원소스 자동 제작",
@@ -80,7 +95,7 @@
     {
       "id": "vol03",
       "group": "pickle",
-      "order": 5,
+      "order": 6,
       "vol": "VOL.03",
       "pages": 8,
       "title": "모바일 바이브 코딩 10분 웹사이트 구축",

@@ -22,13 +22,13 @@ desk-atelier/
 │   ├── css/styles.css          # 디자인 토큰·레이아웃·컴포넌트 (모바일 퍼스트)
 │   ├── js/app.js               # 데이터 로드 → 렌더 → 필터·검색·바텀시트
 │   ├── img/products/*.svg      # 상품별 편집 일러스트 30점 (= plate)
-│   ├── pdfs/*.pdf              # 무료 PDF 원본 (Vol.01~05)
+│   ├── pdfs/*.pdf              # 무료 PDF 원본 (Vol.01~06)
 │   ├── thumbs/*.webp           # PDF 표지 썸네일 (폭 240px)
 │   ├── thumbs/og-ai-desk.png   # 공유 카드 1200×630 (make-og.py 생성)
 │   └── products/               # ★ 실물 상품 사진을 두는 곳 (직접 추가)
 ├── data/
 │   ├── products.json           # ★ 상품 데이터 원본
-│   ├── pdfs.json               # ★ 무료 PDF 목록 (Vol.05 추가 지점)
+│   ├── pdfs.json               # ★ 무료 PDF 목록 (Vol.06 추가 지점)
 │   └── products.fallback.js    # file:// 대비 내장 사본 (자동 생성)
 ├── tools/
 │   ├── make-plates.py          # 상품 일러스트(SVG) 생성기
@@ -168,16 +168,17 @@ python3 tools/qa.py               # 검수 + preview/ v2 스크린샷 재생성 
 - 셋업: `bundles` 배열에 `{ "id", "no", "name", "subtitle", "items": [id…], "note" }` 추가. 합계 금액은 자동 계산됩니다.
 - 푸터 방문자 카운터: `abacus.jasoncameron.dev`(무료·키 불필요·CORS 허용)의 `hit`/`get`을 씁니다. 같은 탭 새로고침 시 중복 +1을 막으려고 `sessionStorage`(`desk-atelier-visit`)로 한 번만 `hit` 합니다. 키는 `desk-atelier/visits`(누적), `desk-atelier/day-YYYYMMDD`(오늘)이고, API가 죽으면 푸터 카운터가 조용히 숨습니다.
 
-### 3-5. 무료 PDF 추가 (Vol.05 …)
+### 3-5. 무료 PDF 추가 (Vol.06 …)
 
 1. PDF를 `assets/pdfs/`에 넣고, 표지 이미지를 폭 240px WebP로 만들어 `assets/thumbs/`에 둡니다.
 2. `data/pdfs.json`의 `items` 배열에 항목을 추가합니다. 노출 순서는 `order` 값(없으면 배열 순서)을 따릅니다. 카드 개수는 아카이브 헤더의 `2종 공개` 표시(`#archiveCount`)에 자동 반영되고, 항목이 1개면 단독 카드 레이아웃(`.archive.is-single`)으로 자동 전환됩니다.
 
 ```json
 {
-  "id": "vol05",
-  "order": 2,
-  "vol": "VOL.05",
+  "id": "vol06",
+  "group": "tools",
+  "order": 3,
+  "vol": "GUIDE",
   "pages": 8,
   "title": "카드에 보이는 제목",
   "short": "짧은 제목",

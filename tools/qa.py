@@ -5,15 +5,15 @@
 정적 서버를 띄우고 Playwright로 실제 화면을 촬영·검증합니다.
   python3 tools/qa.py
 
-v6 = AI-DESK 리브랜딩 · AI 가이드 아카이브 2줄 선반 · 무료 PDF 5종
-     (1줄: AI 툴 실전 가이드 = Meta Muse 200% · ChatGPT dot / 2줄: 피클 활용 플레이북 = VOL.01~03, 가로 스크롤)
+v6 = AI-DESK 리브랜딩 · AI 가이드 아카이브 2줄 선반 · 무료 PDF 6종
+     (1줄: AI 툴 실전 가이드 = Meta Muse 200% · ChatGPT dot · 나노바나나3 200% / 2줄: 피클 활용 플레이북 = VOL.01~03, 가로 스크롤)
 v7 = 구매 링크를 쿠팡 파트너스 단독으로 정리(네이버 링크·버튼·대체 안내 제거)
 
 검사 항목
   · 콘솔/페이지 에러, 가로 스크롤, 깨진 이미지
   · 390×844 첫 화면: 아카이브(헤더 + 2줄 카드) 아래로 상품 1열 2장이 함께 보임
   · 2줄 구성: 1줄 2장(넘김 없음) · 2줄 3장(가로 스크롤 + '더 보기' 힌트), 데스크톱은 스크롤 없이 전부 노출
-  · PDF 5종 HTTP 200 · 표지 썸네일 로드 · download 속성 · 순서(Meta Muse → ChatGPT dot → VOL.01~03)
+  · PDF 6종 HTTP 200 · 표지 썸네일 로드 · download 속성 · 순서(Meta Muse → ChatGPT dot → 나노바나나3 → VOL.01~03)
   · 필터 바텀시트 열기/적용/초기화, 상세 바텀시트, 카드 구매 버튼 새 탭
   · 1280×800 / 768 / 320 레이아웃과 스크린샷
 """
@@ -256,16 +256,16 @@ def main():
             bad_hrefs = [h for h in info["buyHrefs"] if not h.startswith("https://link.coupang.com/")]
             if bad_hrefs:
                 fails.append(f"{label}: 쿠팡 파트너스가 아닌 카드 링크 {bad_hrefs}")
-            if info["pdfCards"] != 5:
-                fails.append(f"{label}: PDF 카드 {info['pdfCards']}장 (5장이어야 함)")
+            if info["pdfCards"] != 6:
+                fails.append(f"{label}: PDF 카드 {info['pdfCards']}장 (6장이어야 함)")
             if info["pdfSingle"]:
                 fails.append(f"{label}: PDF 선반이 is-single 상태")
             titles = [p["title"] for p in info["pdfs"]]
-            want_order = ["Meta Muse", "ChatGPT", "캐릭터·화풍", "모션 카드뉴스", "바이브 코딩"]
-            if [w in t for w, t in zip(want_order, titles)] != [True] * 5:
+            want_order = ["Meta Muse", "ChatGPT", "나노바나나3", "캐릭터·화풍", "모션 카드뉴스", "바이브 코딩"]
+            if [w in t for w, t in zip(want_order, titles)] != [True] * 6:
                 fails.append(f"{label}: PDF 순서/제목 {titles}")
             rows = info["pdfRows"]
-            if [r["n"] for r in rows] != [2, 3]:
+            if [r["n"] for r in rows] != [3, 3]:
                 fails.append(f"{label}: 2줄 구성 {[(r['label'], r['n']) for r in rows]}")
             if [r["label"] for r in rows] != ["AI 툴 실전 가이드", "피클 활용 플레이북"]:
                 fails.append(f"{label}: 줄 라벨 {[r['label'] for r in rows]}")
@@ -273,8 +273,8 @@ def main():
                 if any(r["overflow"] for r in rows) or any(r["more"] for r in rows):
                     fails.append(f"{label}: 데스크톱인데 PDF 레일이 스크롤/힌트 {rows}")
             else:
-                if rows[0]["overflow"] or rows[0]["more"]:
-                    fails.append(f"{label}: 1줄(2장)이 넘침/힌트 노출 {rows[0]}")
+                if not rows[0]["overflow"] or not rows[0]["more"]:
+                    fails.append(f"{label}: 1줄(3장) 가로 스크롤·힌트 없음 {rows[0]}")
                 if not rows[1]["overflow"] or not rows[1]["more"]:
                     fails.append(f"{label}: 2줄(3장) 가로 스크롤·힌트 없음 {rows[1]}")
             for href, st in info["pdfStatus"].items():
